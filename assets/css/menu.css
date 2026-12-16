@@ -1,49 +1,90 @@
 /* Menu, a-frame style: the hero shrinks into a framed still in the middle of the screen,
    and the three links sit to its left, each followed by a thin dash.
    On the homepage the real hero video shrinks and freezes; on inner pages the same frame shows the homepage poster.
-   Motion is stepped (stop-motion): short holds joined by short moves, never one smooth glide. */
+   MOTION: interface movement (shrink, expand, fades, scrolling) is smooth and modern, on one easing curve.
+   Only the hero film itself keeps its stepped, stop-motion colour. */
 :root{
   --bx-l:20vw;--bx-w:60vw;--bx-h:min(31.6vw,66vh);--bx-t:calc(50vh - var(--bx-h)/2);
-  --step:.5s steps(5,end);
+  --ease:cubic-bezier(.76,0,.24,1);      /* slow in, slow out: the shrink and expand */
+  --ease-out:cubic-bezier(.22,1,.36,1);  /* soft landing: fades and small moves */
+  --dur:.95s;
+  /* palette from the hand-tinted bouquet: gerbera rose, alstroemeria coral, leaf green */
+  --rose:194,69,125;--coral:224,138,90;--leaf:163,173,85;
 }
 @media (max-aspect-ratio:1/1){
   :root{--bx-h:min(117vw,56vh);--bx-w:calc(var(--bx-h)*9/16);--bx-l:calc(50vw - var(--bx-w)/2);--bx-t:13vh}
 }
 
-/* homepage: the hero itself becomes the frame */
-.hero{transition:inset var(--step)}
-body.menu-open .hero{inset:var(--bx-t) calc(100vw - var(--bx-l) - var(--bx-w)) calc(100vh - var(--bx-t) - var(--bx-h)) var(--bx-l)}
+/* the frame's place on screen; menu.js reads it from here */
+.mprobe,.mglow{position:fixed;top:var(--bx-t);left:var(--bx-l);width:var(--bx-w);height:var(--bx-h)}
+.mprobe{visibility:hidden;pointer-events:none}
+
+/* homepage: the hero scales down (GPU transform) and is cropped to the frame, so the move stays smooth */
+.hero{transform-origin:0 0;will-change:transform,clip-path;clip-path:inset(0 0 0 0);
+  transition:transform var(--dur) var(--ease),clip-path var(--dur) var(--ease)}
+body.menu-open .hero{transform:var(--hero-t,none);clip-path:var(--hero-clip,inset(0 0 0 0))}
+
+/* grey wash over the framed picture, like a-frame, so it sits with the page */
+.hero::after,.mframe::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(128,128,128,.42);
+  opacity:0;transition:opacity .7s var(--ease-out)}
+body.menu-open .hero::after,.ov.open .mframe::after{opacity:1;transition-delay:.2s}
+.hero video{transition:filter .8s var(--ease-out)}
+body.menu-open .hero video{filter:saturate(.6) contrast(.93)}
+
+/* a thin hand-tinted bleed behind the frame that drifts slowly */
+.mglow,.mframe::before{pointer-events:none;
+  background:
+    radial-gradient(38% 55% at 18% 22%,rgba(var(--rose),.95),transparent 70%),
+    radial-gradient(40% 55% at 82% 78%,rgba(var(--coral),.9),transparent 70%),
+    radial-gradient(45% 50% at 55% 100%,rgba(var(--leaf),.85),transparent 70%),
+    radial-gradient(35% 50% at 92% 8%,rgba(var(--rose),.6),transparent 70%);
+  background-size:160% 160%;filter:blur(7px);opacity:0;transition:opacity .8s var(--ease-out)}
+.mglow{margin:-5px;width:calc(var(--bx-w) + 10px);height:calc(var(--bx-h) + 10px)}
+.mframe::before{content:"";position:absolute;inset:-5px;z-index:-1}
+body.menu-open .mglow,.ov.open .mframe::before{opacity:.8;transition-delay:.55s;animation:bleed 14s ease-in-out infinite alternate}
+@keyframes bleed{
+  0%{background-position:0% 0%,100% 100%,50% 100%,100% 0%}
+  33%{background-position:30% 20%,70% 85%,20% 90%,80% 20%}
+  66%{background-position:60% 10%,40% 100%,70% 80%,100% 40%}
+  100%{background-position:100% 30%,10% 70%,40% 100%,60% 0%}}
 
 /* layer that catches taps and holds the links (transparent on the homepage, black on inner pages) */
-.ov{position:fixed;inset:0;z-index:50;visibility:hidden;transition:visibility 0s linear .5s}
+.ov{position:fixed;inset:0;z-index:50;visibility:hidden;transition:visibility 0s linear var(--dur)}
 .ov.open{visibility:visible;transition:none}
-.ov.solid{background:#000}
-.ov.solid{opacity:0;transition:opacity .3s steps(3,end),visibility 0s linear .3s}
-.ov.solid.open{opacity:1;transition:opacity .3s steps(3,end)}
-.mframe{position:absolute;top:var(--bx-t);left:var(--bx-l);width:var(--bx-w);height:var(--bx-h);display:block;overflow:hidden;background:#111}
-.mframe img{width:100%;height:100%;object-fit:cover;display:block}
+.ov.solid{background:#000;opacity:0;transition:opacity .6s var(--ease-out),visibility 0s linear .6s}
+.ov.solid.open{opacity:1;transition:opacity .6s var(--ease-out)}
+/* inner pages: the frame settles in from slightly larger, as if the page shrank into it */
+.mframe{position:absolute;top:var(--bx-t);left:var(--bx-l);width:var(--bx-w);height:var(--bx-h);display:block;background:#111;
+  transform:scale(1.06);opacity:0;transition:transform var(--dur) var(--ease),opacity .6s var(--ease-out)}
+.ov.open .mframe{transform:none;opacity:1}
+.mframe img{position:relative;width:100%;height:100%;object-fit:cover;display:block}
 
-/* links */
+/* links: fade and glide in, one after another, as the frame settles */
 .mnav{position:absolute;top:50%;right:calc(100vw - 17.4vw);transform:translateY(-50%)}
 .mnav ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(20px,2.6vw,44px);justify-items:end}
-.mnav li{opacity:0}
-.ov.open .mnav li{animation:mn-in .45s steps(3,end) both}
-.ov.open .mnav li:nth-child(1){animation-delay:.42s}
-.ov.open .mnav li:nth-child(2){animation-delay:.54s}
-.ov.open .mnav li:nth-child(3){animation-delay:.66s}
-@keyframes mn-in{from{opacity:0}to{opacity:1}}
+.mnav li{opacity:0;transform:translateX(-14px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.ov.open .mnav li{opacity:1;transform:none;transition-duration:.8s}
+.ov.open .mnav li:nth-child(1){transition-delay:.45s}
+.ov.open .mnav li:nth-child(2){transition-delay:.55s}
+.ov.open .mnav li:nth-child(3){transition-delay:.65s}
 .mnav a{display:flex;align-items:center;gap:1.7vw;color:rgba(255,255,255,.66);text-decoration:none;
   font:300 clamp(14px,1.2vw,21px)/1 Jost,'Avenir Next',Avenir,'Futura',system-ui,sans-serif;letter-spacing:.2em;text-transform:lowercase;
-  transition:color .2s steps(2,end)}
-/* hairline dash: 1px drawn at half strength so it reads as a fine line */
-.mnav a::after{content:"";width:1.6vw;min-width:18px;height:1px;background:currentColor;opacity:.75}
+  transition:color .4s var(--ease-out)}
+.mnav a::after{content:"";width:1.6vw;min-width:18px;height:1px;background:currentColor;opacity:.75;transition:width .5s var(--ease-out)}
+.mnav a:hover::after,.mnav a:focus-visible::after{width:2.6vw}
 .mnav a:hover,.mnav a:focus-visible,.mnav a[aria-current=page]{color:#E6D5B8}
 .mnav a:focus-visible{outline:1px solid #E6D5B8;outline-offset:8px}
+/* each dash takes one flower colour */
+.mnav li:nth-child(1) a::after,.mnav li:nth-child(1) a::before{background:rgb(var(--rose));box-shadow:0 0 5px rgb(var(--rose));opacity:.95}
+.mnav li:nth-child(2) a::after,.mnav li:nth-child(2) a::before{background:rgb(var(--coral));box-shadow:0 0 5px rgb(var(--coral));opacity:.95}
+.mnav li:nth-child(3) a::after,.mnav li:nth-child(3) a::before{background:rgb(var(--leaf));box-shadow:0 0 5px rgb(var(--leaf));opacity:.95}
 @media (max-aspect-ratio:1/1){
   .mnav{top:calc(var(--bx-t) + var(--bx-h) + 6vh);right:auto;left:0;width:100%;transform:none}
   .mnav ul{justify-items:center;gap:26px}
+  .mnav li{transform:translateY(10px)}
   .mnav a{font-size:15px;gap:14px}
-  .mnav a::before{content:"";width:18px;height:1px;background:currentColor;opacity:.75}
+  .mnav a::before{content:"";width:18px;height:1px}
+  .mnav a:hover::after,.mnav a:focus-visible::after{width:18px}
 }
 
 /* the hamburger turns into a close mark while the menu is open */
@@ -52,35 +93,6 @@ body.menu-open .ico.menu .bars{display:none}
 body.menu-open .ico.menu .x{display:block}
 body.menu-open{overflow:hidden}
 body.menu-open .ico{z-index:60}
-@media (prefers-reduced-motion:reduce){.hero,.ov,.ov.solid,.ov.solid.open{transition:none}.ov.open .mnav li{animation:none;opacity:1}}
-
-/* ---------- open-menu colour (option 4): grey wash on the picture, flower colour around it ----------
-   Palette taken from the hand-tinted bouquet: gerbera rose, alstroemeria coral, leaf green. */
-:root{--rose:194,69,125;--coral:224,138,90;--leaf:163,173,85}
-/* grey wash over the framed picture, like a-frame, so it sits with the page */
-.hero::after,.mframe::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(128,128,128,.42);
-  opacity:0;transition:opacity .5s steps(5,end)}
-body.menu-open .hero::after,.ov.open .mframe::after{opacity:1}
-.hero video{transition:filter .5s steps(5,end)}
-body.menu-open .hero video{filter:saturate(.6) contrast(.93)}
-/* a thin hand-tinted bleed behind the frame that drifts slowly, in small steps */
-.hero::before,.mframe::before{content:"";position:absolute;inset:-5px;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(38% 55% at 18% 22%,rgba(var(--rose),.95),transparent 70%),
-    radial-gradient(40% 55% at 82% 78%,rgba(var(--coral),.9),transparent 70%),
-    radial-gradient(45% 50% at 55% 100%,rgba(var(--leaf),.85),transparent 70%),
-    radial-gradient(35% 50% at 92% 8%,rgba(var(--rose),.6),transparent 70%);
-  background-size:160% 160%;filter:blur(7px);opacity:0;transition:opacity .5s steps(5,end)}
-body.menu-open .hero::before,.ov.open .mframe::before{opacity:.8;animation:bleed 14s steps(56) infinite alternate}
-@keyframes bleed{
-  0%{background-position:0% 0%,100% 100%,50% 100%,100% 0%}
-  33%{background-position:30% 20%,70% 85%,20% 90%,80% 20%}
-  66%{background-position:60% 10%,40% 100%,70% 80%,100% 40%}
-  100%{background-position:100% 30%,10% 70%,40% 100%,60% 0%}}
-.mframe{overflow:visible}
-.mframe img{position:relative}
-/* each dash takes one flower colour */
-.mnav li:nth-child(1) a::after,.mnav li:nth-child(1) a::before{background:rgb(var(--rose));box-shadow:0 0 5px rgb(var(--rose));opacity:.95}
-.mnav li:nth-child(2) a::after,.mnav li:nth-child(2) a::before{background:rgb(var(--coral));box-shadow:0 0 5px rgb(var(--coral));opacity:.95}
-.mnav li:nth-child(3) a::after,.mnav li:nth-child(3) a::before{background:rgb(var(--leaf));box-shadow:0 0 5px rgb(var(--leaf));opacity:.95}
-@media (prefers-reduced-motion:reduce){body.menu-open .hero::before,.ov.open .mframe::before{animation:none}}
+@media (prefers-reduced-motion:reduce){
+  .hero,.hero::after,.hero video,.mglow,.mframe,.mframe::after,.mframe::before,.ov,.ov.solid,.ov.solid.open,.mnav li{transition:none!important}
+  .mglow,.mframe::before{animation:none!important}}
