@@ -36,7 +36,7 @@ Last updated: 2026-12-16
 
 ## Open questions
 
-- Contact form destination email. The inbox owner creates the access key at web3forms.com, then it replaces `YOUR_WEB3FORMS_ACCESS_KEY` in `contact/index.html`.
+- Contact form: destination is agency@tiroshyellin.com (2026-12-16). Waiting on the Web3Forms access key. The inbox owner creates the access key at web3forms.com, then it replaces `YOUR_WEB3FORMS_ACCESS_KEY` in `contact/index.html`.
 - Designers page layout (grid of 6 with images, or names only).
 - Copy for all pages (Tirosh).
 - When the domain is connected, update the absolute URLs in the Open Graph and canonical tags.
