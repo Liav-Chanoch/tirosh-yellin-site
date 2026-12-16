@@ -53,3 +53,34 @@ body.menu-open .ico.menu .x{display:block}
 body.menu-open{overflow:hidden}
 body.menu-open .ico{z-index:60}
 @media (prefers-reduced-motion:reduce){.hero,.ov,.ov.solid,.ov.solid.open{transition:none}.ov.open .mnav li{animation:none;opacity:1}}
+
+/* ---------- open-menu colour (option 4): grey wash on the picture, flower colour around it ----------
+   Palette taken from the hand-tinted bouquet: gerbera rose, alstroemeria coral, leaf green. */
+:root{--rose:194,69,125;--coral:224,138,90;--leaf:163,173,85}
+/* grey wash over the framed picture, like a-frame, so it sits with the page */
+.hero::after,.mframe::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(128,128,128,.42);
+  opacity:0;transition:opacity .5s steps(5,end)}
+body.menu-open .hero::after,.ov.open .mframe::after{opacity:1}
+.hero video{transition:filter .5s steps(5,end)}
+body.menu-open .hero video{filter:saturate(.6) contrast(.93)}
+/* a thin hand-tinted bleed behind the frame that drifts slowly, in small steps */
+.hero::before,.mframe::before{content:"";position:absolute;inset:-5px;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 55% at 18% 22%,rgba(var(--rose),.95),transparent 70%),
+    radial-gradient(40% 55% at 82% 78%,rgba(var(--coral),.9),transparent 70%),
+    radial-gradient(45% 50% at 55% 100%,rgba(var(--leaf),.85),transparent 70%),
+    radial-gradient(35% 50% at 92% 8%,rgba(var(--rose),.6),transparent 70%);
+  background-size:160% 160%;filter:blur(7px);opacity:0;transition:opacity .5s steps(5,end)}
+body.menu-open .hero::before,.ov.open .mframe::before{opacity:.8;animation:bleed 14s steps(56) infinite alternate}
+@keyframes bleed{
+  0%{background-position:0% 0%,100% 100%,50% 100%,100% 0%}
+  33%{background-position:30% 20%,70% 85%,20% 90%,80% 20%}
+  66%{background-position:60% 10%,40% 100%,70% 80%,100% 40%}
+  100%{background-position:100% 30%,10% 70%,40% 100%,60% 0%}}
+.mframe{overflow:visible}
+.mframe img{position:relative}
+/* each dash takes one flower colour */
+.mnav li:nth-child(1) a::after,.mnav li:nth-child(1) a::before{background:rgb(var(--rose));box-shadow:0 0 5px rgb(var(--rose));opacity:.95}
+.mnav li:nth-child(2) a::after,.mnav li:nth-child(2) a::before{background:rgb(var(--coral));box-shadow:0 0 5px rgb(var(--coral));opacity:.95}
+.mnav li:nth-child(3) a::after,.mnav li:nth-child(3) a::before{background:rgb(var(--leaf));box-shadow:0 0 5px rgb(var(--leaf));opacity:.95}
+@media (prefers-reduced-motion:reduce){body.menu-open .hero::before,.ov.open .mframe::before{animation:none}}

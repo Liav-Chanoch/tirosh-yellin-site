@@ -17,6 +17,8 @@ Last updated: 2026-12-16
 
 - 2026-12-16: Agency page, three directions for review at `agency/a/`, `agency/b/`, `agency/c/` (a switcher at the bottom moves between them; not linked from the menu, marked noindex). A: chapters with a big title over a centred picture, closest to a-frame. B: split screen, sticky picture that changes per section. C: one statement line, a small flower picture, three short columns.
 
+- 2026-12-16: open menu, option 4 of the mockups: grey wash over the framed picture (like a-frame), a thin hand-tinted bleed (rose, coral, leaf from the bouquet) behind the frame drifting slowly in small steps, and each menu dash in one flower colour. Same on inner pages. Waiting on Liav's feedback.
+
 ## In progress
 
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
