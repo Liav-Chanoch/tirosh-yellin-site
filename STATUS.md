@@ -13,6 +13,8 @@ Last updated: 2026-12-16
 - 2026-12-16 (same PR): inner-page design system (`assets/css/site.css`) and three draft pages with placeholder text: `agency/` (about and services, with LinkedIn), `designers/`, `contact/` (form).
 - 2026-12-16 (same PR): favicon from the hand-tinted gerbera (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`); share image `assets/img/og-image.jpg` from the homepage poster, Open Graph tags on all pages.
 
+- 2026-12-16 (branch `claude/project-thread-7d8z8b`, PR open): thinner, more elegant menu: links in Jost Light, grey, wide tracking; hairline dashes; thinner hamburger, close mark and Instagram outline.
+
 ## In progress
 
 - PR review by Liav.
@@ -27,6 +29,7 @@ Last updated: 2026-12-16
 - Domain stays disconnected until Liav says so. Never touch MX records.
 
 - 2026-12-16 (Liav's answers): menu pages are Contact, About/Services (agency), Press/Collabs, Designers. Menu is a full-screen overlay.
+- 2026-12-16: menu links use Jost Light (close to the reference's thin geometric sans); Montserrat stays for other small text.
 - 2026-12-16 (update): menu has three items only: Agency, Designers, Contact. Direction is mainly a-frameagency.com. The black full-screen overlay was replaced; the Press page was removed.
 - 2026-12-16: about 6 designers, names and maybe selected images. No page per designer. Layout of the Designers page still open.
 - 2026-12-16: site is English only. No copy exists yet; Tirosh will supply it. Squarespace content is not copied.
