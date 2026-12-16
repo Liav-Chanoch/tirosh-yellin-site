@@ -21,7 +21,7 @@
   ov.setAttribute('aria-label', 'Menu');
   const portrait = innerHeight > innerWidth;
   ov.innerHTML =
-    (home ? '' : `<a class="mframe" href="${root}" aria-label="Home"><img src="${root}poster-${portrait ? 'mobile' : 'desktop'}.jpg" alt=""></a>`) +
+    (home ? '' : `<a class="mframe" href="${root}" aria-label="Home"><img src="${root}assets/img/menu-${portrait ? 'm2' : 'd1'}.jpg" alt=""></a>`) +
     '<nav class="mnav"><ul>' +
     items.map(([slug, label]) =>
       `<li><a href="${root}${slug}/"${slug === here ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') +
@@ -29,12 +29,21 @@
   document.body.appendChild(ov);
 
   // homepage: the hero scales into the frame. Work out the transform and crop from the frame's place on screen.
-  let fit = () => {};
+  let fit = () => {}, pickStill = () => {};
   if (home) {
     const hero = document.querySelector('.hero');
     const glow = document.createElement('div'); glow.className = 'mglow'; glow.setAttribute('aria-hidden', 'true');
     const probe = document.createElement('div'); probe.className = 'mprobe'; probe.setAttribute('aria-hidden', 'true');
     hero.before(glow); document.body.appendChild(probe);
+    // the menu always shows the flowers in full colour: a baked still (grey wash everywhere but the flowers)
+    // fades in over the paused film, matched to the photo on screen
+    const still = document.createElement('img'); still.className = 'mstill'; still.alt = ''; still.setAttribute('aria-hidden', 'true');
+    hero.appendChild(still);
+    const stills = ['d1', 'd2', 'm1', 'm2'].map((k) => { const i = new Image(); i.src = `${root}assets/img/menu-${k}.jpg`; return i.src; });
+    pickStill = () => {
+      const t = video.currentTime || 0, mobile = (video.currentSrc || video.src).includes('mobile');
+      still.src = mobile ? stills[t < 4 ? 2 : 3] : stills[t >= 5.2 && t < 16.2 ? 1 : 0];
+    };
     fit = () => {
       const f = probe.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
       const s = Math.max(f.width / vw, f.height / vh);           // cover the frame, keep the picture's proportions
@@ -58,7 +67,7 @@
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
     if (home) {
-      if (open) fit();
+      if (open) { fit(); pickStill(); }
       document.body.dataset.menu = open ? 'open' : '';
       if (open) video.pause(); else { const r = video.play?.(); r?.catch?.(() => {}); }
     }
