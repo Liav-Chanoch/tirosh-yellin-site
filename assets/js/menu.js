@@ -36,9 +36,8 @@
   let fit = () => {}, pickStill = () => {};
   if (home) {
     const hero = document.querySelector('.hero');
-    const glow = document.createElement('div'); glow.className = 'mglow'; glow.setAttribute('aria-hidden', 'true');
     const probe = document.createElement('div'); probe.className = 'mprobe'; probe.setAttribute('aria-hidden', 'true');
-    hero.before(glow); document.body.appendChild(probe);
+    document.body.appendChild(probe);
     // the menu always shows the flowers in full colour: a baked still (grey wash everywhere but the flowers)
     // fades in over the paused film, matched to the photo on screen
     const still = document.createElement('img'); still.className = 'mstill'; still.alt = ''; still.setAttribute('aria-hidden', 'true');
