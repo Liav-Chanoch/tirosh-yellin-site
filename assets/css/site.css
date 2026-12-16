@@ -1,7 +1,7 @@
 /* Inner-page design system.
    VOICE: quiet luxury, little text. COLOUR: black ground, white type, champagne #E6D5B8 for accents only.
    TYPE: Bodoni Moda for the wordmark and headings, Montserrat for small text. IMAGES: black and white.
-   MOTION: stepped, stop-motion style (steps() timing), never one smooth fade. */
+   MOTION: interface movement is smooth and modern (one easing curve). Only the hero film keeps its stepped colour. */
 :root{
   color-scheme:dark;
   --ink:#000;--paper:#fff;--champ:#E6D5B8;
@@ -12,7 +12,7 @@
   --head:clamp(64px,7.4vw,104px);
 }
 *{box-sizing:border-box;margin:0}
-html{background:var(--ink)}
+html{background:var(--ink);scroll-behavior:smooth}
 body{min-height:100vh;background:var(--ink);color:var(--paper);font:400 15px/1.75 var(--sans);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%;height:auto}
@@ -56,9 +56,9 @@ h3,.h3{font:400 clamp(1.25rem,1.6vw,1.55rem)/1.2 var(--serif);font-optical-sizin
 .tlink:hover,.tlink:focus-visible{color:var(--champ);border-color:var(--champ)}
 
 /* stepped entrance: content appears in 4 short beats */
-.reveal{animation:rv .64s steps(4,end) both}
+.reveal{animation:rv .9s cubic-bezier(.22,1,.36,1) both}
 .reveal.d1{animation-delay:.14s}.reveal.d2{animation-delay:.28s}.reveal.d3{animation-delay:.42s}
-@keyframes rv{from{opacity:0}to{opacity:1}}
+@keyframes rv{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ---------- footer ---------- */
 .foot{padding:0 var(--gut) 40px;max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}

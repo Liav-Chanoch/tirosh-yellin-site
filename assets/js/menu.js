@@ -1,7 +1,7 @@
 // Menu, a-frame style. Builds the menu layer once and wires the hamburger.
 // Each page sets <body data-root="..."> to the path back to the site root ("" on the homepage, "../" inside a folder)
 // and data-page="<slug>" to mark the current page.
-// Homepage: a tap anywhere (or the hamburger) shrinks and freezes the hero video and shows the links.
+// Homepage: a tap anywhere (or the hamburger) smoothly shrinks and freezes the hero video and shows the links.
 // Inner pages: the hamburger opens the same layout over black, with the homepage still in the frame.
 (() => {
   const root = document.body.dataset.root || '';
@@ -28,6 +28,24 @@
     '</ul></nav>';
   document.body.appendChild(ov);
 
+  // homepage: the hero scales into the frame. Work out the transform and crop from the frame's place on screen.
+  let fit = () => {};
+  if (home) {
+    const hero = document.querySelector('.hero');
+    const glow = document.createElement('div'); glow.className = 'mglow'; glow.setAttribute('aria-hidden', 'true');
+    const probe = document.createElement('div'); probe.className = 'mprobe'; probe.setAttribute('aria-hidden', 'true');
+    hero.before(glow); document.body.appendChild(probe);
+    fit = () => {
+      const f = probe.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+      const s = Math.max(f.width / vw, f.height / vh);           // cover the frame, keep the picture's proportions
+      const tx = f.left + f.width / 2 - (s * vw) / 2, ty = f.top + f.height / 2 - (s * vh) / 2;
+      const cx = (s * vw - f.width) / 2 / s, cy = (s * vh - f.height) / 2 / s;
+      hero.style.setProperty('--hero-t', `translate(${tx}px,${ty}px) scale(${s})`);
+      hero.style.setProperty('--hero-clip', `inset(${cy}px ${cx}px ${cy}px ${cx}px)`);
+    };
+    fit(); addEventListener('resize', fit);
+  }
+
   const btn = document.querySelector('.ico.menu');
   if (!btn) return;
   btn.setAttribute('aria-controls', 'site-menu');
@@ -40,6 +58,7 @@
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
     if (home) {
+      if (open) fit();
       document.body.dataset.menu = open ? 'open' : '';
       if (open) video.pause(); else { const r = video.play?.(); r?.catch?.(() => {}); }
     }

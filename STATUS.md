@@ -19,6 +19,8 @@ Last updated: 2026-12-16
 
 - 2026-12-16: open menu, option 4 of the mockups: grey wash over the framed picture (like a-frame), a thin hand-tinted bleed (rose, coral, leaf from the bouquet) behind the frame drifting slowly in small steps, and each menu dash in one flower colour. Same on inner pages. Waiting on Liav's feedback.
 
+- 2026-12-16: smooth motion for the menu: the hero now scales into the frame (GPU transform plus crop, one easing curve) instead of stepping; grey wash, colour bleed and links fade and glide in smoothly; inner-page frame settles in from slightly larger. Page reveals and scrolling are smooth too.
+
 ## In progress
 
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
@@ -28,6 +30,7 @@ Last updated: 2026-12-16
 
 - 2026-12-16: Static site, plain HTML/CSS/JS, no build step.
 - 2026-12-16: Preview host is GitHub Pages from `main`. One branch per page or feature, merged on Liav's approval.
+- 2026-12-16: motion rule: interface movement (scrolling, shrinking, expanding, fades) is smooth and modern. Only the hero film keeps its stepped, stop-motion colour.
 - Design direction (from the design phase): minimal, black and white with hand-tinted flowers, stepped stop-motion transitions, Bodoni Moda wordmark, Montserrat small text, champagne #E6D5B8.
 - The wordmark is burned into the hero videos for the colour sync. Keep the homepage as it is if other pages need a live HTML wordmark.
 - Domain stays disconnected until Liav says so. Never touch MX records.
