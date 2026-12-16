@@ -8,6 +8,8 @@
   const here = document.body.dataset.page || '';
   const video = document.querySelector('.hero video');
   const home = !!video;
+  // the three flower colours, in menu order: hovering a link shows that flower's full colour in the frame
+  const FLOWERS = ['rose', 'coral', 'leaf'];
   const items = [
     ['agency', 'Agency'],
     ['designers', 'Designers'],
@@ -21,7 +23,8 @@
   ov.setAttribute('aria-label', 'Menu');
   const portrait = innerHeight > innerWidth;
   ov.innerHTML =
-    (home ? '' : `<a class="mframe" href="${root}" aria-label="Home"><img src="${root}assets/img/menu-${portrait ? 'm2' : 'd1'}.jpg" alt=""></a>`) +
+    (home ? '' : `<a class="mframe" href="${root}" aria-label="Home"><img src="${root}assets/img/menu-${portrait ? 'm2' : 'd1'}.jpg" alt="">` +
+      FLOWERS.map((f) => `<img class="mlayer ${f}" src="${root}assets/img/menu-${portrait ? 'm2' : 'd1'}-${f}.webp" alt="">`).join('') + '</a>') +
     '<nav class="mnav"><ul>' +
     items.map(([slug, label]) =>
       `<li><a href="${root}${slug}/"${slug === here ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') +
@@ -39,10 +42,14 @@
     // fades in over the paused film, matched to the photo on screen
     const still = document.createElement('img'); still.className = 'mstill'; still.alt = ''; still.setAttribute('aria-hidden', 'true');
     hero.appendChild(still);
-    const stills = ['d1', 'd2', 'm1', 'm2'].map((k) => { const i = new Image(); i.src = `${root}assets/img/menu-${k}.jpg`; return i.src; });
+    const layers = FLOWERS.map((f) => { const i = document.createElement('img'); i.className = `mlayer ${f}`; i.alt = ''; i.setAttribute('aria-hidden', 'true'); hero.appendChild(i); return i; });
+    const keys = ['d1', 'd2', 'm1', 'm2'];
+    keys.forEach((k) => [k, ...FLOWERS.map((f) => `${k}-${f}`)].forEach((n) => { new Image().src = `${root}assets/img/menu-${n}.${n.includes('-') ? 'webp' : 'jpg'}`; }));
     pickStill = () => {
       const t = video.currentTime || 0, mobile = (video.currentSrc || video.src).includes('mobile');
-      still.src = mobile ? stills[t < 4 ? 2 : 3] : stills[t >= 5.2 && t < 16.2 ? 1 : 0];
+      const k = mobile ? (t < 4 ? 'm1' : 'm2') : (t >= 5.2 && t < 16.2 ? 'd2' : 'd1');
+      still.src = `${root}assets/img/menu-${k}.jpg`;
+      layers.forEach((l, i) => { l.src = `${root}assets/img/menu-${k}-${FLOWERS[i]}.webp`; });
     };
     fit = () => {
       const f = probe.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
@@ -64,6 +71,7 @@
   const set = (open) => {
     ov.classList.toggle('open', open);
     document.body.classList.toggle('menu-open', open);
+    if (!open) delete document.body.dataset.hl;
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
     if (home) {
@@ -72,6 +80,12 @@
       if (open) video.pause(); else { const r = video.play?.(); r?.catch?.(() => {}); }
     }
   };
+  // hovering or focusing a link lights its flower
+  ov.querySelectorAll('.mnav a').forEach((a, i) => {
+    const on = () => { document.body.dataset.hl = FLOWERS[i]; }, off = () => { delete document.body.dataset.hl; };
+    a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+    a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
+  });
   btn.addEventListener('click', (e) => { e.stopPropagation(); set(!isOpen()); });
   // a tap on the open layer, outside the links, closes it
   ov.addEventListener('click', (e) => { if (!e.target.closest('a')) set(false); });

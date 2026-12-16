@@ -23,6 +23,8 @@ Last updated: 2026-12-16
 
 - 2026-12-16: open menu always shows the flowers in full colour: a baked still (`assets/img/menu-d1/d2/m1/m2.jpg`, grey wash everywhere except the flowers) fades in over the paused film, matched to the photo on screen. Inner pages show the same still. Stills are made by `bake.py` logic: wash = 42% toward mid grey, flowers masked by colour.
 
+- 2026-12-16: menu hover: the still is washed all over (flowers in colour but under the wash). Hovering agency / designers / contact slowly lifts the wash off the flower in that link's dash colour (rose gerbera / coral alstroemeria / green stems and leaves), via one transparent layer per flower (`assets/img/menu-*-rose|coral|leaf.webp`). Same on inner pages.
+
 ## In progress
 
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
