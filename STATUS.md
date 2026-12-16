@@ -6,7 +6,7 @@ Last updated: 2026-12-16
 
 - 2026-12-16: Repo created. Homepage from the design phase committed as the starting point (`index.html`, two hero videos, two posters).
 - 2026-12-16: README with local server instructions and branch workflow.
-- 2026-12-16: GitHub Pages preview from `main` (see README for the link).
+- 2026-12-16: GitHub Pages preview live from `main`: https://liav-chanoch.github.io/tirosh-yellin-site/ (checked: page loads, desktop video autoplays, all four media files serve).
 
 ## In progress
 
