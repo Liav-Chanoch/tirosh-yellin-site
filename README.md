@@ -7,6 +7,11 @@ Static website: plain HTML, CSS and JS. No build step. GitHub Pages serves the f
 - `index.html`: homepage (full-screen looping hero video, menu and Instagram icons)
 - `hero-desktop.mp4` / `hero-mobile.mp4`: background videos, chosen by screen orientation
 - `poster-desktop.jpg` / `poster-mobile.jpg`: still frames shown while a video loads
+- `agency/`, `designers/`, `contact/`: inner pages (each an `index.html`)
+- `assets/css/site.css`: inner-page design system (type, colours, layouts)
+- `assets/css/menu.css` + `assets/js/menu.js`: a-frame style menu (hero shrinks into a frame, links beside it), used on every page. Menu items live in `menu.js`.
+- `assets/img/`: share image, About portrait, icons
+- `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`: tab and home-screen icons
 - `STATUS.md`: living project status (done, in progress, decisions, open questions)
 
 ## Run it locally

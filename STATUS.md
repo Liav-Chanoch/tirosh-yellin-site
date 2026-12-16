@@ -8,9 +8,15 @@ Last updated: 2026-12-16
 - 2026-12-16: README with local server instructions and branch workflow.
 - 2026-12-16: GitHub Pages preview live from `main`: https://liav-chanoch.github.io/tirosh-yellin-site/ (checked: page loads, desktop video autoplays, all four media files serve).
 
+- 2026-12-16 (branch `claude/project-thread-7d8z8b`, PR open): menu in the a-frame style: a tap anywhere on the homepage (or the hamburger) shrinks and freezes the hero into a centred frame, with the links agency, designers, contact on its left (below it on phones). Inner pages open the same layout with the homepage still in the frame. Stepped motion; Esc or a tap outside the links closes it.
+- 2026-12-16 (same PR): Instagram icon linked to https://www.instagram.com/titi_the_agent/.
+- 2026-12-16 (same PR): inner-page design system (`assets/css/site.css`) and three draft pages with placeholder text: `agency/` (about and services, with LinkedIn), `designers/`, `contact/` (form).
+- 2026-12-16 (same PR): favicon from the hand-tinted gerbera (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`); share image `assets/img/og-image.jpg` from the homepage poster, Open Graph tags on all pages.
+
 ## In progress
 
-- Content questions for the remaining pages (menu pages, designers, texts, contact, Instagram URL, menu style, Squarespace content, favicon). Waiting on Liav's answers.
+- PR review by Liav.
+- Contact form: needs the destination email and a Web3Forms access key (see Open questions).
 
 ## Decisions
 
@@ -20,16 +26,23 @@ Last updated: 2026-12-16
 - The wordmark is burned into the hero videos for the colour sync. Keep the homepage as it is if other pages need a live HTML wordmark.
 - Domain stays disconnected until Liav says so. Never touch MX records.
 
+- 2026-12-16 (Liav's answers): menu pages are Contact, About/Services (agency), Press/Collabs, Designers. Menu is a full-screen overlay.
+- 2026-12-16 (update): menu has three items only: Agency, Designers, Contact. Direction is mainly a-frameagency.com. The black full-screen overlay was replaced; the Press page was removed.
+- 2026-12-16: about 6 designers, names and maybe selected images. No page per designer. Layout of the Designers page still open.
+- 2026-12-16: site is English only. No copy exists yet; Tirosh will supply it. Squarespace content is not copied.
+- 2026-12-16: contact by a form that sends to email. Form service: Web3Forms (free tier, static-friendly, destination email stays hidden behind an access key).
+- 2026-12-16: About links to LinkedIn https://www.linkedin.com/in/tiroshyellin/.
+- 2026-12-16: favicon from the coloured flower; share image like the homepage.
+- 2026-12-16: GitHub Pages is the working preview of the final site; the domain is connected later.
+
 ## Open questions
 
-- Pages behind the menu, and whether the menu is a full-screen overlay.
-- Designers: how many, and what material each has.
-- Existing text and languages; Hebrew/English switch?
-- Contact method; Instagram URL.
-- Squarespace draft content: can it be copied?
-- Favicon and social share image.
+- Contact form: destination is agency@tiroshyellin.com (2026-12-16). Waiting on the Web3Forms access key. The inbox owner creates the access key at web3forms.com, then it replaces `YOUR_WEB3FORMS_ACCESS_KEY` in `contact/index.html`.
+- Whether Press/Collabs returns, as a section of Agency or its own page.
+- Designers page layout (grid of 6 with images, or names only).
+- Copy for all pages (Tirosh).
+- When the domain is connected, update the absolute URLs in the Open Graph and canonical tags.
 
 ## Known issues
 
-- Hamburger and Instagram icons are not linked yet.
 - Desktop video: a faint smear for about 0.25 s on photo 1 where the hand held the gerbera.
