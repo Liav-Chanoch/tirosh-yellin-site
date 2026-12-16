@@ -1,0 +1,47 @@
+# Tirosh Yellin Agency
+
+Static website: plain HTML, CSS and JS. No build step. GitHub Pages serves the files as they are.
+
+## Files
+
+- `index.html`: homepage (full-screen looping hero video, menu and Instagram icons)
+- `hero-desktop.mp4` / `hero-mobile.mp4`: background videos, chosen by screen orientation
+- `poster-desktop.jpg` / `poster-mobile.jpg`: still frames shown while a video loads
+- `STATUS.md`: living project status (done, in progress, decisions, open questions)
+
+## Run it locally
+
+From the repo folder, start any static server, then open the address it prints.
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+or, with Node installed:
+
+```sh
+npx serve .
+```
+
+Open the page through the server, not by double-clicking `index.html`: some browsers will not autoplay video from `file://`.
+
+To check the phone version, open the browser dev tools and switch to a portrait device size. The page swaps to `hero-mobile.mp4` when the window is taller than it is wide.
+
+## Preview
+
+GitHub Pages publishes `main`: https://liav-chanoch.github.io/tirosh-yellin-site/
+
+Setup (once): Settings > Pages > Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
+
+## Workflow
+
+1. One branch per page or feature, for example `page/designers` or `feature/menu-overlay`.
+2. Check it locally, then open a pull request into `main`.
+3. Liav reviews. On approval the branch is merged and the Pages preview updates within a minute or two.
+
+Keep every asset web-sized. The two hero videos together are about 5 MB.
+
+## Domain
+
+Not connected yet, on purpose. Do not touch DNS or MX records until Liav says so.

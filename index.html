@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tirosh Yellin Agency</title>
+<meta name="description" content="Tirosh Yellin Agency — bridal fashion.">
+<style>
+/* VOICE: quiet luxury, one screen. IDEA: a fashion agency's front door. PICTURE: the looping hero film.
+   COLOUR: black ground, white icons. TYPE: none on the page; the wordmark lives in the film. LAYOUT: full-bleed, two corner icons. */
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{position:fixed;inset:0}
+.hero video{width:100%;height:100%;object-fit:cover;display:block}
+/* icon sizes and positions measured from a-frameagency.com: 1.63vw wide, centred 16.6% and 81.5% across, 2.7vw from the top */
+.ico{position:fixed;top:calc(2.7vw - var(--s)/2);width:var(--s);height:var(--s);--s:max(1.63vw,22px);
+  display:grid;place-items:center;background:none;border:0;padding:0;color:#fff;cursor:pointer;z-index:2}
+@media (max-width:700px){.ico{top:18px}}
+.menu{left:calc(16.6vw - var(--s)/2)}
+.insta{left:calc(81.5vw - var(--s)/2)}
+.ico svg{width:100%;height:100%;display:block}
+.ico:focus-visible{outline:1px solid #fff;outline-offset:6px}
+:fullscreen video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+</style>
+</head>
+<body>
+<main class="hero">
+  <video id="v" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-label="Tirosh Yellin Agency"></video>
+</main>
+<button class="ico menu" aria-label="Menu">
+  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 8h48M0 24h48M0 40h48"/></svg>
+</button>
+<button class="ico insta" aria-label="Instagram">
+  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><rect x="2" y="2" width="44" height="44" rx="12"/><circle cx="24" cy="24" r="10"/><circle cx="36.7" cy="11.3" r="2.8" fill="currentColor" stroke="none"/></svg>
+</button>
+<script>{const v=document.getElementById('v');let cur='';
+const pick=()=>{const m=innerHeight>innerWidth;const src=m?'hero-mobile.mp4':'hero-desktop.mp4';if(src===cur)return;cur=src;
+v.poster=m?'poster-mobile.jpg':'poster-desktop.jpg';
+v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+v.src=src;v.load();go()};
+const go=()=>{const r=v.play?.();if(r&&r.catch)r.catch(()=>{})};
+v.addEventListener('canplay',go);
+['touchstart','click'].forEach(e=>addEventListener(e,go,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+pick();addEventListener('resize',pick);}</script>
+</body>
+</html>
