@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tirosh Yellin Agency</title>
-<meta name="description" content="Tirosh Yellin Agency — bridal fashion.">
+<meta name="description" content="Tirosh Yellin Agency: bridal fashion connoisseurs.">
+<link rel="canonical" href="https://liav-chanoch.github.io/tirosh-yellin-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tirosh Yellin Agency">
+<meta property="og:title" content="Tirosh Yellin Agency">
+<meta property="og:description" content="Bridal Fashion Connoisseurs.">
+<meta property="og:url" content="https://liav-chanoch.github.io/tirosh-yellin-site/">
+<meta property="og:image" content="https://liav-chanoch.github.io/tirosh-yellin-site/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/menu.css">
 <style>
 /* VOICE: quiet luxury, one screen. IDEA: a fashion agency's front door. PICTURE: the looping hero film.
    COLOUR: black ground, white icons. TYPE: none on the page; the wordmark lives in the film. LAYOUT: full-bleed, two corner icons. */
@@ -25,16 +42,17 @@ html,body{height:100%;background:#000;overflow:hidden}
 :fullscreen video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 </style>
 </head>
-<body>
+<body data-root="">
 <main class="hero">
   <video id="v" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-label="Tirosh Yellin Agency"></video>
 </main>
 <button class="ico menu" aria-label="Menu">
-  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 8h48M0 24h48M0 40h48"/></svg>
+  <svg class="bars" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 8h48M0 24h48M0 40h48"/></svg>
+  <svg class="x" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l36 36M42 6L6 42"/></svg>
 </button>
-<button class="ico insta" aria-label="Instagram">
+<a class="ico insta" href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener" aria-label="Instagram">
   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><rect x="2" y="2" width="44" height="44" rx="12"/><circle cx="24" cy="24" r="10"/><circle cx="36.7" cy="11.3" r="2.8" fill="currentColor" stroke="none"/></svg>
-</button>
+</a>
 <script>{const v=document.getElementById('v');let cur='';
 const pick=()=>{const m=innerHeight>innerWidth;const src=m?'hero-mobile.mp4':'hero-desktop.mp4';if(src===cur)return;cur=src;
 v.poster=m?'poster-mobile.jpg':'poster-desktop.jpg';
@@ -45,5 +63,6 @@ v.addEventListener('canplay',go);
 ['touchstart','click'].forEach(e=>addEventListener(e,go,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
 pick();addEventListener('resize',pick);}</script>
+<script src="assets/js/menu.js"></script>
 </body>
 </html>

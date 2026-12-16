@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Tirosh Yellin Agency</title>
+<meta name="description" content="Contact Tirosh Yellin Agency.">
+<link rel="canonical" href="https://liav-chanoch.github.io/tirosh-yellin-site/contact/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tirosh Yellin Agency">
+<meta property="og:title" content="Contact | Tirosh Yellin Agency">
+<meta property="og:description" content="Contact Tirosh Yellin Agency.">
+<meta property="og:url" content="https://liav-chanoch.github.io/tirosh-yellin-site/contact/">
+<meta property="og:image" content="https://liav-chanoch.github.io/tirosh-yellin-site/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/menu.css">
+</head>
+<body data-root="../" data-page="contact">
+<div class="bar" aria-hidden="true"></div>
+<button class="ico menu" aria-label="Menu"><svg class="bars" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 8h48M0 24h48M0 40h48"/></svg><svg class="x" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l36 36M42 6L6 42"/></svg></button>
+<a class="mark" href="../" aria-label="Tirosh Yellin Agency, home"><b>TIROSH YELLIN</b><i>AGENCY</i></a>
+<a class="ico insta" href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><rect x="2" y="2" width="44" height="44" rx="12"/><circle cx="24" cy="24" r="10"/><circle cx="36.7" cy="11.3" r="2.8" fill="currentColor" stroke="none"/></svg></a>
+<main>
+  <section class="split">
+    <div>
+      <p class="eyebrow reveal">Contact</p>
+      <h1 class="reveal d1">Get in touch</h1>
+      <p class="lede reveal d2" style="margin-top:1.4em">Placeholder. One line inviting designers, press and partners to write.</p>
+      <p class="reveal d3" style="margin-top:2.6em"><a class="tlink" href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <form class="form reveal d2" id="contact" action="https://api.web3forms.com/submit" method="POST">
+      <!-- Web3Forms: paste the access key generated for the destination inbox (keys are public by design). -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New enquiry from the website">
+      <input type="hidden" name="from_name" value="Tirosh Yellin Agency website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-topic">Enquiry</label>
+        <select id="f-topic" name="enquiry">
+          <option>Designer representation</option><option>Press</option><option>Collaboration</option><option>Other</option>
+        </select></div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+      <button class="btn" type="submit">Send</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer class="foot small">
+  <span>&copy; <span class="yr">2026</span> Tirosh Yellin Agency</span>
+  <span><a href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener">Instagram</a></span>
+</footer>
+<script src="../assets/js/menu.js"></script>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
+<script>{const f=document.getElementById('contact'),st=f.querySelector('.status'),b=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();
+  if(f.access_key.value.startsWith('YOUR_')){st.textContent='The form is not connected yet.';return}
+  b.disabled=true;st.textContent='Sending…';
+  try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
+    const j=await r.json();
+    if(j.success){f.reset();st.textContent='Thank you. Your message has been sent.'}else{st.textContent='Something went wrong. Please try again, or write on Instagram.'}}
+  catch(_){st.textContent='Something went wrong. Please try again, or write on Instagram.'}
+  b.disabled=false})}</script>
+</body>
+</html>

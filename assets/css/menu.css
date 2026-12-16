@@ -1,0 +1,30 @@
+/* Full-screen menu overlay. Shared by the homepage and the inner pages.
+   Motion is stepped (stop-motion): short holds joined by short fades, never one smooth fade. */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  visibility:hidden;opacity:0;transition:opacity .42s steps(4,end),visibility 0s linear .42s}
+.ov.open{visibility:visible;opacity:1;transition:opacity .42s steps(4,end),visibility 0s}
+.ov nav ul{list-style:none;margin:0;padding:0;text-align:center}
+.ov nav li{opacity:0}
+.ov.open nav li{animation:ov-in .5s steps(3,end) both}
+.ov.open nav li:nth-child(1){animation-delay:.12s}
+.ov.open nav li:nth-child(2){animation-delay:.22s}
+.ov.open nav li:nth-child(3){animation-delay:.32s}
+.ov.open nav li:nth-child(4){animation-delay:.42s}
+@keyframes ov-in{from{opacity:0}to{opacity:1}}
+.ov nav a{display:inline-block;padding:.12em .2em;color:#fff;text-decoration:none;
+  font-family:'Bodoni Moda',Didot,'Bodoni 72',serif;font-weight:400;font-optical-sizing:auto;
+  font-size:clamp(2.1rem,5.6vw,4.6rem);line-height:1.18;letter-spacing:-.035em}
+.ov nav a:hover,.ov nav a:focus-visible,.ov nav a[aria-current=page]{color:#E6D5B8}
+.ov nav a:focus-visible{outline:1px solid #E6D5B8;outline-offset:4px}
+.ov-foot{position:absolute;bottom:max(5vh,28px);left:0;right:0;text-align:center;
+  font:500 11px/1 Montserrat,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.ov-foot a{color:inherit;text-decoration:none;margin:0 1.1em}
+.ov-foot a:hover,.ov-foot a:focus-visible{color:#E6D5B8}
+/* the hamburger turns into a close mark while the menu is open */
+.ico .x{display:none}
+body.menu-open .ico.menu .bars{display:none}
+body.menu-open .ico.menu .x{display:block}
+body.menu-open{overflow:hidden}
+body.menu-open .ico{z-index:60}
+@media (prefers-reduced-motion:reduce){.ov,.ov.open{transition:none}.ov.open nav li{animation:none;opacity:1}}
