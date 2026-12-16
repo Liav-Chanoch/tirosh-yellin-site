@@ -21,6 +21,8 @@ Last updated: 2026-12-16
 
 - 2026-12-16: smooth motion for the menu: the hero now scales into the frame (GPU transform plus crop, one easing curve) instead of stepping; grey wash, colour bleed and links fade and glide in smoothly; inner-page frame settles in from slightly larger. Page reveals and scrolling are smooth too.
 
+- 2026-12-16: open menu always shows the flowers in full colour: a baked still (`assets/img/menu-d1/d2/m1/m2.jpg`, grey wash everywhere except the flowers) fades in over the paused film, matched to the photo on screen. Inner pages show the same still. Stills are made by `bake.py` logic: wash = 42% toward mid grey, flowers masked by colour.
+
 ## In progress
 
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
