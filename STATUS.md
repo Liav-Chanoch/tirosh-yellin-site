@@ -27,6 +27,8 @@ Last updated: 2026-12-16
 
 - 2026-12-16: colour bleed around the menu frame removed (Liav). Coloured dashes and the hover flower reveal stay.
 
+- 2026-12-16: menu still changed (Liav): the whole frame is black and white under the grey wash, flowers included; the wordmark is champagne, not white. Hovering a link brings colour into its flower only (gerberas / alstroemerias / stems). Flower heads are split into gerbera and alstroemeria by blob, not by hue alone, so each link lights one kind.
+
 ## In progress
 
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.

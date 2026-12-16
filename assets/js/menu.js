@@ -10,7 +10,7 @@
   const home = !!video;
   // the three flower colours, in menu order: hovering a link shows that flower's full colour in the frame
   const FLOWERS = ['rose', 'coral', 'leaf'];
-  const IMGV = '?v=2'; // bump when the menu stills or flower layers are re-baked
+  const IMGV = '?v=3'; // bump when the menu stills or flower layers are re-baked
   const items = [
     ['agency', 'Agency'],
     ['designers', 'Designers'],
