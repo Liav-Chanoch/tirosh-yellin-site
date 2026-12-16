@@ -10,6 +10,7 @@
   const home = !!video;
   // the three flower colours, in menu order: hovering a link shows that flower's full colour in the frame
   const FLOWERS = ['rose', 'coral', 'leaf'];
+  const IMGV = '?v=2'; // bump when the menu stills or flower layers are re-baked
   const items = [
     ['agency', 'Agency'],
     ['designers', 'Designers'],
@@ -23,8 +24,8 @@
   ov.setAttribute('aria-label', 'Menu');
   const portrait = innerHeight > innerWidth;
   ov.innerHTML =
-    (home ? '' : `<a class="mframe" href="${root}" aria-label="Home"><img src="${root}assets/img/menu-${portrait ? 'm2' : 'd1'}.jpg" alt="">` +
-      FLOWERS.map((f) => `<img class="mlayer ${f}" src="${root}assets/img/menu-${portrait ? 'm2' : 'd1'}-${f}.webp" alt="">`).join('') + '</a>') +
+    (home ? '' : `<a class="mframe" href="${root}" aria-label="Home"><img src="${root}assets/img/menu-${portrait ? 'm2' : 'd1'}.jpg${IMGV}" alt="">` +
+      FLOWERS.map((f) => `<img class="mlayer ${f}" src="${root}assets/img/menu-${portrait ? 'm2' : 'd1'}-${f}.webp${IMGV}" alt="">`).join('') + '</a>') +
     '<nav class="mnav"><ul>' +
     items.map(([slug, label]) =>
       `<li><a href="${root}${slug}/"${slug === here ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') +
@@ -44,12 +45,12 @@
     hero.appendChild(still);
     const layers = FLOWERS.map((f) => { const i = document.createElement('img'); i.className = `mlayer ${f}`; i.alt = ''; i.setAttribute('aria-hidden', 'true'); hero.appendChild(i); return i; });
     const keys = ['d1', 'd2', 'm1', 'm2'];
-    keys.forEach((k) => [k, ...FLOWERS.map((f) => `${k}-${f}`)].forEach((n) => { new Image().src = `${root}assets/img/menu-${n}.${n.includes('-') ? 'webp' : 'jpg'}`; }));
+    keys.forEach((k) => [k, ...FLOWERS.map((f) => `${k}-${f}`)].forEach((n) => { new Image().src = `${root}assets/img/menu-${n}.${n.includes('-') ? 'webp' : 'jpg'}${IMGV}`; }));
     pickStill = () => {
       const t = video.currentTime || 0, mobile = (video.currentSrc || video.src).includes('mobile');
       const k = mobile ? (t < 4 ? 'm1' : 'm2') : (t >= 5.2 && t < 16.2 ? 'd2' : 'd1');
-      still.src = `${root}assets/img/menu-${k}.jpg`;
-      layers.forEach((l, i) => { l.src = `${root}assets/img/menu-${k}-${FLOWERS[i]}.webp`; });
+      still.src = `${root}assets/img/menu-${k}.jpg${IMGV}`;
+      layers.forEach((l, i) => { l.src = `${root}assets/img/menu-${k}-${FLOWERS[i]}.webp${IMGV}`; });
     };
     fit = () => {
       const f = probe.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
