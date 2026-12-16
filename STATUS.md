@@ -25,6 +25,8 @@ Last updated: 2026-12-16
 
 - 2026-12-16: menu hover: the still is washed all over (flowers in colour but under the wash). Hovering agency / designers / contact slowly lifts the wash off the flower in that link's dash colour (rose gerbera / coral alstroemeria / green stems and leaves), via one transparent layer per flower (`assets/img/menu-*-rose|coral|leaf.webp`). Same on inner pages.
 
+- 2026-12-16: colour bleed around the menu frame removed (Liav). Coloured dashes and the hover flower reveal stay.
+
 ## In progress
 
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
