@@ -1,0 +1,61 @@
+/* Agency page: three design directions for review. The chosen one moves into site.css. */
+:root{--light:Jost,'Avenir Next',Avenir,system-ui,sans-serif}
+.body-l{font:300 clamp(1.15rem,1.75vw,1.75rem)/1.5 var(--light);color:rgba(255,255,255,.84);letter-spacing:.005em}
+.body-l p+p{margin-top:1em}
+.body-m{font:300 clamp(1rem,1.15vw,1.2rem)/1.65 var(--light);color:rgba(255,255,255,.72)}
+.lbl{font:300 12px/1 var(--light);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.lbl.ch{color:var(--champ)}
+.hair{border:0;height:1px;background:rgba(255,255,255,.16)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.contact-grid a{text-decoration:none}.contact-grid a:hover{color:var(--champ)}
+.contact-grid .lbl{display:block;margin-bottom:1.1em}
+@media (max-width:700px){.contact-grid{grid-template-columns:1fr}}
+
+/* switcher between drafts */
+.drafts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:6px;
+  background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.drafts a{font:300 11px/1 var(--light);letter-spacing:.24em;text-transform:lowercase;text-decoration:none;padding:9px 12px;color:rgba(255,255,255,.6)}
+.drafts a[aria-current]{color:#000;background:var(--champ)}
+
+/* ---------- A: chapters (closest to a-frame) ---------- */
+.a main{padding-top:0;max-width:none}
+.chap{position:relative;min-height:100vh;display:grid;place-items:center;padding:calc(var(--head) + 4vh) 0 6vh}
+.chap img{width:min(34vw,460px);aspect-ratio:3/4;object-fit:cover}
+.chap.wide img{width:min(58vw,820px);aspect-ratio:8/7}
+.chap h2{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;margin:0;
+  font:400 clamp(2.8rem,8.4vw,9rem)/1 var(--serif);letter-spacing:.01em;text-transform:uppercase;text-shadow:0 0 30px rgba(0,0,0,.25)}
+.a .copy{max-width:1100px;margin:0 auto;padding:0 var(--gut)}
+.a .copy + .hair{max-width:1100px;margin:clamp(70px,12vh,140px) auto 0}
+.a .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 64px;margin-top:64px}
+.a .svc h3{font:400 clamp(1.3rem,1.8vw,1.7rem)/1.2 var(--serif);margin-bottom:.5em}
+.a .press{list-style:none;padding:0;margin-top:56px}
+.a .press li{display:grid;grid-template-columns:6rem 1fr auto;gap:24px;align-items:baseline;padding:1.3em 0;border-top:1px solid rgba(255,255,255,.14)}
+.a .press li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.a .press b{font:400 1.35rem/1.2 var(--serif)}
+.a .contact-grid{max-width:1100px;margin:clamp(70px,12vh,140px) auto 0;padding:0 var(--gut) 120px}
+@media (max-width:700px){.chap img{width:68vw}.chap.wide img{width:86vw}.a .svc{grid-template-columns:1fr}.a .press li{grid-template-columns:1fr auto}.a .press li>span:first-child{display:none}}
+
+/* ---------- B: split, sticky picture ---------- */
+.b main{max-width:none;padding:0}
+.split2{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.pics{position:sticky;top:0;height:100vh;overflow:hidden}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s steps(4,end)}
+.pics img.on{opacity:1}
+.cols{padding:calc(var(--head) + 10vh) clamp(28px,6vw,110px) 22vh}
+.cols section{min-height:78vh;padding-bottom:12vh}
+.cols h2{font:400 clamp(2.2rem,4vw,3.8rem)/1.04 var(--serif);letter-spacing:-.03em;margin:.5em 0 .8em}
+.cols .svc{list-style:none;padding:0;margin-top:2em}
+.cols .svc li{padding:1.1em 0;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:20px}
+.cols .svc li b{font:400 1.3rem/1.2 var(--serif)}
+.b .contact-grid{grid-template-columns:1fr;gap:28px}
+@media (max-width:800px){.split2{grid-template-columns:1fr}.pics{position:relative;height:62vh}.pics img:not(:first-child){display:none}.pics img:first-child{opacity:1}.cols{padding-top:60px}.cols section{min-height:0}}
+
+/* ---------- C: one statement ---------- */
+.c main{max-width:1240px}
+.statement{min-height:calc(100vh - var(--head) - 8vh);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4vh}
+.statement p.big{font:400 clamp(2.2rem,5.4vw,5.4rem)/1.08 var(--serif);letter-spacing:-.03em;max-width:17ch}
+.statement img{width:min(22vw,260px);aspect-ratio:4/5;object-fit:cover}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,5vw,80px);padding-top:clamp(48px,9vh,100px);border-top:1px solid rgba(255,255,255,.14)}
+.three h3{font:400 clamp(1.35rem,1.9vw,1.8rem)/1.2 var(--serif);margin:1em 0 .7em}
+.c .contact-grid{margin-top:clamp(80px,14vh,160px);padding-top:48px;border-top:1px solid rgba(255,255,255,.14)}
+@media (max-width:800px){.three{grid-template-columns:1fr}.statement img{width:52vw}}

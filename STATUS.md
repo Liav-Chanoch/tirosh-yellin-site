@@ -15,9 +15,11 @@ Last updated: 2026-12-16
 
 - 2026-12-16 (branch `claude/project-thread-7d8z8b`, PR open): thinner, more elegant menu: links in Jost Light, grey, wide tracking; hairline dashes; thinner hamburger, close mark and Instagram outline.
 
+- 2026-12-16: Agency page, three directions for review at `agency/a/`, `agency/b/`, `agency/c/` (a switcher at the bottom moves between them; not linked from the menu, marked noindex). A: chapters with a big title over a centred picture, closest to a-frame. B: split screen, sticky picture that changes per section. C: one statement line, a small flower picture, three short columns.
+
 ## In progress
 
-- PR review by Liav.
+- Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
 - Contact form: needs the destination email and a Web3Forms access key (see Open questions).
 
 ## Decisions
@@ -29,6 +31,7 @@ Last updated: 2026-12-16
 - Domain stays disconnected until Liav says so. Never touch MX records.
 
 - 2026-12-16 (Liav's answers): menu pages are Contact, About/Services (agency), Press/Collabs, Designers. Menu is a full-screen overlay.
+- 2026-12-16: Liav's standing rule during development: Claude merges its own PRs and sends the live link. Domain and DNS still off-limits.
 - 2026-12-16: menu links use Jost Light (close to the reference's thin geometric sans); Montserrat stays for other small text.
 - 2026-12-16 (update): menu has three items only: Agency, Designers, Contact. Direction is mainly a-frameagency.com. The black full-screen overlay was replaced; the Press page was removed.
 - 2026-12-16: about 6 designers, names and maybe selected images. No page per designer. Layout of the Designers page still open.
