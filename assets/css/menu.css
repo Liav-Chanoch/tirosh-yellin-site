@@ -1,30 +1,53 @@
-/* Full-screen menu overlay. Shared by the homepage and the inner pages.
-   Motion is stepped (stop-motion): short holds joined by short fades, never one smooth fade. */
-.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);color:#fff;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  visibility:hidden;opacity:0;transition:opacity .42s steps(4,end),visibility 0s linear .42s}
-.ov.open{visibility:visible;opacity:1;transition:opacity .42s steps(4,end),visibility 0s}
-.ov nav ul{list-style:none;margin:0;padding:0;text-align:center}
-.ov nav li{opacity:0}
-.ov.open nav li{animation:ov-in .5s steps(3,end) both}
-.ov.open nav li:nth-child(1){animation-delay:.12s}
-.ov.open nav li:nth-child(2){animation-delay:.22s}
-.ov.open nav li:nth-child(3){animation-delay:.32s}
-.ov.open nav li:nth-child(4){animation-delay:.42s}
-@keyframes ov-in{from{opacity:0}to{opacity:1}}
-.ov nav a{display:inline-block;padding:.12em .2em;color:#fff;text-decoration:none;
-  font-family:'Bodoni Moda',Didot,'Bodoni 72',serif;font-weight:400;font-optical-sizing:auto;
-  font-size:clamp(2.1rem,5.6vw,4.6rem);line-height:1.18;letter-spacing:-.035em}
-.ov nav a:hover,.ov nav a:focus-visible,.ov nav a[aria-current=page]{color:#E6D5B8}
-.ov nav a:focus-visible{outline:1px solid #E6D5B8;outline-offset:4px}
-.ov-foot{position:absolute;bottom:max(5vh,28px);left:0;right:0;text-align:center;
-  font:500 11px/1 Montserrat,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.ov-foot a{color:inherit;text-decoration:none;margin:0 1.1em}
-.ov-foot a:hover,.ov-foot a:focus-visible{color:#E6D5B8}
+/* Menu, a-frame style: the hero shrinks into a framed still in the middle of the screen,
+   and the three links sit to its left, each followed by a thin dash.
+   On the homepage the real hero video shrinks and freezes; on inner pages the same frame shows the homepage poster.
+   Motion is stepped (stop-motion): short holds joined by short moves, never one smooth glide. */
+:root{
+  --bx-l:20vw;--bx-w:60vw;--bx-h:min(31.6vw,66vh);--bx-t:calc(50vh - var(--bx-h)/2);
+  --step:.5s steps(5,end);
+}
+@media (max-aspect-ratio:1/1){
+  :root{--bx-h:min(117vw,56vh);--bx-w:calc(var(--bx-h)*9/16);--bx-l:calc(50vw - var(--bx-w)/2);--bx-t:13vh}
+}
+
+/* homepage: the hero itself becomes the frame */
+.hero{transition:inset var(--step)}
+body.menu-open .hero{inset:var(--bx-t) calc(100vw - var(--bx-l) - var(--bx-w)) calc(100vh - var(--bx-t) - var(--bx-h)) var(--bx-l)}
+
+/* layer that catches taps and holds the links (transparent on the homepage, black on inner pages) */
+.ov{position:fixed;inset:0;z-index:50;visibility:hidden;transition:visibility 0s linear .5s}
+.ov.open{visibility:visible;transition:none}
+.ov.solid{background:#000}
+.ov.solid{opacity:0;transition:opacity .3s steps(3,end),visibility 0s linear .3s}
+.ov.solid.open{opacity:1;transition:opacity .3s steps(3,end)}
+.mframe{position:absolute;top:var(--bx-t);left:var(--bx-l);width:var(--bx-w);height:var(--bx-h);display:block;overflow:hidden;background:#111}
+.mframe img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* links */
+.mnav{position:absolute;top:50%;right:calc(100vw - 17.4vw);transform:translateY(-50%)}
+.mnav ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(22px,4.3vw,62px);justify-items:end}
+.mnav li{opacity:0}
+.ov.open .mnav li{animation:mn-in .45s steps(3,end) both}
+.ov.open .mnav li:nth-child(1){animation-delay:.42s}
+.ov.open .mnav li:nth-child(2){animation-delay:.54s}
+.ov.open .mnav li:nth-child(3){animation-delay:.66s}
+@keyframes mn-in{from{opacity:0}to{opacity:1}}
+.mnav a{display:flex;align-items:center;gap:1.7vw;color:rgba(255,255,255,.78);text-decoration:none;
+  font:300 clamp(13px,1.15vw,20px)/1 Montserrat,system-ui,sans-serif;letter-spacing:.2em;text-transform:lowercase}
+.mnav a::after{content:"";width:1.6vw;min-width:18px;border-top:1px solid currentColor}
+.mnav a:hover,.mnav a:focus-visible,.mnav a[aria-current=page]{color:#E6D5B8}
+.mnav a:focus-visible{outline:1px solid #E6D5B8;outline-offset:8px}
+@media (max-aspect-ratio:1/1){
+  .mnav{top:calc(var(--bx-t) + var(--bx-h) + 6vh);right:auto;left:0;width:100%;transform:none}
+  .mnav ul{justify-items:center;gap:26px}
+  .mnav a{font-size:14px;gap:14px}
+  .mnav a::before{content:"";width:18px;border-top:1px solid currentColor}
+}
+
 /* the hamburger turns into a close mark while the menu is open */
 .ico .x{display:none}
 body.menu-open .ico.menu .bars{display:none}
 body.menu-open .ico.menu .x{display:block}
 body.menu-open{overflow:hidden}
 body.menu-open .ico{z-index:60}
-@media (prefers-reduced-motion:reduce){.ov,.ov.open{transition:none}.ov.open nav li{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero,.ov,.ov.solid,.ov.solid.open{transition:none}.ov.open .mnav li{animation:none;opacity:1}}

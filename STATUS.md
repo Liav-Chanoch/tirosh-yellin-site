@@ -8,9 +8,9 @@ Last updated: 2026-12-16
 - 2026-12-16: README with local server instructions and branch workflow.
 - 2026-12-16: GitHub Pages preview from `main` (see README for the link).
 
-- 2026-12-16 (branch `claude/project-thread-7d8z8b`, PR open): full-screen menu overlay (Designers, About, Press, Contact) linked to the hamburger on every page; stepped stop-motion open/close; Esc closes.
+- 2026-12-16 (branch `claude/project-thread-7d8z8b`, PR open): menu in the a-frame style: a tap anywhere on the homepage (or the hamburger) shrinks and freezes the hero into a centred frame, with the links agency, designers, contact on its left (below it on phones). Inner pages open the same layout with the homepage still in the frame. Stepped motion; Esc or a tap outside the links closes it.
 - 2026-12-16 (same PR): Instagram icon linked to https://www.instagram.com/titi_the_agent/.
-- 2026-12-16 (same PR): inner-page design system (`assets/css/site.css`) and four draft pages with placeholder text: `designers/`, `about/` (with LinkedIn), `press/`, `contact/` (form).
+- 2026-12-16 (same PR): inner-page design system (`assets/css/site.css`) and three draft pages with placeholder text: `agency/` (about and services, with LinkedIn), `designers/`, `contact/` (form).
 - 2026-12-16 (same PR): favicon from the hand-tinted gerbera (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`); share image `assets/img/og-image.jpg` from the homepage poster, Open Graph tags on all pages.
 
 ## In progress
@@ -27,6 +27,7 @@ Last updated: 2026-12-16
 - Domain stays disconnected until Liav says so. Never touch MX records.
 
 - 2026-12-16 (Liav's answers): menu pages are Contact, About/Services (agency), Press/Collabs, Designers. Menu is a full-screen overlay.
+- 2026-12-16 (update): menu has three items only: Agency, Designers, Contact. Direction is mainly a-frameagency.com. The black full-screen overlay was replaced; the Press page was removed.
 - 2026-12-16: about 6 designers, names and maybe selected images. No page per designer. Layout of the Designers page still open.
 - 2026-12-16: site is English only. No copy exists yet; Tirosh will supply it. Squarespace content is not copied.
 - 2026-12-16: contact by a form that sends to email. Form service: Web3Forms (free tier, static-friendly, destination email stays hidden behind an access key).
@@ -37,6 +38,7 @@ Last updated: 2026-12-16
 ## Open questions
 
 - Contact form: destination is agency@tiroshyellin.com (2026-12-16). Waiting on the Web3Forms access key. The inbox owner creates the access key at web3forms.com, then it replaces `YOUR_WEB3FORMS_ACCESS_KEY` in `contact/index.html`.
+- Whether Press/Collabs returns, as a section of Agency or its own page.
 - Designers page layout (grid of 6 with images, or names only).
 - Copy for all pages (Tirosh).
 - When the domain is connected, update the absolute URLs in the Open Graph and canonical tags.

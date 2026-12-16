@@ -58,7 +58,7 @@ const pick=()=>{const m=innerHeight>innerWidth;const src=m?'hero-mobile.mp4':'he
 v.poster=m?'poster-mobile.jpg':'poster-desktop.jpg';
 v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
 v.src=src;v.load();go()};
-const go=()=>{const r=v.play?.();if(r&&r.catch)r.catch(()=>{})};
+const go=()=>{if(document.body.dataset.menu==='open')return;const r=v.play?.();if(r&&r.catch)r.catch(()=>{})};
 v.addEventListener('canplay',go);
 ['touchstart','click'].forEach(e=>addEventListener(e,go,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
