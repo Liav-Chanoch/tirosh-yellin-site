@@ -50,3 +50,7 @@ Keep every asset web-sized. The two hero videos together are about 5 MB.
 ## Domain
 
 Not connected yet, on purpose. Do not touch DNS or MX records until Liav says so.
+
+## Caching
+
+GitHub Pages lets browsers cache files for 10 minutes. Every page loads CSS and JS with a `?v=` stamp; bump it in all HTML files when CSS or JS changes, so visitors get the new version at once.
