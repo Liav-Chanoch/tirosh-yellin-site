@@ -34,6 +34,7 @@ Last updated: 2026-12-16
 - 2026-12-17: homepage wordmark is vector too. Hero videos re-rendered by the pipeline with no wordmark (posters too); two inline SVGs in index.html (`.wm-d` / `.wm-m`, picked by orientation like the video) carry the letters and the film's soft shadow. `assets/js/wordmark.js` colours them frame by frame from the pipeline's own colour timeline (champagne when the flowers are grey, white when in colour), synced with requestVideoFrameCallback. Videos and posters now load with `?v=2`.
 - 2026-12-17: menu move is faster (`--dur` .6s, no start delay) and the colour drains to black and white during the shrink itself (still and wordmark crossfade over the same duration; reverse on close). Menu wordmark is white. The homepage wordmark now sits in a fixed `.wmbox` outside the hero, so it fades rather than shrinks.
 - 2026-12-17: menu state is light, like the a-frame reference: white around the frame (homepage background and inner-page overlay), black icons, links and wordmark (plain black SVG, no oval or shadow), and a lighter, low-contrast black and white still (bake5: L*.5+100). Dashes keep their flower colours, without the glow.
+- 2026-12-17: homepage film overlay (Liav picked soft focus from the mockups): `.soft` in index.html, a 4px backdrop blur masked to the edges (centre sharp) plus a very light vignette. The vector wordmark and the menu still sit above it, so neither is blurred.
 
 ## In progress
 
