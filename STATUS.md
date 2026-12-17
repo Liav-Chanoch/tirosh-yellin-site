@@ -37,6 +37,8 @@ Last updated: 2026-12-16
 - 2026-12-17: homepage film overlay (Liav picked soft focus from the mockups): `.soft` in index.html, a 4px backdrop blur masked to the edges (centre sharp) plus a very light vignette. The vector wordmark and the menu still sit above it, so neither is blurred.
 - 2026-12-17: homepage tone closer to a-frame: `filter:brightness(.82) contrast(.88)` on the film (wordmark unaffected). New opening, as on a-frame: on load the wordmark alone fades in on black with a soft focus-pull (1.6s), then the film and icons fade up (`body.intro`, ends after ~1.9s once the film can play, max 4s, instantly with reduced motion; any click ends it).
 
+- 2026-12-17: real photos from Tirosh's shoot (same session as the homepage film, Drive folder "TIROSH - Pro Shots") on Agency A-D and Contact, baked black and white with only the flowers in colour: agency-0955 (who we are), agency-1072 (what we do, statement in C), agency-0942 (press, wide), agency-1065 (draft D portrait), contact-0831 (on the phone, B's contact section and the Contact page). Old video-frame images removed. Bake script kept outside the repo (bake_photos.py: colour kept only inside a hand-set flower box). The old "Raw Edges" Brand Package in Drive is ignored; there is a new brand.
+
 ## In progress
 
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
