@@ -10,7 +10,18 @@
   const home = !!video;
   // the three flower colours, in menu order: hovering a link shows that flower's full colour in the frame
   const FLOWERS = ['rose', 'coral', 'leaf'];
-  const IMGV = '?v=3'; // bump when the menu stills or flower layers are re-baked
+  const IMGV = '?v=5';
+  // the wordmark stays at its homepage size and place while the picture shrinks (like a-frame):
+  // a cut-out of the film's wordmark (with its soft dark oval) placed exactly where the film shows it.
+  // x/y/w/h: the cut-out's box inside the film frame (W x H), from bake4.py
+  const LOGO = { d: { x: 0, y: 183, w: 1920, h: 856, W: 1920, H: 1280 }, m: { x: 0, y: 778, w: 1080, h: 684, W: 1080, H: 1920 } };
+  const logo = document.createElement('img'); logo.className = 'mlogo'; logo.alt = ''; logo.setAttribute('aria-hidden', 'true');
+  const placeLogo = () => {
+    const k = innerHeight > innerWidth ? 'm' : 'd', L = LOGO[k];
+    const s = Math.max(innerWidth / L.W, innerHeight / L.H), ox = (innerWidth - L.W * s) / 2, oy = (innerHeight - L.H * s) / 2;
+    if (logo.dataset.k !== k) { logo.dataset.k = k; logo.src = `${root}assets/img/menu-logo-${k}.webp${IMGV}`; }
+    Object.assign(logo.style, { left: `${ox + L.x * s}px`, top: `${oy + L.y * s}px`, width: `${L.w * s}px`, height: `${L.h * s}px` });
+  }; // bump when the menu stills or flower layers are re-baked
   const items = [
     ['agency', 'Agency'],
     ['designers', 'Designers'],
@@ -31,6 +42,8 @@
       `<li><a href="${root}${slug}/"${slug === here ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') +
     '</ul></nav>';
   document.body.appendChild(ov);
+  (home ? document.body : ov).appendChild(logo);
+  placeLogo(); addEventListener('resize', placeLogo);
 
   // homepage: the hero scales into the frame. Work out the transform and crop from the frame's place on screen.
   let fit = () => {}, pickStill = () => {};

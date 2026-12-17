@@ -29,6 +29,8 @@ Last updated: 2026-12-16
 
 - 2026-12-16: menu still changed (Liav): the whole frame is black and white under the grey wash, flowers included; the wordmark is champagne, not white. Hovering a link brings colour into its flower only (gerberas / alstroemerias / stems). Flower heads are split into gerbera and alstroemeria by blob, not by hue alone, so each link lights one kind.
 
+- 2026-12-17: wordmark keeps its full homepage size in menu state (like a-frame). The menu stills are now logo-free (wordmark inpainted out, B&W wash); a separate cut-out layer `menu-logo-d|m.webp` (champagne wordmark + soft dark oval + two-layer shadow for contrast) is placed with cover math in `menu.js` (`placeLogo`) and swapped in just before the hero shrinks. Assets baked with `bake4.py` (outside the repo). On mobile the wordmark is wider than the frame by design.
+
 ## In progress
 
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
