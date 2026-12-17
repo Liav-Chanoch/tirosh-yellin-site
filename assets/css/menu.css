@@ -30,7 +30,7 @@ body.menu-open .hero{transform:var(--hero-t,none);clip-path:var(--hero-clip,inse
 .mstill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;
   transition:opacity var(--dur) var(--ease)}
 body.menu-open .mstill{opacity:1}
-/* the wordmark layer (white): fixed at the film's own wordmark size and place, so it never shrinks;
+/* the wordmark layer (black): fixed at the film's own wordmark size and place, so it never shrinks;
    it crossfades with the homepage wordmark during the move */
 .mlogo{position:fixed;z-index:45;pointer-events:none;opacity:0;transition:opacity var(--dur) var(--ease)}
 body.menu-open .mlogo{opacity:1}
@@ -41,10 +41,10 @@ body.menu-open .mlogo{opacity:1}
   transition:opacity 1.1s var(--ease-out)}
 body.menu-open[data-hl=rose] .mlayer.rose,body.menu-open[data-hl=coral] .mlayer.coral,body.menu-open[data-hl=leaf] .mlayer.leaf{opacity:1}
 
-/* layer that catches taps and holds the links (transparent on the homepage, black on inner pages) */
+/* layer that catches taps and holds the links (transparent on the homepage, white on inner pages) */
 .ov{position:fixed;inset:0;z-index:50;visibility:hidden;transition:visibility 0s linear var(--dur)}
 .ov.open{visibility:visible;transition:none}
-.ov.solid{background:#000;opacity:0;transition:opacity .6s var(--ease-out),visibility 0s linear .6s}
+.ov.solid{background:#fff;opacity:0;transition:opacity .6s var(--ease-out),visibility 0s linear .6s}
 .ov.solid.open{opacity:1;transition:opacity .6s var(--ease-out)}
 /* inner pages: the frame settles in from slightly larger, as if the page shrank into it */
 .mframe{position:absolute;top:var(--bx-t);left:var(--bx-l);width:var(--bx-w);height:var(--bx-h);display:block;background:#111;
@@ -61,17 +61,17 @@ body.menu-open[data-hl=rose] .mlayer.rose,body.menu-open[data-hl=coral] .mlayer.
 .ov.open .mnav li:nth-child(1){transition-delay:.35s}
 .ov.open .mnav li:nth-child(2){transition-delay:.43s}
 .ov.open .mnav li:nth-child(3){transition-delay:.51s}
-.mnav a{display:flex;align-items:center;gap:1.7vw;color:rgba(255,255,255,.66);text-decoration:none;
+.mnav a{display:flex;align-items:center;gap:1.7vw;color:rgba(0,0,0,.62);text-decoration:none;
   font:300 clamp(14px,1.2vw,21px)/1 Jost,'Avenir Next',Avenir,'Futura',system-ui,sans-serif;letter-spacing:.2em;text-transform:lowercase;
   transition:color .4s var(--ease-out)}
 .mnav a::after{content:"";width:1.6vw;min-width:18px;height:1px;background:currentColor;opacity:.75;transition:width .5s var(--ease-out)}
 .mnav a:hover::after,.mnav a:focus-visible::after{width:2.6vw}
-.mnav a:hover,.mnav a:focus-visible,.mnav a[aria-current=page]{color:#E6D5B8}
-.mnav a:focus-visible{outline:1px solid #E6D5B8;outline-offset:8px}
+.mnav a:hover,.mnav a:focus-visible,.mnav a[aria-current=page]{color:#000}
+.mnav a:focus-visible{outline:1px solid #000;outline-offset:8px}
 /* each dash takes one flower colour */
-.mnav li:nth-child(1) a::after,.mnav li:nth-child(1) a::before{background:rgb(var(--rose));box-shadow:0 0 5px rgb(var(--rose));opacity:.95}
-.mnav li:nth-child(2) a::after,.mnav li:nth-child(2) a::before{background:rgb(var(--coral));box-shadow:0 0 5px rgb(var(--coral));opacity:.95}
-.mnav li:nth-child(3) a::after,.mnav li:nth-child(3) a::before{background:rgb(var(--leaf));box-shadow:0 0 5px rgb(var(--leaf));opacity:.95}
+.mnav li:nth-child(1) a::after,.mnav li:nth-child(1) a::before{background:rgb(var(--rose));opacity:.95}
+.mnav li:nth-child(2) a::after,.mnav li:nth-child(2) a::before{background:rgb(var(--coral));opacity:.95}
+.mnav li:nth-child(3) a::after,.mnav li:nth-child(3) a::before{background:rgb(var(--leaf));opacity:.95}
 @media (max-aspect-ratio:1/1){
   .mnav{top:calc(var(--bx-t) + var(--bx-h) + 6vh);right:auto;left:0;width:100%;transform:none}
   .mnav ul{justify-items:center;gap:26px}
@@ -87,5 +87,11 @@ body.menu-open .ico.menu .bars{display:none}
 body.menu-open .ico.menu .x{display:block}
 body.menu-open{overflow:hidden}
 body.menu-open .ico{z-index:60}
+/* menu state is light, as in the a-frame reference: white around the frame, black icons, links and wordmark */
+html,body{transition:background-color var(--dur) var(--ease)}
+.ico{transition:color var(--dur) var(--ease)}
+html:has(body.menu-open),body.menu-open{background-color:#fff}
+body.menu-open .ico,body.menu-open .ico:hover{color:#000}
+body.menu-open .ico:focus-visible{outline-color:#000}
 @media (prefers-reduced-motion:reduce){
-  .hero,.mstill,.mlayer,.mlogo,.mframe,.ov,.ov.solid,.ov.solid.open,.mnav li{transition:none!important}}
+  html,body,.ico,.hero,.mstill,.mlayer,.mlogo,.mframe,.ov,.ov.solid,.ov.solid.open,.mnav li{transition:none!important}}

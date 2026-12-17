@@ -10,7 +10,7 @@
   const home = !!video;
   // the three flower colours, in menu order: hovering a link shows that flower's full colour in the frame
   const FLOWERS = ['rose', 'coral', 'leaf'];
-  const IMGV = '?v=7';
+  const IMGV = '?v=8';
   // the wordmark stays at its homepage size and place while the picture shrinks (like a-frame):
   // a cut-out of the film's wordmark (with its soft dark oval) placed exactly where the film shows it.
   // x/y/w/h: the cut-out's box inside the film frame (W x H), from bake4.py
