@@ -37,7 +37,7 @@
   <section class="chap"><img src="../../assets/img/agency-1072.jpg" alt=""><h2>What we do</h2></section>
   <div class="copy"><p class="body-l">Placeholder for how the agency works with designers and with the boutiques and press around them.</p><div class="svc"><div><h3>Representation</h3><p class="body-m">Placeholder. One or two lines on this service.</p></div><div><h3>Sales & Showrooms</h3><p class="body-m">Placeholder. One or two lines on this service.</p></div><div><h3>Press & PR</h3><p class="body-m">Placeholder. One or two lines on this service.</p></div><div><h3>Collaborations</h3><p class="body-m">Placeholder. One or two lines on this service.</p></div></div></div>
   <hr class="hair">
-  <section class="chap wide"><img src="../../assets/img/agency-0942.jpg" alt=""><h2>Press &amp; Collabs</h2></section>
+  <section class="chap"><img src="../../assets/img/agency-1024.jpg" alt=""><h2>Press &amp; Collabs</h2></section>
   <div class="copy"><ul class="press"><li><span class="lbl">2026</span><b>Publication</b><span class="lbl">Press</span></li><li><span class="lbl">2026</span><b>Brand name</b><span class="lbl">Collab</span></li><li><span class="lbl">2025</span><b>Publication</b><span class="lbl">Press</span></li><li><span class="lbl">2025</span><b>Brand name</b><span class="lbl">Collab</span></li></ul></div>
   <hr class="hair">
   <div class="contact-grid">
@@ -68,10 +68,9 @@
       const k=Math.min(1,up/(vh*.3));               /* quick first dim over about a third of a screen */
       let b=1-.7*k;
       const nx=items[n+1];
-      if(nx){                                       /* fully black by the time the next photo peeks in at the bottom */
-        const peek=nx.img.getBoundingClientRect().top-vh+up;
-        b*=Math.max(0,1-up/Math.max(1,peek));
-      }
+      /* fully black by the time the next photo peeks in at the bottom; the last photo is black by the end of the page */
+      const end=nx?nx.img.getBoundingClientRect().top-vh+up:document.documentElement.scrollHeight-vh-scrollY+up;
+      b*=Math.max(0,1-up/Math.max(1,end));
       img.style.transform='translate3d(0,'+(up*.6).toFixed(1)+'px,0)';
       img.style.filter='brightness('+b.toFixed(3)+')';
     })
