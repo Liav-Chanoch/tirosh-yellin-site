@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@200;300;400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/site.css?v=202612171700">
 <link rel="stylesheet" href="../../assets/css/menu.css?v=202612171700">
-<link rel="stylesheet" href="../../assets/css/agency-drafts.css?v=202612211410">
+<link rel="stylesheet" href="../../assets/css/agency-drafts.css?v=202612211430">
 <meta name="robots" content="noindex">
 </head>
 <body data-root="../../" data-page="agency" class="a">
@@ -51,6 +51,28 @@
   <span>&copy; <span class="yr">2026</span> Tirosh Yellin Agency</span>
   <span><a href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
+<script>
+/* Draft A: each chapter photo moves slower than the page and dims as you scroll away from its resting spot, so the title reads over it. */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const items=[...document.querySelectorAll('.chap')].map(s=>({s,img:s.querySelector('img')}));
+  let ticking=false;
+  function frame(){
+    ticking=false;
+    const vh=innerHeight;
+    for(const {s,img} of items){
+      const r=s.getBoundingClientRect();
+      if(r.bottom<-vh*.2||r.top>vh*1.2)continue;
+      const d=vh/2-(r.top+r.height/2);            /* px the section centre has moved past the screen centre */
+      const k=Math.min(1,Math.abs(d)/(vh*.32));      /* 0 at rest, 1 after about a third of a screen */
+      img.style.transform='translate3d(0,'+(d*.32).toFixed(1)+'px,0)';
+      img.style.filter='brightness('+(1-.48*k).toFixed(3)+')';
+    }
+  }
+  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+})();
+</script>
 <script src="../../assets/js/menu.js?v=202612171700"></script>
 <script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
 </body>
