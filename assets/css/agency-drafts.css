@@ -70,3 +70,7 @@
 /* ---------- A2: A with the photo dimmed and a soft shadow, so the chapter titles read clearly ---------- */
 .a2 .chap img{filter:brightness(.62) contrast(1.05)}
 .a2 .chap h2{font-weight:500;text-shadow:0 0 42px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.45)}
+
+/* A: parallax photos (driven by a small script on draft A) */
+.a:not(.a2) .chap{overflow:hidden}.a:not(.a2) .chap img{will-change:transform,filter}
+.a:not(.a2) .chap h2{z-index:1}.a:not(.a2) .chap .sub{position:relative;z-index:1}
