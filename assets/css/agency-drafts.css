@@ -77,3 +77,6 @@
 /* A: text scrolls up over the slower, darker photos; header bar without the fade */
 .a:not(.a2) .copy,.a:not(.a2) .hair,.a:not(.a2) .contact-grid,.a:not(.a2) .press{position:relative;z-index:2}
 .a:not(.a2) .bar{background:#000}
+/* A: no divider lines, one continuous space (spacing kept, lines hidden) */
+.a:not(.a2) .hair{background:none}
+.a:not(.a2) .press li,.a:not(.a2) .press li:last-child{border:0}
