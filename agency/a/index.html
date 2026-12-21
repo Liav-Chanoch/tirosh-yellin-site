@@ -69,8 +69,13 @@
       let b=1-.7*k;
       const nx=items[n+1];
       /* fully black by the time the next photo peeks in at the bottom; the last photo is black by the end of the page */
-      const end=nx?nx.img.getBoundingClientRect().top-vh+up:document.documentElement.scrollHeight-vh-scrollY+up;
-      b*=Math.max(0,1-up/Math.max(1,end));
+      if(nx){
+        const end=nx.img.getBoundingClientRect().top-vh+up;
+        b*=Math.max(0,1-up/Math.max(1,end));
+      }else{                                        /* last photo: fades out over the last 60% of a screen of scrolling, black at the very end */
+        const left=document.documentElement.scrollHeight-vh-scrollY;
+        b=Math.min(b,Math.max(0,Math.min(1,(left-4)/(vh*.6))));
+      }
       img.style.transform='translate3d(0,'+(up*.6).toFixed(1)+'px,0)';
       img.style.filter='brightness('+b.toFixed(3)+')';
     })
