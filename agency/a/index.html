@@ -62,7 +62,6 @@
     const vh=innerHeight;
     items.forEach(({s,img},n)=>{
       const r=s.getBoundingClientRect();
-      if(r.bottom<-vh*.2||r.top>vh*1.2)return;
       const d=vh/2-(r.top+r.height/2);            /* px the section centre has moved past the screen centre */
       const up=Math.max(0,d);                       /* only once the chapter starts leaving upwards */
       const k=Math.min(1,up/(vh*.3));               /* quick first dim over about a third of a screen */
