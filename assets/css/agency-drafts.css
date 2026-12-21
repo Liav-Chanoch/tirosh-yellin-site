@@ -66,3 +66,7 @@
 .chap .sub{margin-top:clamp(22px,4vh,40px);text-align:center;padding:0 var(--gut)}
 .b .sub{margin:-.5em 0 1.4em}
 .statement .sub{margin-top:-1.5vh}
+
+/* ---------- A2: A with the photo dimmed and a soft shadow, so the chapter titles read clearly ---------- */
+.a2 .chap img{filter:brightness(.62) contrast(1.05)}
+.a2 .chap h2{font-weight:500;text-shadow:0 0 42px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.45)}
