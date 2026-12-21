@@ -60,15 +60,21 @@
   function frame(){
     ticking=false;
     const vh=innerHeight;
-    for(const {s,img} of items){
+    items.forEach(({s,img},n)=>{
       const r=s.getBoundingClientRect();
-      if(r.bottom<-vh*.2||r.top>vh*1.2)continue;
+      if(r.bottom<-vh*.2||r.top>vh*1.2)return;
       const d=vh/2-(r.top+r.height/2);            /* px the section centre has moved past the screen centre */
       const up=Math.max(0,d);                       /* only once the chapter starts leaving upwards */
-      const k=Math.min(1,up/(vh*.3));               /* 0 at rest, 1 after about a third of a screen */
+      const k=Math.min(1,up/(vh*.3));               /* quick first dim over about a third of a screen */
+      let b=1-.7*k;
+      const nx=items[n+1];
+      if(nx){                                       /* fully black by the time the next photo peeks in at the bottom */
+        const peek=nx.img.getBoundingClientRect().top-vh+up;
+        b*=Math.max(0,1-up/Math.max(1,peek));
+      }
       img.style.transform='translate3d(0,'+(up*.6).toFixed(1)+'px,0)';
-      img.style.filter='brightness('+(1-.7*k).toFixed(3)+')';
-    }
+      img.style.filter='brightness('+b.toFixed(3)+')';
+    })
   }
   const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
