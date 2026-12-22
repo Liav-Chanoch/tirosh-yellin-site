@@ -1,0 +1,51 @@
+/* Designers page: three design directions for review (A: names over one still picture, B: a chapter per designer, C: index with one changing picture).
+   Same language as Agency draft A: dark grey page, big Bodoni capitals over dimmed black and white photos, colour only in the flowers. */
+html:has(body.dz),body.dz,.dz .bar{background:#424242}
+.dz .bar{z-index:10}
+.dz .drafts{white-space:nowrap;background:rgba(66,66,66,.85)}
+.dz main{padding:0;max-width:none}
+.dz h1,.dz .nm{font:400 clamp(2.5rem,6.3vw,7.2rem)/1.02 var(--serif);letter-spacing:.01em;text-transform:uppercase;text-align:center;text-wrap:balance;margin:0}
+.dz h1{font-size:clamp(2.8rem,8.4vw,9rem)}
+.dz .foot{position:relative;z-index:2;padding-bottom:96px;color:rgba(255,255,255,.6)}
+.tbc{font:300 11px/1 var(--light);letter-spacing:.24em;text-transform:lowercase;color:rgba(255,255,255,.62)}
+
+/* ---------- A: the names pass over one picture that stays put ---------- */
+.wall{position:relative}
+.wall .pic{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding-top:calc(var(--head)*.6)}
+.wall .pic img{height:min(74vh,122vw);width:auto;aspect-ratio:3/4;object-fit:cover;filter:brightness(.62);will-change:opacity}
+.wall .over{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding:0 var(--gut)}
+.wall .over>h1{height:100vh;height:100svh;display:grid;place-items:center;padding-top:calc(var(--head)*.6)}
+.wall ul{list-style:none;padding:12vh 0 62vh;display:grid;gap:clamp(90px,24vh,240px)}
+.wall .nm{will-change:opacity}
+
+/* ---------- B: one chapter per designer ---------- */
+.dz .open{height:74vh;display:grid;place-items:center;padding:var(--head) var(--gut) 0}
+.dchap{position:relative;min-height:100vh;display:grid;align-items:center;justify-items:center;padding:calc(var(--head) + 3vh) max(var(--gut),9vw) 6vh}
+.dchap figure{margin:0;width:min(34vw,460px);will-change:transform,opacity}
+.dchap img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:brightness(.66)}
+.dchap .tbc{display:block;margin-top:14px}
+.dchap .nm{position:absolute;left:var(--gut);right:var(--gut);top:50%;transform:translateY(-50%);z-index:1;font-size:clamp(2.5rem,7vw,8rem)}
+@media (min-width:701px){.dchap:nth-of-type(3n+2) figure{justify-self:start}.dchap:nth-of-type(3n) figure{justify-self:end}}
+@media (max-width:700px){.dchap{min-height:86vh}.dchap figure{width:68vw}}
+
+/* ---------- C: index, everything on one screen ---------- */
+.index{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(32px,6vw,110px);
+  padding:calc(var(--head) + 2vh) max(var(--gut),9vw) 84px}
+.index h1{font:300 12px/1 var(--light);letter-spacing:.32em;text-align:left;color:var(--champ);margin-bottom:clamp(22px,4.5vh,48px)}
+.index ul{list-style:none;padding:0}
+.index button{appearance:none;background:none;border:0;padding:.17em 0;color:#fff;cursor:pointer;display:block;width:100%;text-align:left;
+  font:400 clamp(1.7rem,min(4.1vw,8.2vh),4.8rem)/1.08 var(--serif);letter-spacing:.01em;text-transform:uppercase;
+  opacity:.55;transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.index button[aria-pressed=true]{opacity:1;transform:translateX(.35em)}
+.index button:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.index figure{margin:0}
+.index .stack{position:relative;height:min(66vh,44vw);aspect-ratio:3/4;overflow:hidden}
+.index .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.86);opacity:0;transform:scale(1.04);
+  transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1.4s cubic-bezier(.22,1,.36,1)}
+.index .stack img.on{opacity:1;transform:none}
+.index .tbc{display:block;margin-top:14px}
+@media (max-width:700px){
+  .index{grid-template-columns:1fr;align-content:center;gap:26px;padding:calc(var(--head) + 14px) var(--gut) 84px}
+  .index figure{order:-1;justify-self:center}.index .stack{height:min(40vh,100vw)}
+  .index h1{margin-bottom:16px}.index button{font-size:min(7.2vw,2.2rem);padding:.24em 0}
+}
