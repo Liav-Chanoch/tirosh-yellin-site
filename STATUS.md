@@ -42,6 +42,7 @@ Last updated: 2026-12-22
 - 2026-12-22: Designers page, three directions with the six real names (Lee Petra Grebenau, Amarel Couture, Shira Amsallem, Ronalina, Daniel Elbaz, Noy Eliyahu), in the language of Agency draft A. `designers/` = A (names pass over one still picture of the dress rack, no designer images needed), `designers/b/` = a chapter per designer, `designers/c/` = one-screen index whose picture changes with the name. Styles in `assets/css/designers.css`, motion in `assets/js/designers.js`. B and C use crops of Tirosh's shoot as stand-ins, marked "image to come": the gowns in them are not attributed to any designer, so replace them with one real image per designer (3:4).
 - 2026-12-22: Designers draft A (Liav): the title stays pinned under the header while scrolling, and the names are set in the menu's light sans (Jost, sentence case, smaller) so title and names read differently. Names fade out before they reach the title.
 - 2026-12-22: fixed: on the Designers drafts the open menu covered only 74% of the screen, because `designers.css` styled a class named `open`, which the shared menu layer also uses. Renamed to `dhead`. Agency and Contact were not affected.
+- 2026-12-22: fixed: on phones, the open menu on every inner page cut the first letter of the wordmark (`img{max-width:100%}` in site.css squeezed it). `.mlogo` now has `max-width:none`.
 
 ## In progress
 
