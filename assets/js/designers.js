@@ -9,7 +9,7 @@
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const DIM = .62;    // photo brightness
   const SOFT = .008;  // blur at its most, as a share of the photo's height (about 5px on a laptop)
-  const EDGE = .06;   // how far the edges melt into the page at their softest, same measure (about 38px on a laptop)
+  const EDGE = .02;   // how far the edges melt into the page at their softest, same measure (about 13px on a laptop)
   const draw = () => {
     const vh = innerHeight, edge = title.getBoundingClientRect().bottom;
     names.forEach((n) => {
