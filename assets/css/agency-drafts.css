@@ -80,3 +80,11 @@
 /* A: no divider lines, one continuous space (spacing kept, lines hidden) */
 .a:not(.a2) .hair{background:none}
 .a:not(.a2) .press li,.a:not(.a2) .press li:last-child{border:0}
+/* A: photos 2 and 3 off centre, smaller and lighter body text */
+@media (min-width:701px){
+  .a:not(.a2) .chap:nth-of-type(2) img{justify-self:start;margin-left:max(var(--gut),9vw)}
+  .a:not(.a2) .chap:nth-of-type(3) img{justify-self:end;margin-right:max(var(--gut),9vw)}
+}
+.a:not(.a2) .body-l{font-weight:200;font-size:clamp(1rem,1.3vw,1.3rem);line-height:1.6}
+.a:not(.a2) .body-m{font-weight:200;font-size:clamp(.92rem,1vw,1.05rem)}
+.a:not(.a2) .chap img{filter:brightness(.74)}
