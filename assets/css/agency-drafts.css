@@ -91,3 +91,8 @@
 /* A: dark grey page instead of black (Liav's reference, #424242) */
 html:has(body.a:not(.a2)),body.a:not(.a2),.a:not(.a2) .bar{background:#424242}
 .a:not(.a2) .drafts{background:rgba(66,66,66,.85)}
+/* A: real press and collab entries, each a link */
+.a .press li>a{display:block;text-decoration:none}
+.a .press li>a b{display:block;transition:color .3s}
+.a .press li>a .body-m{display:block;margin-top:.35em}
+.a .press li>a:hover b{color:var(--champ)}
