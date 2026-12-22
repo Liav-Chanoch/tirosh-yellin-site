@@ -32,7 +32,7 @@ body.menu-open .hero{transform:var(--hero-t,none);clip-path:var(--hero-clip,inse
 body.menu-open .mstill{opacity:1}
 /* the wordmark layer (black): fixed at the film's own wordmark size and place, so it never shrinks;
    it crossfades with the homepage wordmark during the move */
-.mlogo{position:fixed;z-index:45;pointer-events:none;opacity:0;transition:opacity var(--dur) var(--ease)}
+.mlogo{position:fixed;max-width:none;z-index:45;pointer-events:none;opacity:0;transition:opacity var(--dur) var(--ease)}
 body.menu-open .mlogo{opacity:1}
 .ov.solid .mlogo{opacity:1;transition:none}
 /* the still is washed all over, flowers included. Hovering a menu link slowly lifts the wash off
