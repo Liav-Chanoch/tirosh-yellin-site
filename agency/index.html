@@ -95,7 +95,7 @@
 })();
 </script>
 <script>
-/* Draft A: the cut-out flowers on the left are invisible at the top, then come into focus with the scroll (blurred to sharp, sharpest halfway down the page) and drift out of focus and away by the bottom. */
+/* Draft A: the cut-out flowers on the left are invisible at the top, then come into soft focus with the scroll (least blurred halfway down the page, never fully sharp) and drift out of focus and away by the bottom. */
 (()=>{
   const f=document.querySelector('.flo'); if(!f)return;
   let t=false;
@@ -105,7 +105,7 @@
     const c=1-Math.abs(2*p-1);                     /* 0 at top, 1 at the middle, 0 at the bottom */
     const peak=matchMedia('(max-width:700px)').matches?.14:.2;
     f.style.opacity=(peak*Math.min(1,c*2.2)).toFixed(3);   /* appears early, still out of focus */
-    f.style.filter='blur('+(18*Math.pow(1-c,1.6)).toFixed(2)+'px)';  /* pulls into focus towards mid-page */
+    f.style.filter='blur('+(4+16*Math.pow(1-c,1.6)).toFixed(2)+'px)';  /* sharpens towards mid-page but never past 4px: soft depth, not a pasted cut-out */
   };
   addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(set)}},{passive:true});addEventListener('resize',set);set();
 })();
