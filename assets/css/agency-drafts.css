@@ -87,4 +87,7 @@
 }
 .a:not(.a2) .body-l{font-weight:200;font-size:clamp(1rem,1.3vw,1.3rem);line-height:1.6}
 .a:not(.a2) .body-m{font-weight:200;font-size:clamp(.92rem,1vw,1.05rem)}
-.a:not(.a2) .chap img{filter:brightness(.74)}
+.a:not(.a2) .chap img{filter:brightness(.8)}
+/* A: dark grey page instead of black (Liav's reference, #424242) */
+html:has(body.a:not(.a2)),body.a:not(.a2),.a:not(.a2) .bar{background:#424242}
+.a:not(.a2) .drafts{background:rgba(66,66,66,.85)}
