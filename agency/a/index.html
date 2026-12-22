@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@200;300;400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/site.css?v=202612171700">
 <link rel="stylesheet" href="../../assets/css/menu.css?v=202612171700">
-<link rel="stylesheet" href="../../assets/css/agency-drafts.css?v=202612211625">
+<link rel="stylesheet" href="../../assets/css/agency-drafts.css?v=202612221225">
 <meta name="robots" content="noindex">
 </head>
 <body data-root="../../" data-page="agency" class="a">
@@ -52,31 +52,36 @@
   <span><a href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
 <script>
-/* Draft A: once a chapter starts scrolling up its photo moves slower than the page and darkens, so the title and the text below rise over it. */
+/* Draft A parallax. Photos move slowest, titles a little faster, body text at normal speed.
+   Each photo fades in from black as it arrives, sits at a dimmed maximum at rest, darkens as its chapter leaves,
+   and is fully black by the time the next photo peeks in (the last one by the end of the page). */
 (()=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const items=[...document.querySelectorAll('.chap')].map(s=>({s,img:s.querySelector('img')}));
+  const MAX=.74;                                    /* brightest a photo gets */
+  const items=[...document.querySelectorAll('.chap')].map(s=>({s,img:s.querySelector('img'),tt:[...s.querySelectorAll('h2,.sub')]}));
   let ticking=false;
   function frame(){
     ticking=false;
     const vh=innerHeight;
-    items.forEach(({s,img},n)=>{
+    items.forEach(({s,img,tt},n)=>{
       const r=s.getBoundingClientRect();
       const d=vh/2-(r.top+r.height/2);            /* px the section centre has moved past the screen centre */
       const up=Math.max(0,d);                       /* only once the chapter starts leaving upwards */
-      const k=Math.min(1,up/(vh*.3));               /* quick first dim over about a third of a screen */
-      let b=1-.7*k;
+      const k=Math.min(1,up/(vh*.3));
+      let b=MAX*(1-.6*k);
+      if(n>0&&d<0)b*=Math.max(0,Math.min(1,1+d/(vh*.7)));   /* fade in on arrival (first photo is already in view) */
       const nx=items[n+1];
-      /* fully black by the time the next photo peeks in at the bottom; the last photo is black by the end of the page */
       if(nx){
         const end=nx.img.getBoundingClientRect().top-vh+up;
         b*=Math.max(0,1-up/Math.max(1,end));
-      }else{                                        /* last photo: fades out over the last 60% of a screen of scrolling, black at the very end */
+      }else{
         const left=document.documentElement.scrollHeight-vh-scrollY;
-        b=Math.min(b,Math.max(0,Math.min(1,(left-4)/(vh*.6))));
+        b=Math.min(b,MAX*Math.max(0,Math.min(1,(left-4)/(vh*.6))));
       }
-      img.style.transform='translate3d(0,'+(up*.6).toFixed(1)+'px,0)';
+      img.style.transform='translate3d(0,'+(up*.6).toFixed(1)+'px,0)';      /* photo at 40% of scroll speed */
       img.style.filter='brightness('+b.toFixed(3)+')';
+      const ty=(up*.3).toFixed(1);                                          /* titles at 70% */
+      tt.forEach(e=>e.style.translate='0 '+ty+'px');
     })
   }
   const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
