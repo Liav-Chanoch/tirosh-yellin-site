@@ -43,10 +43,10 @@ Last updated: 2026-12-22
 - 2026-12-22: Designers draft A (Liav): the title stays pinned under the header while scrolling, and the names are set in the menu's light sans (Jost, sentence case, smaller) so title and names read differently. Names fade out before they reach the title.
 - 2026-12-22: fixed: on the Designers drafts the open menu covered only 74% of the screen, because `designers.css` styled a class named `open`, which the shared menu layer also uses. Renamed to `dhead`. Agency and Contact were not affected.
 - 2026-12-22: fixed: on phones, the open menu on every inner page cut the first letter of the wordmark (`img{max-width:100%}` in site.css squeezed it). `.mlogo` now has `max-width:none`.
+- 2026-12-22: Designers: Liav chose draft A. Drafts B and C, their stand-in photos and the switcher are removed (still in git history, PR #38). The photo now drifts gently out of focus as the page scrolls (`SOFT` in `assets/js/designers.js`); frame, title and names stay sharp.
 
 ## In progress
 
-- Liav to pick a Designers direction (A, B or C); B and C need one image per designer.
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
 - Contact form: needs the destination email and a Web3Forms access key (see Open questions).
 
