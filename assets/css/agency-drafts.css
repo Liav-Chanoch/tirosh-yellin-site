@@ -85,8 +85,8 @@
   .a:not(.a2) .chap:nth-of-type(2) img{justify-self:start;margin-left:max(var(--gut),9vw)}
   .a:not(.a2) .chap:nth-of-type(3) img{justify-self:end;margin-right:max(var(--gut),9vw)}
 }
-.a:not(.a2) .body-l{font-weight:200;font-size:clamp(1rem,1.3vw,1.3rem);line-height:1.6}
-.a:not(.a2) .body-m{font-weight:200;font-size:clamp(.92rem,1vw,1.05rem)}
+.a:not(.a2) .body-l{font-weight:200}
+.a:not(.a2) .body-m{font-weight:200}
 .a:not(.a2) .chap img{filter:brightness(.8)}
 /* A: dark grey page instead of black (Liav's reference, #424242) */
 html:has(body.a:not(.a2)),body.a:not(.a2),.a:not(.a2) .bar{background:#424242}
