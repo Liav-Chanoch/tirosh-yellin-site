@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@200;300;400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612171700">
 <link rel="stylesheet" href="../assets/css/menu.css?v=202612171700">
-<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612221715">
+<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612221730">
 <meta name="robots" content="noindex">
 </head>
 <body data-root="../" data-page="agency" class="a">
@@ -105,7 +105,8 @@
     const c=1-Math.abs(2*p-1);                     /* 0 at top, 1 at the middle, 0 at the bottom */
     const peak=matchMedia('(max-width:700px)').matches?.14:.2;
     f.style.opacity=(peak*Math.min(1,c*2.2)).toFixed(3);   /* appears early, still out of focus */
-    f.style.filter='blur('+(4+16*Math.pow(1-c,1.6)).toFixed(2)+'px)';  /* sharpens towards mid-page but never past 4px: soft depth, not a pasted cut-out */
+    f.style.filter='blur('+(4+16*Math.pow(1-c,1.6)).toFixed(2)+'px)';
+    f.style.transform='scale('+(1+.6*Math.pow(1-c,1.6)).toFixed(3)+')';  /* up to 1.6x when most blurred, 1x at mid-page */  /* sharpens towards mid-page but never past 4px: soft depth, not a pasted cut-out */
   };
   addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(set)}},{passive:true});addEventListener('resize',set);set();
 })();
