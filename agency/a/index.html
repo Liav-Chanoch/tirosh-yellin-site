@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@200;300;400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/site.css?v=202612171700">
 <link rel="stylesheet" href="../../assets/css/menu.css?v=202612171700">
-<link rel="stylesheet" href="../../assets/css/agency-drafts.css?v=202612221650">
+<link rel="stylesheet" href="../../assets/css/agency-drafts.css?v=202612221700">
 <meta name="robots" content="noindex">
 </head>
 <body data-root="../../" data-page="agency" class="a">
@@ -96,7 +96,7 @@
 })();
 </script>
 <script>
-/* Draft A: the cut-out flowers on the left start black and white, are in full colour halfway down the page, and drain back to black and white by the bottom. */
+/* Draft A: the cut-out flowers on the left are invisible at the top, fade in (in colour) to their peak halfway down the page, and fade out again by the bottom. */
 (()=>{
   const f=document.querySelector('.flo'); if(!f)return;
   let t=false;
@@ -104,7 +104,8 @@
     const max=document.documentElement.scrollHeight-innerHeight;
     const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
     const c=1-Math.abs(2*p-1);                     /* 0 at top, 1 at the middle, 0 at the bottom */
-    f.style.filter='grayscale('+(1-c).toFixed(3)+') brightness(.85)';
+    const peak=matchMedia('(max-width:700px)').matches?.14:.2;
+    f.style.opacity=(peak*c).toFixed(3);
   };
   addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(set)}},{passive:true});addEventListener('resize',set);set();
 })();
