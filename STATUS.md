@@ -1,6 +1,6 @@
 # STATUS
 
-Last updated: 2026-12-16
+Last updated: 2026-12-22
 
 ## Done
 
@@ -39,8 +39,11 @@ Last updated: 2026-12-16
 
 - 2026-12-17: real photos from Tirosh's shoot (same session as the homepage film, Drive folder "TIROSH - Pro Shots") on Agency A-D and Contact, baked black and white with only the flowers in colour: agency-0955 (who we are), agency-1072 (what we do, statement in C), agency-0942 (press, wide), agency-1065 (draft D portrait), contact-0831 (on the phone, B's contact section and the Contact page). Old video-frame images removed. Bake script kept outside the repo (bake_photos.py: colour kept only inside a hand-set flower box). The old "Raw Edges" Brand Package in Drive is ignored; there is a new brand.
 
+- 2026-12-22: Designers page, three directions with the six real names (Lee Petra Grebenau, Amarel Couture, Shira Amsallem, Ronalina, Daniel Elbaz, Noy Eliyahu), in the language of Agency draft A. `designers/` = A (names pass over one still picture of the dress rack, no designer images needed), `designers/b/` = a chapter per designer, `designers/c/` = one-screen index whose picture changes with the name. Styles in `assets/css/designers.css`, motion in `assets/js/designers.js`. B and C use crops of Tirosh's shoot as stand-ins, marked "image to come": the gowns in them are not attributed to any designer, so replace them with one real image per designer (3:4).
+
 ## In progress
 
+- Liav to pick a Designers direction (A, B or C); B and C need one image per designer.
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
 - Contact form: needs the destination email and a Web3Forms access key (see Open questions).
 
@@ -68,7 +71,6 @@ Last updated: 2026-12-16
 
 - Contact form: destination is agency@tiroshyellin.com (2026-12-16). Waiting on the Web3Forms access key. The inbox owner creates the access key at web3forms.com, then it replaces `YOUR_WEB3FORMS_ACCESS_KEY` in `contact/index.html`.
 - Whether Press/Collabs returns, as a section of Agency or its own page.
-- Designers page layout (grid of 6 with images, or names only).
 - Copy for all pages (Tirosh).
 - When the domain is connected, update the absolute URLs in the Open Graph and canonical tags.
 
