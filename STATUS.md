@@ -46,6 +46,7 @@ Last updated: 2026-12-22
 - 2026-12-22: Designers: Liav chose draft A. Drafts B and C, their stand-in photos and the switcher are removed (still in git history, PR #38). The photo now drifts gently out of focus as the page scrolls (`SOFT` in `assets/js/designers.js`); frame, title and names stay sharp.
 - 2026-12-22: Contact page, three directions in the grey language of Agency and Designers, with a switcher. `contact/` = A (title over the photo of Tirosh on the phone, the form rises across it while the photo dims and softens), `contact/b/` = B (the form is a short letter with blanks, the flowers come into focus as it fills), `contact/c/` = C (photo and form side by side, colour comes into the bouquet as the form fills). Styles in `assets/css/contact.css`, behaviour in `assets/js/contact.js`. No field lines or boxes. English wording is draft, for Tirosh to confirm. The Web3Forms key is still missing: replace `YOUR_WEB3FORMS_ACCESS_KEY` in every Contact version that remains.
 - 2026-12-22: Designers: the photo's edges also soften into the grey with the scroll (`EDGE` in `assets/js/designers.js`, lowered from .06 to .02 after Liav's review); crisp at the top of the page.
+- 2026-12-22: Designers: softness has a ceiling (Liav's screenshot): blur and soft edges peak as the first name comes in (`PEAK`, about a third of a screen of scroll), at `SOFT` .003 and `EDGE` .0074, and hold while the other names pass. The fade at the end of the page is unchanged.
 
 ## In progress
 
