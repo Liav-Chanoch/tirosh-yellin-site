@@ -58,12 +58,12 @@
 (()=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const MAX=.8;                                     /* photo brightness (dimmed) */
-  const items=[...document.querySelectorAll('.chap')].map(s=>({s,img:s.querySelector('img'),tt:[...s.querySelectorAll('h2')]}));
+  const items=[...document.querySelectorAll('.chap')].map(s=>({s,img:s.querySelector('img'),tt:[...s.querySelectorAll('h2')],below:s.querySelector('.sub')||s.nextElementSibling}));
   let ticking=false;
   function frame(){
     ticking=false;
     const vh=innerHeight;
-    items.forEach(({s,img,tt},n)=>{
+    items.forEach(({s,img,tt,below},n)=>{
       const r=s.getBoundingClientRect();
       const d=vh/2-(r.top+r.height/2);            /* px the section centre has moved past the screen centre */
       const up=Math.max(0,d);                       /* only once the chapter starts leaving upwards */
@@ -80,8 +80,14 @@
       }
       img.style.transform='translate3d(0,'+(up*.6).toFixed(1)+'px,0)';      /* photo at 40% of scroll speed */
       img.style.opacity=b.toFixed(3);img.style.filter='brightness('+MAX+')';
-      const ty=(up*.3).toFixed(1);                                          /* big titles at 70%; the subtitle moves with the body text */
-      tt.forEach(e=>e.style.translate='0 '+ty+'px');
+      /* big titles at 35% of scroll speed so they linger, but never lower than a gap above the text that follows them;
+         the subtitle and body text move at normal speed */
+      tt.forEach(e=>{
+        const cur=parseFloat((e.style.translate||'0 0').split(' ')[1])||0;
+        const free=below.getBoundingClientRect().top-(e.getBoundingClientRect().bottom-cur)-vh*.05;
+        const ty=Math.max(0,Math.min(up*.65,free));
+        e.style.translate='0 '+ty.toFixed(1)+'px';
+      });
     })
   }
   const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
