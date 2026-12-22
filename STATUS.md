@@ -80,3 +80,4 @@ Last updated: 2026-12-22
 ## Known issues
 
 - Desktop video: a faint smear for about 0.25 s on photo 1 where the hand held the gerbera.
+- 2026-12-22: Agency page decided: draft A is now the page at `agency/` (chapters, scroll-dimmed B&W photos, side flowers that come into focus with the scroll). Drafts A2, B, C, D removed; `agency/a/` redirects to `agency/`.
