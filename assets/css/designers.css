@@ -10,8 +10,12 @@ html:has(body.dz),body.dz,.dz .bar{background:#424242}
 
 .wall{position:relative}
 .wall .pic{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding-top:calc(var(--head)*.6)}
-/* the frame keeps its crisp edge; only the photo inside it goes out of focus (designers.js) */
-.wall .frame{height:min(74vh,122vw);aspect-ratio:3/4;overflow:hidden;will-change:opacity}
+/* the photo goes out of focus and its edges melt into the page together (--edge is set by designers.js; 0 = crisp) */
+.wall .frame{height:min(74vh,122vw);aspect-ratio:3/4;overflow:hidden;will-change:opacity;--edge:0px;
+  --fade:transparent,rgba(0,0,0,.16) calc(var(--edge)*.25),rgba(0,0,0,.5) calc(var(--edge)*.5),rgba(0,0,0,.84) calc(var(--edge)*.75),#000 var(--edge),
+    #000 calc(100% - var(--edge)),rgba(0,0,0,.84) calc(100% - var(--edge)*.75),rgba(0,0,0,.5) calc(100% - var(--edge)*.5),rgba(0,0,0,.16) calc(100% - var(--edge)*.25),transparent;
+  -webkit-mask-image:linear-gradient(90deg,var(--fade)),linear-gradient(var(--fade));-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,var(--fade)),linear-gradient(var(--fade));mask-composite:intersect}
 .wall .frame img{width:100%;height:100%;object-fit:cover;filter:brightness(.62);will-change:filter,transform}
 .wall .over{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding:0 var(--gut)}
 /* the title opens mid-screen, rises with the scroll and stays pinned under the header */
