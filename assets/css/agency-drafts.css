@@ -97,6 +97,6 @@ html:has(body.a:not(.a2)),body.a:not(.a2),.a:not(.a2) .bar{background:#424242}
 .a .press li>a .body-m{display:block;margin-top:.35em}
 .a .press li>a:hover b{color:var(--champ)}
 /* A: cut-out flowers fixed on the left, coloured by scroll (script on the page) */
-.a .flo{position:fixed;left:0;bottom:0;height:min(80vh,950px);width:auto;z-index:0;pointer-events:none;filter:grayscale(1) brightness(.85)}
+.a .flo{position:fixed;left:0;bottom:0;height:min(80vh,950px);width:auto;z-index:0;pointer-events:none;opacity:.32;filter:grayscale(1) brightness(.85)}
 .a:not(.a2) main{position:relative;z-index:1}
-@media (max-width:700px){.a .flo{height:48vh;opacity:.55}}
+@media (max-width:700px){.a .flo{height:48vh;opacity:.22}}
