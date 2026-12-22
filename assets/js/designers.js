@@ -8,18 +8,19 @@
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); fn();
   };
 
-  // A: the name nearest the middle of the screen is full white, the others recede; the picture dissolves at the end
+  // A: the title is pinned by CSS. The name nearest the middle is full white, the others recede,
+  // and each one is gone before it reaches the pinned title. The picture dissolves at the end.
   const wall = document.querySelector('.wall');
-  if (wall && !still) {
+  if (wall) {
     const pic = wall.querySelector('.pic img'), names = [...wall.querySelectorAll('.nm')], title = wall.querySelector('h1');
     onScroll(() => {
-      const vh = innerHeight;
+      const vh = innerHeight, edge = title.getBoundingClientRect().bottom;
       names.forEach((n) => {
         const r = n.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh * .53) / vh;
-        n.style.opacity = (1 - .78 * clamp((d - .06) / .3)).toFixed(3);
+        const near = 1 - .72 * clamp((d - .08) / .3), clear = clamp((r.top - edge - vh * .015) / (vh * .1));
+        n.style.opacity = (near * clear).toFixed(3);
       });
-      title.style.opacity = clamp(1 - scrollY / (vh * .55)).toFixed(3);
-      pic.style.opacity = clamp((wall.getBoundingClientRect().bottom - vh * .9) / (vh * .28)).toFixed(3);
+      pic.style.opacity = clamp((wall.getBoundingClientRect().bottom / vh - .86) / .14).toFixed(3);
     });
   }
 
