@@ -80,7 +80,7 @@
         b=Math.min(b,Math.max(0,Math.min(1,(left-4)/(vh*.6))));
       }
       img.style.transform='translate3d(0,'+(up*.6).toFixed(1)+'px,0)';      /* photo at 40% of scroll speed */
-      img.style.opacity=b.toFixed(3);img.style.filter='brightness('+MAX+')';
+      img.style.opacity=b.toFixed(3);img.style.filter='grayscale(1) brightness('+MAX+')';
       /* big titles at 35% of scroll speed so they linger, but never lower than a gap above the text that follows them;
          the subtitle and body text move at normal speed */
       tt.forEach(e=>{
