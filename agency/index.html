@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@200;300;400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612171700">
 <link rel="stylesheet" href="../assets/css/menu.css?v=202612171700">
-<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612221730">
+<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612221745">
 <meta name="robots" content="noindex">
 </head>
 <body data-root="../" data-page="agency" class="a">
@@ -31,6 +31,7 @@
 <a class="mark" href="../" aria-label="Tirosh Yellin Agency, home"><b>TIROSH YELLIN</b><i>AGENCY</i></a>
 <a class="ico insta" href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="2" y="2" width="44" height="44" rx="12"/><circle cx="24" cy="24" r="10"/><circle cx="36.7" cy="11.3" r="2.8" fill="currentColor" stroke="none"/></svg></a>
 <img class="flo" src="../assets/img/agency-flowers-cut.webp?v=3" width="721" height="922" alt="" aria-hidden="true">
+<div class="flo-top" aria-hidden="true"><img class="flo" src="../assets/img/agency-flowers-cut.webp?v=3" width="721" height="922" alt=""></div>
 <main>
   <section class="chap"><img src="../assets/img/agency-1783.jpg" alt="Tirosh Yellin"><h2 class="reveal">Who we are</h2><p class="sub reveal d1">I represent bridal brands in the global market</p></section>
   <div class="copy body-l"><p>Placeholder for the agency introduction. Tirosh will supply the final words; this paragraph only shows the length and rhythm of a real one, about three or four lines on a large screen.</p><p>A second placeholder paragraph: the designers the agency represents, the markets it works in, and the kind of brides and boutiques they reach.</p></div>
@@ -97,16 +98,15 @@
 <script>
 /* Draft A: the cut-out flowers on the left are invisible at the top, then come into soft focus with the scroll (least blurred halfway down the page, never fully sharp) and drift out of focus and away by the bottom. */
 (()=>{
-  const f=document.querySelector('.flo'); if(!f)return;
+  const fs=[...document.querySelectorAll('.flo')]; if(!fs.length)return;  /* the page copy, and a copy over the header so the bar never cuts them */
   let t=false;
   const set=()=>{t=false;
     const max=document.documentElement.scrollHeight-innerHeight;
     const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
     const c=1-Math.abs(2*p-1);                     /* 0 at top, 1 at the middle, 0 at the bottom */
     const peak=matchMedia('(max-width:700px)').matches?.14:.2;
-    f.style.opacity=(peak*Math.min(1,c*2.2)).toFixed(3);   /* appears early, still out of focus */
-    f.style.filter='blur('+(4+16*Math.pow(1-c,1.6)).toFixed(2)+'px)';
-    f.style.transform='scale('+(1+.6*Math.pow(1-c,1.6)).toFixed(3)+')';  /* up to 1.6x when most blurred, 1x at mid-page */  /* sharpens towards mid-page but never past 4px: soft depth, not a pasted cut-out */
+    const o=(peak*Math.min(1,c*2.2)).toFixed(3), fl='blur('+(4+16*Math.pow(1-c,1.6)).toFixed(2)+'px)', tr='scale('+(1+.6*Math.pow(1-c,1.6)).toFixed(3)+')';
+    fs.forEach(f=>{f.style.opacity=o;f.style.filter=fl;f.style.transform=tr});   /* appears early, still out of focus; blur 20px to 4px (never fully sharp); scale up to 1.6x when most blurred, 1x at mid-page */
   };
   addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(set)}},{passive:true});addEventListener('resize',set);set();
 })();

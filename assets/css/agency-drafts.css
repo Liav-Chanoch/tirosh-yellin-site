@@ -89,7 +89,8 @@
 .a:not(.a2) .body-m{font-weight:200}
 .a:not(.a2) .chap img{filter:brightness(.8)}
 /* A: dark grey page instead of black (Liav's reference, #424242) */
-html:has(body.a:not(.a2)),body.a:not(.a2),.a:not(.a2) .bar{background:#424242}
+html:has(body.a:not(.a2)),body.a:not(.a2){background:#424242}
+.a:not(.a2) .bar{background:linear-gradient(#424242 60%,rgba(66,66,66,0))}
 .a:not(.a2) .drafts{background:rgba(66,66,66,.85)}
 /* A: real press and collab entries, each a link */
 .a .press li>a{display:block;text-decoration:none}
@@ -100,3 +101,7 @@ html:has(body.a:not(.a2)),body.a:not(.a2),.a:not(.a2) .bar{background:#424242}
 .a .flo{will-change:filter,opacity,transform;transform-origin:left bottom;position:fixed;left:0;bottom:0;height:min(80vh,950px);width:auto;z-index:0;pointer-events:none;opacity:0}
 .a:not(.a2) main{position:relative;z-index:1}
 @media (max-width:700px){.a .flo{height:48vh}}
+
+/* a second copy of the flowers drawn over the header bar, faded at the bar's lower edge, so the bar never cuts them */
+.a .flo-top{position:fixed;inset:0;z-index:11;pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(var(--head)*.6),transparent var(--head));mask-image:linear-gradient(#000 calc(var(--head)*.6),transparent var(--head))}
+.a .flo-top .flo{position:absolute}
