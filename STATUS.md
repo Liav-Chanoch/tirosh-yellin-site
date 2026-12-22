@@ -44,6 +44,7 @@ Last updated: 2026-12-22
 - 2026-12-22: fixed: on the Designers drafts the open menu covered only 74% of the screen, because `designers.css` styled a class named `open`, which the shared menu layer also uses. Renamed to `dhead`. Agency and Contact were not affected.
 - 2026-12-22: fixed: on phones, the open menu on every inner page cut the first letter of the wordmark (`img{max-width:100%}` in site.css squeezed it). `.mlogo` now has `max-width:none`.
 - 2026-12-22: Designers: Liav chose draft A. Drafts B and C, their stand-in photos and the switcher are removed (still in git history, PR #38). The photo now drifts gently out of focus as the page scrolls (`SOFT` in `assets/js/designers.js`); frame, title and names stay sharp.
+- 2026-12-22: Contact page, three directions in the grey language of Agency and Designers, with a switcher. `contact/` = A (title over the photo of Tirosh on the phone, the form rises across it while the photo dims and softens), `contact/b/` = B (the form is a short letter with blanks, the flowers come into focus as it fills), `contact/c/` = C (photo and form side by side, colour comes into the bouquet as the form fills). Styles in `assets/css/contact.css`, behaviour in `assets/js/contact.js`. No field lines or boxes. English wording is draft, for Tirosh to confirm. The Web3Forms key is still missing: replace `YOUR_WEB3FORMS_ACCESS_KEY` in every Contact version that remains.
 
 ## In progress
 

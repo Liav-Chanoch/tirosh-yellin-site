@@ -1,0 +1,104 @@
+/* Contact page: three design directions for review (A stage, B letter, C desk).
+   Dark grey page, black and white photos, colour only in the flowers. No divider lines, no boxes:
+   the form is typography, and a field is found by its words. */
+:root{--light:Jost,'Avenir Next',Avenir,system-ui,sans-serif}
+html:has(body.ct),body.ct,.ct .bar{background:#424242}
+.ct main{padding:0;max-width:none}
+.ct h1{font:400 clamp(2.8rem,8.4vw,9rem)/1.02 var(--serif);letter-spacing:.01em;text-transform:uppercase;margin:0}
+.ct .foot{position:relative;z-index:2;color:rgba(255,255,255,.6);padding-bottom:84px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* switcher between drafts */
+.drafts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:6px;
+  background:rgba(66,66,66,.85);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.drafts a{font:300 11px/1 var(--light);letter-spacing:.24em;text-transform:lowercase;text-decoration:none;white-space:nowrap;padding:9px 12px;color:rgba(255,255,255,.75)}
+.drafts a[aria-current]{color:#000;background:var(--champ)}
+
+/* ---------- the form, shared ---------- */
+.cform{display:grid;gap:clamp(20px,3.6vh,36px);transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+.cform :is(input,textarea,select){font:300 1em/1.4 var(--light);letter-spacing:.03em;color:#fff;background:none;border:0;border-radius:0;
+  padding:0;margin:0;-webkit-appearance:none;appearance:none;outline:0;caret-color:var(--champ);scroll-margin:calc(var(--head) + 90px) 0 120px}
+.cform :is(input,textarea,select):-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
+.cform textarea{resize:none;overflow:hidden;display:block}
+/* a label sits in its field at full size, then lifts to a small line once the field is in use */
+.fl{position:relative;padding-top:1.15em;font-size:clamp(1.45rem,2.1vw,2.1rem)}
+.fl :is(input,textarea){width:100%}
+.fl label{position:absolute;left:0;right:0;top:1.15em;font:300 1em/1.4 var(--light);letter-spacing:.03em;color:rgba(255,255,255,.8);
+  pointer-events:none;transform-origin:var(--from,left) top;transition:transform .5s cubic-bezier(.22,1,.36,1),color .3s}
+.fl:hover label{color:#fff}
+.fl :is(input,textarea):is(:focus,:not(:placeholder-shown))+label{transform:translateY(-1em) scale(.52);color:var(--champ)}
+.topics{border:0;padding:0;margin:0;min-width:0;display:flex;flex-wrap:wrap;gap:.5em 1.5em;font:300 clamp(1.05rem,1.25vw,1.25rem)/1.5 var(--light);letter-spacing:.03em}
+.topics label{position:relative;cursor:pointer}
+.topics input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.topics span{color:rgba(255,255,255,.66);transition:color .3s}
+.topics label:hover span{color:#fff}
+.topics input:checked+span{color:var(--champ)}
+.topics input:focus-visible+span{outline:1px solid #fff;outline-offset:5px}
+.send{justify-self:start;background:none;border:0;padding:.2em 0;color:#fff;cursor:pointer;
+  font:400 clamp(1.7rem,2.6vw,2.7rem)/1.1 var(--serif);letter-spacing:.02em;text-transform:uppercase;transition:color .3s,letter-spacing .6s cubic-bezier(.22,1,.36,1)}
+.send:hover{color:var(--champ);letter-spacing:.09em}
+.send:focus-visible{outline:1px solid #fff;outline-offset:8px}
+.send[disabled]{opacity:.5;cursor:default}
+.note{font:300 1.05rem/1.5 var(--light);color:var(--champ)}
+.note:empty{display:none}
+.note a{color:inherit}
+/* once sent, the thank-you line takes the form's place */
+.cform.sent>:not(.note){visibility:hidden}
+.cform.sent{position:relative}
+.cform.sent .note{position:absolute;inset:0 0 auto;font:400 clamp(1.7rem,2.8vw,2.9rem)/1.25 var(--serif);color:#fff}
+.direct{display:flex;flex-wrap:wrap;gap:.5em 2em;font:300 1.05rem/1.6 var(--light);letter-spacing:.03em}
+.direct a{color:rgba(255,255,255,.78);text-decoration:none;transition:color .3s}
+.direct a:is(:hover,:focus-visible){color:var(--champ)}
+
+/* ---------- A: the title opens over the photo, the form rises across it ---------- */
+.ca .stage{position:relative}
+.ca .pic{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding-top:calc(var(--head)*.6)}
+.ca .frame{height:min(74vh,122vw);aspect-ratio:3/4;overflow:hidden;will-change:opacity}
+.ca .frame img{width:100%;height:100%;object-fit:cover;filter:brightness(.8);will-change:filter,transform}
+.ca .over{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding:1px var(--gut) 16vh;text-align:center;--from:center}
+.ca h1{margin-top:calc(58vh - .2em);text-shadow:0 0 30px rgba(0,0,0,.25);will-change:translate}
+.ca .cform{max-width:min(620px,100%);margin:30vh auto 0;gap:clamp(26px,5vh,48px)}
+.ca .cform :is(input,textarea){text-align:center}
+.ca .topics,.ca .direct{justify-content:center}
+.ca .send{justify-self:center}
+.ca .direct{margin-top:12vh}
+
+/* ---------- B: a letter with blanks, the flowers come into focus as it fills ---------- */
+/* the flowers melt away under the header, so it never cuts them */
+.cb .blooms{position:fixed;inset:0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(transparent calc(var(--head)*.8),#000 calc(var(--head)*2.4));mask-image:linear-gradient(transparent calc(var(--head)*.8),#000 calc(var(--head)*2.4))}
+.cb .bloom{position:absolute;left:0;bottom:0;height:min(82vh,1000px);width:auto;max-width:none;transform-origin:left bottom;
+  opacity:.16;filter:blur(20px);transform:scale(1.4);transition:opacity 1.4s cubic-bezier(.22,1,.36,1),filter 1.4s cubic-bezier(.22,1,.36,1),transform 1.4s cubic-bezier(.22,1,.36,1)}
+.cb .page{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid;align-content:start;gap:clamp(28px,5vh,56px);
+  width:min(100% - 2*var(--gut),1060px);margin:0 auto;padding:calc(var(--head) + 9vh) 0 90px}
+.letter{font:300 clamp(1.5rem,2.6vw,2.8rem)/1.62 var(--light);letter-spacing:.02em;color:#fff}
+.letter :is(input,textarea,select){font:italic 400 1em/1.3 var(--serif);letter-spacing:-.005em;color:var(--champ);max-width:100%;vertical-align:baseline}
+.letter :is(input,textarea)::placeholder{color:var(--champ);opacity:.72}
+.letter :is(input,textarea):focus::placeholder{opacity:.35}
+.letter input{width:var(--w,6em)}
+.letter select{width:calc(var(--w,7em) + .55em);padding-right:.55em;cursor:pointer;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E6D5B8' stroke-width='1'/%3E%3C/svg%3E") no-repeat right 60%/.36em}
+.letter select option{background:#424242;color:#fff;font-style:normal}
+.letter textarea{width:100%;margin:.12em 0}
+.letter select:focus-visible{outline:1px solid #fff;outline-offset:4px}
+
+/* ---------- C: photo and form side by side on one screen, the title crossing both ---------- */
+.cc .desk{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(40px,6vw,110px);
+  align-items:start;width:min(100% - 2*var(--gut),1240px);margin:0 auto;padding:calc(var(--head) + 3vh) 0 80px}
+.cc .shot{grid-column:1;grid-row:1/3;position:relative;height:min(76vh,60vw);aspect-ratio:3/4}
+.cc .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
+.cc .shot .tint{opacity:0;transition:opacity 1.4s cubic-bezier(.22,1,.36,1)}
+.cc h1{grid-column:2;grid-row:1;z-index:1;margin:3vh 0 0 -1.12em;text-shadow:0 0 30px rgba(0,0,0,.25);white-space:nowrap}
+.cc .side{grid-column:2;grid-row:2;margin-top:5vh}
+.cc .cform{gap:clamp(14px,2.4vh,26px)}
+.cc .fl{font-size:clamp(1.3rem,1.7vw,1.7rem)}
+.cc .direct{margin-top:5vh}
+
+@media (max-width:800px){
+  .ct h1{font-size:14vw}
+  .cb .bloom{height:52vh}
+  .topics{font-size:.98rem;gap:.5em 1em;letter-spacing:.01em}
+  .cc .desk{display:block}
+  .cc .shot{height:auto;width:min(68vw,56vh);margin:0 auto}
+  .cc h1{margin:-1.6em 0 0;text-align:center;position:relative}
+  .cc .side{margin-top:9vh}
+}
