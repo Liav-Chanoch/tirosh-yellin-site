@@ -37,14 +37,14 @@ layout: null
 <div class="flo-top" aria-hidden="true"><span class="flo"><img class="fb" src="../assets/img/agency-flowers-blur.webp?v=1" width="817" height="1018" alt=""><img class="fs" src="../assets/img/agency-flowers-soft.webp?v=1" width="817" height="1018" alt=""></span></div>
 <main>
   {%- assign d = site.data.agency %}
-  <section class="chap"><img src="..{{ d.who.photo | escape }}" alt="Tirosh Yellin"><h2 class="reveal">{{ d.who.title | escape }}</h2>{% if d.who.tagline and d.who.tagline != "" %}<p class="sub reveal d1">{{ d.who.tagline | escape }}</p>{% endif %}</section>
-  <div class="copy body-l">{{ d.who.text | escape | markdownify }}</div>
+  <section class="chap"><img data-photo="who.photo" src="..{{ d.who.photo | escape }}" alt="Tirosh Yellin"><h2 class="reveal" data-e="who.title">{{ d.who.title | escape }}</h2>{% if d.who.tagline and d.who.tagline != "" %}<p class="sub reveal d1" data-e="who.tagline">{{ d.who.tagline | escape }}</p>{% endif %}</section>
+  <div class="copy body-l" data-e="who.text" data-multi>{{ d.who.text | escape | markdownify }}</div>
   <hr class="hair">
-  <section class="chap"><img src="..{{ d.what.photo | escape }}" alt=""><h2>{{ d.what.title | escape }}</h2></section>
-  <div class="copy"><div class="body-l">{{ d.what.text | escape | markdownify }}</div><div class="svc">{% for s in d.what.services %}<div><h3>{{ s.name | escape }}</h3><div class="body-m">{{ s.text | escape | markdownify }}</div></div>{% endfor %}</div></div>
+  <section class="chap"><img data-photo="what.photo" src="..{{ d.what.photo | escape }}" alt=""><h2 data-e="what.title">{{ d.what.title | escape }}</h2></section>
+  <div class="copy"><div class="body-l" data-e="what.text" data-multi>{{ d.what.text | escape | markdownify }}</div><div class="svc" data-list="what.services">{% for s in d.what.services %}<div><h3 data-e="name">{{ s.name | escape }}</h3><div class="body-m" data-e="text" data-multi>{{ s.text | escape | markdownify }}</div></div>{% endfor %}</div></div>
   <hr class="hair">
-  <section class="chap"><img src="..{{ d.press.photo | escape }}" alt=""><h2>{{ d.press.title | escape }}</h2></section>
-  <div class="copy"><ul class="press">{% for p in d.press.items %}<li><span class="lbl">{{ p.date | escape }}</span><a{% if p.link and p.link != "" %} href="{{ p.link | escape }}" target="_blank" rel="noopener"{% endif %}><b>{{ p.name | escape }}</b><span class="body-m">{{ p.text | escape }}</span></a><span class="lbl">{{ p.kind | escape }}</span></li>{% endfor %}</ul></div>
+  <section class="chap"><img data-photo="press.photo" src="..{{ d.press.photo | escape }}" alt=""><h2 data-e="press.title">{{ d.press.title | escape }}</h2></section>
+  <div class="copy"><ul class="press" data-list="press.items">{% for p in d.press.items %}<li><span class="lbl" data-e="date">{{ p.date | escape }}</span><a{% if p.link and p.link != "" %} href="{{ p.link | escape }}" target="_blank" rel="noopener"{% endif %}><b data-e="name">{{ p.name | escape }}</b><span class="body-m" data-e="text">{{ p.text | escape }}</span></a><span class="lbl" data-kind>{{ p.kind | escape }}</span></li>{% endfor %}</ul></div>
   <hr class="hair">
   <div class="contact-grid">
     <div><span class="lbl">General</span><a class="body-m" href="mailto:agency@tiroshyellin.com">agency@tiroshyellin.com</a></div>

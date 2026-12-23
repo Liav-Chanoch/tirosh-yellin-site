@@ -1,0 +1,29 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>עריכת האתר | Tirosh Yellin</title>
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Bodoni+Moda:opsz,wght@6..96,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="edit.css?v=1">
+</head>
+<body>
+<header>
+  <div class="brand" dir="ltr">TIROSH YELLIN</div>
+  <nav dir="ltr"><button data-page="agency">Agency</button><button data-page="designers">Designers</button><button data-page="contact">Contact</button></nav>
+  <div class="acts"><span class="state" role="status" aria-live="polite"></span><button class="undo" hidden>ביטול השינויים</button><button class="pub" disabled>פרסום</button></div>
+</header>
+<p class="demo">הדגמה: אפשר לשנות הכול, שום דבר לא נשמר באתר</p>
+<iframe title="העמוד לעריכה"></iframe>
+<p class="hint">לחיצה על טקסט משנה אותו. לחיצה על תמונה מחליפה אותה.</p>
+<dialog><form method="dialog"><h2></h2><div class="fields"></div><div class="row"><button class="ok" value="ok">אישור</button><button value="cancel" formnovalidate>ביטול</button></div></form></dialog>
+<input type="file" accept="image/*" hidden>
+<script id="data" type="application/json">{"agency":{{ site.data.agency | jsonify | replace: "</", "<\/" }},"designers":{{ site.data.designers | jsonify | replace: "</", "<\/" }},"contact":{{ site.data.contact | jsonify | replace: "</", "<\/" }}}</script>
+<script src="edit.js?v=1"></script>
+</body>
+</html>

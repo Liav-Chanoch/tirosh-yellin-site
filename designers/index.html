@@ -35,12 +35,12 @@ layout: null
 <main>
 {%- assign d = site.data.designers %}
   <section class="wall">
-    <div class="pic"><div class="frame{% unless d.photo contains "designers-rack" %} grey{% endunless %}"><img src="..{{ d.photo | escape }}" width="1100" height="1467" alt=""></div></div>
+    <div class="pic"><div class="frame{% unless d.photo contains "designers-rack" %} grey{% endunless %}"><img data-photo="photo" src="..{{ d.photo | escape }}" width="1100" height="1467" alt=""></div></div>
     <div class="over">
-      <h1><span class="reveal">{{ d.title | escape }}</span></h1>
-      <ul>
+      <h1><span class="reveal" data-e="title">{{ d.title | escape }}</span></h1>
+      <ul data-list="names">
         {%- for n in d.names %}
-        <li><h2 class="nm">{{ n | escape }}</h2></li>
+        <li><h2 class="nm" data-e=".">{{ n | escape }}</h2></li>
         {%- endfor %}
       </ul>
     </div>
