@@ -50,10 +50,13 @@ Last updated: 2026-12-23
 - 2026-12-23: homepage opening starts in colour (Liav): white wordmark on black, then the film fades up with coloured flowers and a white wordmark, and from there the colour drains and the wordmark turns champagne, continuing as before. The films are the same ones, rotated: desktop starts at the old 16.67 s (lossless), mobile at the old 1.77 s. `wordmark.js` colour timeline, the still picker in `menu.js` and the posters are shifted to match. Media at `?v=3`.
 - 2026-12-23: Contact: Liav chose draft B, the letter. It is now `contact/`; drafts A and C, their photos and the switcher are removed (git history, PR #55), `contact/b/` and `contact/c/` redirect. The blanks are now soft champagne patches (strong while empty, quiet once filled, rose when something is missing), each on its own line, full width on phones. The browser's own "Please fill out this field" bubble is replaced by a line of our own. Web3Forms key still missing: replace `YOUR_WEB3FORMS_ACCESS_KEY` in `contact/index.html`.
 - 2026-12-23: site editor for Tirosh (texts and photos only, agreed and priced with Tirosh): Pages CMS on the free plan, sign-in by email. Texts and photo choices of Agency, Designers and Contact moved to `_data/*.yml`, editable photos to `assets/photos/`; the pages are now Jekyll templates (`.nojekyll` removed) and render exactly as before. New photos on Designers show in black and white. Uploads are shrunk by a GitHub Action.
+- 2026-12-23: `edit/`: demo of our own editor (Liav: Pages CMS still looks like GitHub). The real pages in a frame, click a text or photo to change it, one Publish button. The demo saves nothing. The templates mark editable parts with `data-e`, `data-photo`, `data-list`. Pages CMS stays the working editor until Liav decides.
 
 ## In progress
 
-- Site editor: Liav connects the repo at https://app.pagescms.org and invites Tirosh by email.
+- Own editor: waiting for Liav's yes. Then it needs a small free Cloudflare Worker (login, saving to the repo) under an account of Liav's, and a GitHub token limited to this repo.
+
+- Pages CMS is connected and saving works (two test saves by Liav, 2026-12-23).
 
 - Liav to pick an Agency direction (A, B or C); then it replaces `agency/` and the drafts are removed.
 - Contact form: needs the destination email and a Web3Forms access key (see Open questions).

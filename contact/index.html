@@ -36,7 +36,7 @@ layout: null
 <main>
 {%- assign d = site.data.contact %}
   <section class="page">
-    <h1 class="reveal">{{ d.title | escape }}</h1>
+    <h1 class="reveal" data-e="title">{{ d.title | escape }}</h1>
     <form class="cform" id="contact" data-thanks="{{ d.thanks | escape }}" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <!-- Web3Forms: paste the access key generated for the destination inbox (keys are public by design). -->
       <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
@@ -44,12 +44,12 @@ layout: null
       <input type="hidden" name="from_name" value="Tirosh Yellin Agency website">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="letter">
-        <p>{{ d.name_line | escape }} <input name="name" aria-label="Your name" autocomplete="name" placeholder="your name" data-ask="Please add your name." required></p>
-        <p>{{ d.topic_line | escape }} <select name="enquiry" aria-label="What is it about?">{% for t in d.topics %}<option>{{ t | escape }}</option>{% endfor %}</select></p>
+        <p><span data-e="name_line">{{ d.name_line | escape }}</span> <input name="name" aria-label="Your name" autocomplete="name" placeholder="your name" data-ask="Please add your name." required></p>
+        <p><span data-e="topic_line">{{ d.topic_line | escape }}</span> <select name="enquiry" aria-label="What is it about?">{% for t in d.topics %}<option>{{ t | escape }}</option>{% endfor %}</select></p>
         <p><textarea name="message" rows="2" aria-label="Your message" placeholder="{{ d.message_hint | escape }}" data-ask="Please add a few words." required></textarea></p>
-        <p>{{ d.email_line | escape }} <input name="email" type="email" aria-label="Your email" autocomplete="email" placeholder="your email" data-ask="Please add your email address." required></p>
+        <p><span data-e="email_line">{{ d.email_line | escape }}</span> <input name="email" type="email" aria-label="Your email" autocomplete="email" placeholder="your email" data-ask="Please add your email address." required></p>
       </div>
-      <button class="send" type="submit">{{ d.button | escape }}</button>
+      <button class="send" type="submit" data-e="button">{{ d.button | escape }}</button>
       <p class="note" role="status" aria-live="polite"></p>
     </form>
     <p class="direct"><a href="mailto:agency@tiroshyellin.com">agency@tiroshyellin.com</a><a href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/tiroshyellin/" target="_blank" rel="noopener">LinkedIn</a></p>

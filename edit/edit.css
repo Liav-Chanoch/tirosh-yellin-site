@@ -1,0 +1,36 @@
+/* Site editor shell: the real page fills the screen, one thin bar on top. */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:#424242;color:#fff;font:400 16px/1.5 Assistant,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid #E6D5B8;outline-offset:2px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 22px;background:#fff;color:#1c1c1c}
+.brand{font:500 19px/1 'Bodoni Moda',Didot,serif;letter-spacing:-.05em;justify-self:start}
+nav{display:flex;gap:4px}
+nav button{padding:8px 16px;color:#6a6a6a}
+nav button[aria-current]{color:#000;font-weight:600;box-shadow:inset 0 -2px #C9A86A}
+.acts{justify-self:end;display:flex;align-items:center;gap:14px}
+.state{color:#6a6a6a;font-size:15px}
+.undo{color:#6a6a6a;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.pub{background:#1c1c1c;color:#fff;padding:9px 26px;font-weight:600}
+.pub:disabled{background:#e4e4e4;color:#8a8a8a;cursor:default}
+.demo{background:#E6D5B8;color:#1c1c1c;text-align:center;font-size:14px;padding:3px 12px}
+iframe{flex:1;width:100%;border:0;min-height:0;background:#424242}
+.hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#1c1c1c;padding:10px 20px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.hint.gone{opacity:0}
+dialog{margin:auto;border:0;padding:28px;width:min(440px,92vw);max-height:86vh;overflow:auto;color:#1c1c1c;background:#fff}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{font-size:21px;font-weight:600;margin-bottom:16px}
+.fields{display:grid;gap:16px}
+.fields label{display:grid;gap:5px;font-size:15px;color:#555}
+.fields :is(input,select,textarea){font:400 16px/1.4 Assistant,system-ui,sans-serif;color:#000;background:#f3f3f3;border:0;padding:10px 12px;width:100%;direction:ltr;text-align:left}
+.fields :is(input,select,textarea):focus{outline:2px solid #C9A86A}
+.row{display:flex;gap:10px;margin-top:22px}
+.row button{padding:9px 24px;background:#eee}
+.row .ok{background:#1c1c1c;color:#fff}
+@media (max-width:700px){
+  header{grid-template-columns:1fr auto;padding:8px 12px;gap:6px 10px}
+  nav{grid-row:2;grid-column:1/-1;justify-content:center}
+  .state{display:none}
+  .hint{white-space:normal;width:88vw;text-align:center;font-size:15px}
+}
