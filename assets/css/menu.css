@@ -40,6 +40,8 @@ body.menu-open .mlogo{opacity:1}
 .mlayer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;
   transition:opacity 1.1s var(--ease-out)}
 body.menu-open[data-hl=rose] .mlayer.rose,body.menu-open[data-hl=coral] .mlayer.coral,body.menu-open[data-hl=leaf] .mlayer.leaf{opacity:1}
+/* phones and portrait screens have no hover, so there all three flowers come up in colour with the menu */
+@media (max-aspect-ratio:1/1){body.menu-open .mlayer{opacity:1}}
 
 /* layer that catches taps and holds the links (transparent on the homepage, white on inner pages) */
 .ov{position:fixed;inset:0;z-index:50;visibility:hidden;transition:visibility 0s linear var(--dur)}
