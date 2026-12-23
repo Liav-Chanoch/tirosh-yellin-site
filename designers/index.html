@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@200;300&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612171700">
 <link rel="stylesheet" href="../assets/css/menu.css?v=202612171700">
-<link rel="stylesheet" href="../assets/css/designers.css?v=202612221800">
+<link rel="stylesheet" href="../assets/css/designers.css?v=202612231700">
 </head>
 <body data-root="../" data-page="designers" class="dz da">
 <div class="bar" aria-hidden="true"></div>
@@ -30,17 +33,15 @@
 <a class="mark" href="../" aria-label="Tirosh Yellin Agency, home"><b>TIROSH YELLIN</b><i>AGENCY</i></a>
 <a class="ico insta" href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="2" y="2" width="44" height="44" rx="12"/><circle cx="24" cy="24" r="10"/><circle cx="36.7" cy="11.3" r="2.8" fill="currentColor" stroke="none"/></svg></a>
 <main>
+{%- assign d = site.data.designers %}
   <section class="wall">
-    <div class="pic"><div class="frame"><img src="../assets/img/designers-rack.jpg" width="1100" height="1467" alt="Bridal gowns on a rack beside a vase of flowers"></div></div>
+    <div class="pic"><div class="frame{% unless d.photo contains "designers-rack" %} grey{% endunless %}"><img src="..{{ d.photo | escape }}" width="1100" height="1467" alt=""></div></div>
     <div class="over">
-      <h1><span class="reveal">Designers</span></h1>
+      <h1><span class="reveal">{{ d.title | escape }}</span></h1>
       <ul>
-        <li><h2 class="nm">Lee Petra Grebenau</h2></li>
-        <li><h2 class="nm">Amarel Couture</h2></li>
-        <li><h2 class="nm">Shira Amsallem</h2></li>
-        <li><h2 class="nm">Ronalina</h2></li>
-        <li><h2 class="nm">Daniel Elbaz</h2></li>
-        <li><h2 class="nm">Noy Eliyahu</h2></li>
+        {%- for n in d.names %}
+        <li><h2 class="nm">{{ n | escape }}</h2></li>
+        {%- endfor %}
       </ul>
     </div>
   </section>

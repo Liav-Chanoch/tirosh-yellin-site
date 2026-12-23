@@ -1,0 +1,12 @@
+title: Hello Tirosh
+name_line: My name is
+topic_line: and I am writing about
+topics:
+  - representation
+  - press
+  - a collaboration
+  - something else
+message_hint: Tell me a little more
+email_line: You can reach me at
+button: Send
+thanks: Thank you. Your message is on its way.

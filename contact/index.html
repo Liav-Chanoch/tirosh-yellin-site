@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,21 +34,22 @@
 <a class="ico insta" href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="2" y="2" width="44" height="44" rx="12"/><circle cx="24" cy="24" r="10"/><circle cx="36.7" cy="11.3" r="2.8" fill="currentColor" stroke="none"/></svg></a>
 <div class="blooms" aria-hidden="true"><img class="bloom" src="../assets/img/agency-flowers-cut.webp?v=3" width="721" height="922" alt=""></div>
 <main>
+{%- assign d = site.data.contact %}
   <section class="page">
-    <h1 class="reveal">Hello Tirosh</h1>
-    <form class="cform" id="contact" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <h1 class="reveal">{{ d.title | escape }}</h1>
+    <form class="cform" id="contact" data-thanks="{{ d.thanks | escape }}" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <!-- Web3Forms: paste the access key generated for the destination inbox (keys are public by design). -->
       <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
       <input type="hidden" name="subject" value="New enquiry from the website">
       <input type="hidden" name="from_name" value="Tirosh Yellin Agency website">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="letter">
-        <p>My name is <input name="name" aria-label="Your name" autocomplete="name" placeholder="your name" data-ask="Please add your name." required></p>
-        <p>and I am writing about <select name="enquiry" aria-label="What is it about?"><option value="Representation">representation</option><option value="Press">press</option><option value="Collaboration">a collaboration</option><option value="Other">something else</option></select></p>
-        <p><textarea name="message" rows="2" aria-label="Your message" placeholder="Tell me a little more" data-ask="Please add a few words." required></textarea></p>
-        <p>You can reach me at <input name="email" type="email" aria-label="Your email" autocomplete="email" placeholder="your email" data-ask="Please add your email address." required></p>
+        <p>{{ d.name_line | escape }} <input name="name" aria-label="Your name" autocomplete="name" placeholder="your name" data-ask="Please add your name." required></p>
+        <p>{{ d.topic_line | escape }} <select name="enquiry" aria-label="What is it about?">{% for t in d.topics %}<option>{{ t | escape }}</option>{% endfor %}</select></p>
+        <p><textarea name="message" rows="2" aria-label="Your message" placeholder="{{ d.message_hint | escape }}" data-ask="Please add a few words." required></textarea></p>
+        <p>{{ d.email_line | escape }} <input name="email" type="email" aria-label="Your email" autocomplete="email" placeholder="your email" data-ask="Please add your email address." required></p>
       </div>
-      <button class="send" type="submit">Send</button>
+      <button class="send" type="submit">{{ d.button | escape }}</button>
       <p class="note" role="status" aria-live="polite"></p>
     </form>
     <p class="direct"><a href="mailto:agency@tiroshyellin.com">agency@tiroshyellin.com</a><a href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/tiroshyellin/" target="_blank" rel="noopener">LinkedIn</a></p>
@@ -55,7 +59,7 @@
   <span>&copy; <span class="yr">2026</span> Tirosh Yellin Agency</span>
   <span><a href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
-<script src="../assets/js/contact.js?v=202612231400"></script>
+<script src="../assets/js/contact.js?v=202612231700"></script>
 <script src="../assets/js/menu.js?v=202612171700"></script>
 <script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
 </body>

@@ -1,0 +1,29 @@
+name: Shrink uploaded photos
+on:
+  push:
+    branches: [main]
+    paths: ['assets/photos/**']
+permissions:
+  contents: write
+  pages: write
+concurrency: photos
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install --quiet --break-system-packages pillow
+      - run: python3 .github/scripts/shrink_photos.py assets/photos
+      - name: Commit and republish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Shrink uploaded photos"
+          git pull --rebase origin main
+          git push
+          # a push made with this token does not start a Pages build by itself
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,14 +36,15 @@
 <div class="flo-wrap" aria-hidden="true"><span class="flo"><img class="fb" src="../assets/img/agency-flowers-blur.webp?v=1" width="817" height="1018" alt=""><img class="fs" src="../assets/img/agency-flowers-soft.webp?v=1" width="817" height="1018" alt=""></span></div>
 <div class="flo-top" aria-hidden="true"><span class="flo"><img class="fb" src="../assets/img/agency-flowers-blur.webp?v=1" width="817" height="1018" alt=""><img class="fs" src="../assets/img/agency-flowers-soft.webp?v=1" width="817" height="1018" alt=""></span></div>
 <main>
-  <section class="chap"><img src="../assets/img/agency-1783.jpg" alt="Tirosh Yellin"><h2 class="reveal">Who we are</h2><p class="sub reveal d1">I represent bridal brands in the global market</p></section>
-  <div class="copy body-l"><p>Placeholder for the agency introduction. Tirosh will supply the final words; this paragraph only shows the length and rhythm of a real one, about three or four lines on a large screen.</p><p>A second placeholder paragraph: the designers the agency represents, the markets it works in, and the kind of brides and boutiques they reach.</p></div>
+  {%- assign d = site.data.agency %}
+  <section class="chap"><img src="..{{ d.who.photo | escape }}" alt="Tirosh Yellin"><h2 class="reveal">{{ d.who.title | escape }}</h2>{% if d.who.tagline and d.who.tagline != "" %}<p class="sub reveal d1">{{ d.who.tagline | escape }}</p>{% endif %}</section>
+  <div class="copy body-l">{{ d.who.text | escape | markdownify }}</div>
   <hr class="hair">
-  <section class="chap"><img src="../assets/img/agency-1072.jpg" alt=""><h2>What we do</h2></section>
-  <div class="copy"><p class="body-l">Placeholder for how the agency works with designers and with the boutiques and press around them.</p><div class="svc"><div><h3>Representation</h3><p class="body-m">Placeholder. One or two lines on this service.</p></div><div><h3>Sales & Showrooms</h3><p class="body-m">Placeholder. One or two lines on this service.</p></div><div><h3>Press & PR</h3><p class="body-m">Placeholder. One or two lines on this service.</p></div><div><h3>Collaborations</h3><p class="body-m">Placeholder. One or two lines on this service.</p></div></div></div>
+  <section class="chap"><img src="..{{ d.what.photo | escape }}" alt=""><h2>{{ d.what.title | escape }}</h2></section>
+  <div class="copy"><div class="body-l">{{ d.what.text | escape | markdownify }}</div><div class="svc">{% for s in d.what.services %}<div><h3>{{ s.name | escape }}</h3><div class="body-m">{{ s.text | escape | markdownify }}</div></div>{% endfor %}</div></div>
   <hr class="hair">
-  <section class="chap"><img src="../assets/img/agency-1024.jpg" alt=""><h2>Press &amp; Collabs</h2></section>
-  <div class="copy"><ul class="press"><li><span class="lbl">Apr 2026</span><a href="https://www.nytimes.com/2026/04/16/fashion/weddings/new-york-bridal-fashion-week-2026.html" target="_blank" rel="noopener"><b>The New York Times</b><span class="body-m">Noy Eliyahu Bridal, a newcomer at New York Bridal Fashion Week</span></a><span class="lbl">Press</span></li><li><span class="lbl">Oct 2026</span><a href="https://www.nytimes.com/2026/10/20/style/what-we-saw-at-new-york-bridal-fashion-week.html" target="_blank" rel="noopener"><b>The New York Times</b><span class="body-m">Amarel Couture at New York Bridal Fashion Week</span></a><span class="lbl">Press</span></li><li><span class="lbl">Nov 2026</span><a href="https://www.nytimes.com/2026/11/22/style/custom-children-wedding-attire.html" target="_blank" rel="noopener"><b>The New York Times</b><span class="body-m">Lee Petra Grebenau</span></a><span class="lbl">Press</span></li><li><span class="lbl">Nov 2026</span><a href="https://www.vogue.com/article/the-best-bridal-shops-in-nyc" target="_blank" rel="noopener"><b>Vogue</b><span class="body-m">Lee Petra Grebenau among the best bridal shops in NYC</span></a><span class="lbl">Press</span></li><li><span class="lbl">Jan 2026</span><a href="https://www.instagram.com/p/DUAjFZ8E2P1/?hl=en&amp;img_index=1" target="_blank" rel="noopener"><b>Emily Venz</b><span class="body-m">Noy Eliyahu Bridal, on Instagram</span></a><span class="lbl">Collab</span></li><li><span class="lbl">Oct 2026</span><a href="https://www.instagram.com/p/DeuNsJqoLEK/?hl=en" target="_blank" rel="noopener"><b>Lexi Hensler</b><span class="body-m">Noy Eliyahu Bridal, on Instagram</span></a><span class="lbl">Collab</span></li></ul></div>
+  <section class="chap"><img src="..{{ d.press.photo | escape }}" alt=""><h2>{{ d.press.title | escape }}</h2></section>
+  <div class="copy"><ul class="press">{% for p in d.press.items %}<li><span class="lbl">{{ p.date | escape }}</span><a{% if p.link and p.link != "" %} href="{{ p.link | escape }}" target="_blank" rel="noopener"{% endif %}><b>{{ p.name | escape }}</b><span class="body-m">{{ p.text | escape }}</span></a><span class="lbl">{{ p.kind | escape }}</span></li>{% endfor %}</ul></div>
   <hr class="hair">
   <div class="contact-grid">
     <div><span class="lbl">General</span><a class="body-m" href="mailto:agency@tiroshyellin.com">agency@tiroshyellin.com</a></div>

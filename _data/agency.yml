@@ -1,0 +1,55 @@
+who:
+  photo: /assets/photos/who-we-are.jpg
+  title: Who we are
+  tagline: I represent bridal brands in the global market
+  text: |-
+    Placeholder for the agency introduction. Tirosh will supply the final words; this paragraph only shows the length and rhythm of a real one, about three or four lines on a large screen.
+
+    A second placeholder paragraph: the designers the agency represents, the markets it works in, and the kind of brides and boutiques they reach.
+what:
+  photo: /assets/photos/what-we-do.jpg
+  title: What we do
+  text: Placeholder for how the agency works with designers and with the boutiques and press around them.
+  services:
+    - name: Representation
+      text: Placeholder. One or two lines on this service.
+    - name: Sales & Showrooms
+      text: Placeholder. One or two lines on this service.
+    - name: Press & PR
+      text: Placeholder. One or two lines on this service.
+    - name: Collaborations
+      text: Placeholder. One or two lines on this service.
+press:
+  photo: /assets/photos/press-collabs.jpg
+  title: Press & Collabs
+  items:
+    - name: The New York Times
+      text: Noy Eliyahu Bridal, a newcomer at New York Bridal Fashion Week
+      date: Apr 2026
+      kind: Press
+      link: https://www.nytimes.com/2026/04/16/fashion/weddings/new-york-bridal-fashion-week-2026.html
+    - name: The New York Times
+      text: Amarel Couture at New York Bridal Fashion Week
+      date: Oct 2026
+      kind: Press
+      link: https://www.nytimes.com/2026/10/20/style/what-we-saw-at-new-york-bridal-fashion-week.html
+    - name: The New York Times
+      text: Lee Petra Grebenau
+      date: Nov 2026
+      kind: Press
+      link: https://www.nytimes.com/2026/11/22/style/custom-children-wedding-attire.html
+    - name: Vogue
+      text: Lee Petra Grebenau among the best bridal shops in NYC
+      date: Nov 2026
+      kind: Press
+      link: https://www.vogue.com/article/the-best-bridal-shops-in-nyc
+    - name: Emily Venz
+      text: Noy Eliyahu Bridal, on Instagram
+      date: Jan 2026
+      kind: Collab
+      link: https://www.instagram.com/p/DUAjFZ8E2P1/?hl=en&img_index=1
+    - name: Lexi Hensler
+      text: Noy Eliyahu Bridal, on Instagram
+      date: Oct 2026
+      kind: Collab
+      link: https://www.instagram.com/p/DeuNsJqoLEK/?hl=en
