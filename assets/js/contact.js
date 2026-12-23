@@ -1,15 +1,23 @@
-// Contact page. Sends the form, sizes the fields to their text, and drives the pictures:
-// A by the scroll, B and C by how much of the form is filled.
+// Contact page: checks and sends the letter, sizes the blanks to their text, brings the flowers into focus as it fills.
 (() => {
   const form = document.getElementById('contact');
   if (!form) return;
-  const clamp = (v) => Math.max(0, Math.min(1, v));
   const note = form.querySelector('.note'), send = form.querySelector('.send');
+  const needed = [...form.querySelectorAll('[required]')];
   const MAIL = '<a href="mailto:agency@tiroshyellin.com">agency@tiroshyellin.com</a>';
+  const ok = (f) => f.value.trim() !== '' && f.validity.valid;
 
   /* ---------- sending (Web3Forms) ---------- */
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const missing = needed.filter((f) => !ok(f));
+    needed.forEach((f) => f.toggleAttribute('aria-invalid', false));
+    if (missing.length) {   // our own message in place of the browser's bubble
+      missing.forEach((f) => f.setAttribute('aria-invalid', 'true'));
+      note.textContent = missing.length > 1 ? 'Please fill in the marked blanks.' : missing[0].dataset.ask;
+      missing[0].focus();
+      return;
+    }
     if (form.elements.access_key.value.startsWith('YOUR_')) { note.innerHTML = 'The form is not connected yet. Please write to ' + MAIL; return; }
     send.disabled = true; note.textContent = 'Sending…';
     try {
@@ -21,7 +29,7 @@
     send.disabled = false;
   });
 
-  /* ---------- fields as wide and as tall as their words ---------- */
+  /* ---------- blanks grow with their words ---------- */
   const ruler = document.createElement('span');
   ruler.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none';
   document.body.append(ruler);
@@ -32,40 +40,26 @@
       const cs = getComputedStyle(f);
       ruler.style.font = cs.font; ruler.style.letterSpacing = cs.letterSpacing;
       ruler.textContent = f.tagName === 'SELECT' ? f.selectedOptions[0].text : f.value || f.placeholder;
-      f.style.setProperty('--w', Math.ceil(ruler.offsetWidth + parseFloat(cs.fontSize) * .1) + 'px');
+      f.style.setProperty('--w', Math.ceil(ruler.offsetWidth + parseFloat(cs.fontSize) * .9) + 'px');   // text plus side padding
     });
   };
 
-  /* ---------- B: flowers come into focus; C: colour comes into the flowers ---------- */
-  const bloom = document.querySelector('.bloom'), tint = document.querySelector('.tint');
-  const needed = [...form.querySelectorAll('[required]')];
+  /* ---------- flowers: never fully sharp, the blur stops at 3px ---------- */
+  const bloom = document.querySelector('.bloom');
   const fill = () => {
-    const p = needed.filter((f) => f.value.trim() && f.validity.valid).length / needed.length;
-    if (bloom) {   // never fully sharp: the blur stops at 3px
-      bloom.style.opacity = (.16 + (innerWidth < 801 ? .08 : .16) * p).toFixed(3);
-      bloom.style.filter = `blur(${(20 - 17 * p).toFixed(1)}px)`;
-      bloom.style.transform = `scale(${(1.4 - .4 * p).toFixed(3)})`;
-    }
-    if (tint) tint.style.opacity = p.toFixed(3);
+    const p = needed.filter(ok).length / needed.length;
+    bloom.style.opacity = (.16 + (innerWidth < 801 ? .08 : .16) * p).toFixed(3);
+    bloom.style.filter = `blur(${(20 - 17 * p).toFixed(1)}px)`;
+    bloom.style.transform = `scale(${(1.4 - .4 * p).toFixed(3)})`;
   };
-  form.addEventListener('input', () => { fit(); fill(); });
+  form.addEventListener('input', (e) => {
+    if (e.target.hasAttribute('aria-invalid') && ok(e.target)) {
+      e.target.removeAttribute('aria-invalid');
+      if (!form.querySelector('[aria-invalid]')) note.textContent = '';
+    }
+    fit(); fill();
+  });
   addEventListener('resize', fit);
   document.fonts.ready.then(fit);
   fit(); fill();
-
-  /* ---------- A: the photo dims and drifts out of focus as the form arrives ---------- */
-  const frame = document.querySelector('.ca .frame');
-  if (!frame) return;
-  const img = frame.querySelector('img'), title = document.querySelector('.ca h1');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const draw = () => {
-    const vh = innerHeight, t = clamp(scrollY / (vh * .6)), k = t * t * (3 - 2 * t);
-    img.style.filter = `brightness(${(.8 - .42 * k).toFixed(3)}) blur(${still ? 0 : (k * .011 * frame.clientHeight).toFixed(2)}px)`;
-    img.style.transform = `scale(${(1 + .07 * k).toFixed(4)})`;   // hides the blur's soft rim behind the frame
-    if (!still) title.style.translate = `0 ${(-scrollY * .12).toFixed(1)}px`;
-    title.style.opacity = clamp((title.getBoundingClientRect().top - vh * .06) / (vh * .14)).toFixed(3);
-  };
-  let queued = false;
-  const req = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
-  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); draw();
 })();

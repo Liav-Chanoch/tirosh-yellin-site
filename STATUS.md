@@ -48,6 +48,7 @@ Last updated: 2026-12-23
 - 2026-12-22: Designers: the photo's edges also soften into the grey with the scroll (`EDGE` in `assets/js/designers.js`, lowered from .06 to .02 after Liav's review); crisp at the top of the page.
 - 2026-12-22: Designers: softness has a ceiling (Liav's screenshot): blur and soft edges peak as the first name comes in (`PEAK`, about a third of a screen of scroll), at `SOFT` .003 and `EDGE` .0074, and hold while the other names pass. The fade at the end of the page is unchanged.
 - 2026-12-23: homepage opening starts in colour (Liav): white wordmark on black, then the film fades up with coloured flowers and a white wordmark, and from there the colour drains and the wordmark turns champagne, continuing as before. The films are the same ones, rotated: desktop starts at the old 16.67 s (lossless), mobile at the old 1.77 s. `wordmark.js` colour timeline, the still picker in `menu.js` and the posters are shifted to match. Media at `?v=3`.
+- 2026-12-23: Contact: Liav chose draft B, the letter. It is now `contact/`; drafts A and C, their photos and the switcher are removed (git history, PR #55), `contact/b/` and `contact/c/` redirect. The blanks are now soft champagne patches (strong while empty, quiet once filled, rose when something is missing), each on its own line, full width on phones. The browser's own "Please fill out this field" bubble is replaced by a line of our own. Web3Forms key still missing: replace `YOUR_WEB3FORMS_ACCESS_KEY` in `contact/index.html`.
 
 ## In progress
 
