@@ -46,7 +46,7 @@ body.intro .hero video,body.intro .soft,body.intro .ico{opacity:0}
 /* the wordmark is a vector layer over the film (same place and size as the film's frame), coloured by assets/js/wordmark.js */
 /* it sits outside the shrinking hero, so during the menu move it only fades (into the menu's white wordmark), never shrinks */
 .wmbox{position:fixed;inset:0;pointer-events:none}
-.wm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#E6D5B8;
+.wm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#fff;
   transition:opacity var(--dur) var(--ease)}
 .wm-m,body.o-m .wm-d{display:none} body.o-m .wm-m{display:block}
 body.menu-open .wm{opacity:0}
@@ -93,8 +93,8 @@ body.menu-open .wm{opacity:0}
   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="2" y="2" width="44" height="44" rx="12"/><circle cx="24" cy="24" r="10"/><circle cx="36.7" cy="11.3" r="2.8" fill="currentColor" stroke="none"/></svg>
 </a>
 <script>{const v=document.getElementById('v');let cur='';
-const pick=()=>{const m=innerHeight>innerWidth;document.body.classList.toggle('o-m',m);const src=(m?'hero-mobile.mp4':'hero-desktop.mp4')+'?v=2';if(src===cur)return;cur=src;
-v.poster=(m?'poster-mobile.jpg':'poster-desktop.jpg')+'?v=2';
+const pick=()=>{const m=innerHeight>innerWidth;document.body.classList.toggle('o-m',m);const src=(m?'hero-mobile.mp4':'hero-desktop.mp4')+'?v=3';if(src===cur)return;cur=src;
+v.poster=(m?'poster-mobile.jpg':'poster-desktop.jpg')+'?v=3';
 v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
 v.src=src;v.load();go()};
 const go=()=>{if(document.body.dataset.menu==='open'||document.body.classList.contains('intro'))return;const r=v.play?.();if(r&&r.catch)r.catch(()=>{})};
@@ -107,7 +107,7 @@ const t0=performance.now(),calm=matchMedia('(prefers-reduced-motion:reduce)').ma
 const end=()=>{if(!document.body.classList.contains('intro'))return;document.body.classList.remove('intro');v.currentTime=0;go()};
 const tick=()=>{const t=performance.now()-t0;if(calm||t>4000||(t>1900&&v.readyState>=3))end();else setTimeout(tick,100)};tick();
 addEventListener('click',end,true);}</script>
-<script src="assets/js/wordmark.js?v=202612171700"></script>
-<script src="assets/js/menu.js?v=202612171700"></script>
+<script src="assets/js/wordmark.js?v=202612231400"></script>
+<script src="assets/js/menu.js?v=202612231400"></script>
 </body>
 </html>
