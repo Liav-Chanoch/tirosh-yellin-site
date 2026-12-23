@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@200;300;400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612171700">
 <link rel="stylesheet" href="../assets/css/menu.css?v=202612171700">
-<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612231410">
+<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612231500">
 <meta name="robots" content="noindex">
 </head>
 <body data-root="../" data-page="agency" class="a">
@@ -53,84 +53,83 @@
   <span><a href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
 <script>
-/* Draft A parallax. Photos move slowest, titles a little faster, body text at normal speed.
-   Each photo fades in from the grey page as it arrives, sits at a dimmed maximum at rest, darkens as its chapter leaves,
-   and has dissolved into the page by the time the next photo peeks in (the last one by the end of the page). */
+/* Agency page motion, all driven by the scroll position:
+   - photos move at 40% of scroll speed, fade in as they arrive, dim as their chapter leaves and have dissolved by the time the next photo peeks in
+     (the last one by the end of the page); big titles move at 35% so they linger, but never closer than a gap to the text below them;
+   - the cut-out flowers on the left are invisible at the top, come into soft focus towards mid-page (never fully sharp: the blur is baked into
+     two images, 4px and 20px, that crossfade), are biggest when most blurred (1.6x) and drift out of focus and away by the bottom.
+   Where the browser has scroll-driven animations (Safari 26+, Chrome), the whole effect is sampled once into CSS keyframes bound to the page
+   scroll, so it runs with the scrolling itself and cannot lag or jitter on phones. Elsewhere the same values are applied each frame by script. */
 (()=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const items=[...document.querySelectorAll('.chap')].map(s=>({s,img:s.querySelector('img'),tt:[...s.querySelectorAll('h2')],below:s.querySelector('.sub')||s.nextElementSibling}));
-  let ticking=false;
-  /* a steady screen height: phone browsers change innerHeight while their toolbars slide, which made the photos jump */
-  let vh=innerHeight,vw=innerWidth;
-  addEventListener('resize',()=>{if(innerWidth!==vw||Math.abs(innerHeight-vh)>160){vw=innerWidth;vh=innerHeight}});
-  /* on touch phones the page scrolls on its own thread and script-moved layers always trail it by a frame, which reads as jitter,
-     so there the photos and titles scroll with the page and only their fades follow the scroll */
-  const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
-  function frame(){
-    ticking=false;
-    const sh=document.documentElement.scrollHeight,sy=scrollY;
-    /* read every position first, then write, so the browser lays the page out once per frame */
-    const reads=items.map(({s,img,tt,below},n)=>{
-      const r=s.getBoundingClientRect();
-      const nx=items[n+1];
-      return {r,nTop:nx?nx.img.getBoundingClientRect().top:0,
-        bTop:below.getBoundingClientRect().top,
-        tts:tt.map(e=>({e,bottom:e.getBoundingClientRect().bottom,cur:parseFloat(e.dataset.ty||0)}))};
-    });
-    items.forEach(({img},n)=>{
-      const {r,nTop,bTop,tts}=reads[n];
-      const d=vh/2-(r.top+r.height/2);            /* px the section centre has moved past the screen centre */
-      const up=Math.max(0,d);                       /* only once the chapter starts leaving upwards */
-      const k=Math.min(1,up/(vh*.3));
-      let b=1-.55*k;                                /* b = opacity: photos dissolve into the grey page */
-      if(n>0&&d<0)b*=Math.max(0,Math.min(1,1+d/(vh*.7)));   /* fade in on arrival (first photo is already in view) */
-      if(items[n+1]){
-        const end=nTop-vh+up;
-        b*=Math.max(0,1-up/Math.max(1,end));
-      }else{
-        const left=sh-vh-sy;
-        b=Math.min(b,Math.max(0,Math.min(1,(left-4)/(vh*.6))));
-      }
-      const ty=up*.6;
-      if(!touch)img.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0)';      /* photo at 40% of scroll speed */
-      img.style.opacity=b.toFixed(3);
-      /* big titles at 35% of scroll speed so they linger, but never lower than a gap above the text that follows them;
-         the subtitle and body text move at normal speed */
-      if(!touch)tts.forEach(({e,bottom,cur})=>{
-        const free=bTop-(bottom-cur)-vh*.05;
-        const t=Math.max(0,Math.min(up*.65,free));
-        e.dataset.ty=t;
-        e.style.translate='0 '+t.toFixed(1)+'px';
-      });
-    })
-  }
-  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
-  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
-})();
-</script>
-<script>
-/* The cut-out flowers on the left: invisible at the top, they come into soft focus with the scroll (least blurred halfway down the page, never fully sharp),
-   then drift out of focus and away by the bottom. They are biggest when most blurred (1.6x) and normal size at mid-page.
-   The blur is baked into two images (4px and 20px) that crossfade, so the phone only animates opacity and scale. */
-(()=>{
-  const fs=[...document.querySelectorAll('.flo')]; if(!fs.length)return;   /* the page copy, and a copy over the header so the bar never cuts them */
-  const parts=fs.map(f=>[f,f.querySelector('.fs'),f.querySelector('.fb')]);
+  const flos=[...document.querySelectorAll('.flo')].map(f=>({f,s:f.querySelector('.fs'),b:f.querySelector('.fb')}));
   const small=matchMedia('(max-width:700px)');
-  let t=false,max=0;
-  const measure=()=>{max=document.documentElement.scrollHeight-innerHeight};
-  const set=()=>{t=false;
-    const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
-    const c=1-Math.abs(2*p-1);                      /* 0 at top, 1 at the middle, 0 at the bottom */
-    const far=Math.pow(1-c,1.6);                    /* 1 = most blurred */
-    const o=((small.matches?.14:.2)*Math.min(1,c*2.2)).toFixed(3), tr='scale('+(1+.6*far).toFixed(3)+')';
-    const sharp=(1-far).toFixed(3), soft=(1-.7*(1-far)).toFixed(3);
-    parts.forEach(([f,s,b])=>{f.style.opacity=o;f.style.transform=tr;s.style.opacity=sharp;b.style.opacity=soft});
-  };
-  let w=innerWidth;
-  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(set)}},{passive:true});
-  addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth}measure();set()});
-  addEventListener('load',()=>{measure();set()});
-  measure();set();
+  const css=window.CSS&&CSS.supports('animation-timeline','scroll()');
+  let L=null;   /* page layout, measured with all motion removed */
+  function measure(){
+    /* positions without the motion: subtract whatever offset each photo and title currently has */
+    const sy=scrollY,vh=innerHeight,cs=e=>getComputedStyle(e);
+    const ty=e=>{const t=cs(e).transform;return t&&t!=='none'?new DOMMatrix(t).m42:0};
+    const tr=e=>parseFloat((cs(e).translate||'0 0').split(' ')[1])||0;
+    const top=e=>e.getBoundingClientRect().top+sy;
+    L={vh,max:Math.max(1,document.documentElement.scrollHeight-vh),
+      it:items.map(({s,img,tt,below})=>({secTop:top(s),h:s.offsetHeight,imgTop:top(img)-ty(img),
+        free:tt.map(e=>top(below)-(e.getBoundingClientRect().bottom+sy-tr(e))-vh*.05)}))};
+  }
+  /* every value at a given scroll position */
+  function at(sy){
+    const {vh,max,it}=L;
+    const up=it.map(m=>Math.max(0,vh/2-(m.secTop-sy+m.h/2)));
+    const photos=it.map((m,n)=>{
+      const d=vh/2-(m.secTop-sy+m.h/2),u=up[n],k=Math.min(1,u/(vh*.3));
+      let b=1-.55*k;
+      if(n>0&&d<0)b*=Math.max(0,Math.min(1,1+d/(vh*.7)));
+      if(it[n+1]){const end=it[n+1].imgTop+up[n+1]*.6-sy-vh+u;b*=Math.max(0,1-u/Math.max(1,end));}
+      else b=Math.min(b,Math.max(0,Math.min(1,(max-sy-4)/(vh*.6))));
+      return {ty:u*.6,op:b,tt:m.free.map(f=>Math.max(0,Math.min(u*.65,f)))};
+    });
+    const p=Math.min(1,Math.max(0,sy/max)),c=1-Math.abs(2*p-1),far=Math.pow(1-c,1.6);
+    const flower={op:(small.matches?.14:.2)*Math.min(1,c*2.2),sc:1+.6*far,sharp:1-far,soft:1-.7*(1-far)};
+    return {photos,flower};
+  }
+  const f3=v=>v.toFixed(3),f1=v=>v.toFixed(1);
+  function apply(v){
+    items.forEach(({img,tt},n)=>{const q=v.photos[n];img.style.transform='translate3d(0,'+f1(q.ty)+'px,0)';img.style.opacity=f3(q.op);tt.forEach((e,j)=>e.style.translate='0 '+f1(q.tt[j])+'px')});
+    flos.forEach(({f,s,b})=>{f.style.opacity=f3(v.flower.op);f.style.transform='scale('+f3(v.flower.sc)+')';s.style.opacity=f3(v.flower.sharp);b.style.opacity=f3(v.flower.soft)});
+  }
+  let sheet=null;
+  function build(){
+    measure();
+    const N=160,kf={};const add=(name,pct,decl)=>{(kf[name]=kf[name]||[]).push(pct+'%{'+decl+'}')};
+    for(let i=0;i<=N;i++){
+      const pct=+(i/N*100).toFixed(3),v=at(i/N*L.max);
+      v.photos.forEach((q,n)=>{add('ag-p'+n,pct,'transform:translate3d(0,'+f1(q.ty)+'px,0);opacity:'+f3(q.op));q.tt.forEach((t,j)=>add('ag-t'+n+'-'+j,pct,'translate:0 '+f1(t)+'px'))});
+      add('ag-f',pct,'opacity:'+f3(v.flower.op)+';transform:scale('+f3(v.flower.sc)+')');add('ag-fs',pct,'opacity:'+f3(v.flower.sharp));add('ag-fb',pct,'opacity:'+f3(v.flower.soft));
+    }
+    const run=n=>'{animation:'+n+' 1s linear both;animation-timeline:scroll(root block)}';
+    let out=Object.entries(kf).map(([n,a])=>'@keyframes '+n+'{'+a.join('')+'}').join('\n');
+    items.forEach((it,n)=>{it.img.dataset.ag='p'+n;out+='\n[data-ag="p'+n+'"]'+run('ag-p'+n);it.tt.forEach((e,j)=>{e.dataset.ag='t'+n+'-'+j;const nm='ag-t'+n+'-'+j;
+      /* a title that also plays the page-load reveal keeps it, on the normal clock */
+      out+='\n[data-ag="t'+n+'-'+j+'"]'+(e.classList.contains('reveal')?'{animation:rv .9s cubic-bezier(.22,1,.36,1) both,'+nm+' 1s linear both;animation-timeline:auto,scroll(root block)}':run(nm))})});
+    out+='\n.a .flo'+run('ag-f')+'\n.a .flo .fs'+run('ag-fs')+'\n.a .flo .fb'+run('ag-fb');
+    if(!sheet){sheet=document.createElement('style');document.head.appendChild(sheet)}
+    sheet.textContent=out;
+  }
+  if(css){
+    let w=innerWidth,h=innerHeight;
+    build();addEventListener('load',build);setTimeout(build,1300);   /* again once the title reveal has settled */
+    document.fonts&&document.fonts.ready.then(build);
+    /* rebuild when the layout really changes, not when a phone toolbar slides */
+    addEventListener('resize',()=>{if(innerWidth!==w||Math.abs(innerHeight-h)>160){w=innerWidth;h=innerHeight;build()}});
+  }else{
+    let t=false,w=innerWidth,h=innerHeight;
+    const frame=()=>{t=false;apply(at(scrollY))};
+    measure();frame();setTimeout(()=>{measure();frame()},1300);
+    addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(frame)}},{passive:true});
+    addEventListener('load',()=>{measure();frame()});
+    addEventListener('resize',()=>{if(innerWidth!==w||Math.abs(innerHeight-h)>160){w=innerWidth;h=innerHeight;measure()}frame()});
+  }
 })();
 </script>
 <script src="../assets/js/menu.js?v=202612171700"></script>
