@@ -61,7 +61,7 @@
     keys.forEach((k) => [k, ...FLOWERS.map((f) => `${k}-${f}`)].forEach((n) => { new Image().src = `${root}assets/img/menu-${n}.${n.includes('-') ? 'webp' : 'jpg'}${IMGV}`; }));
     pickStill = () => {
       const t = video.currentTime || 0, mobile = (video.currentSrc || video.src).includes('mobile');
-      const k = mobile ? (t < 4 ? 'm1' : 'm2') : (t >= 5.2 && t < 16.2 ? 'd2' : 'd1');
+      const k = mobile ? (t < 2.23 || t >= 10.63 ? 'm1' : 'm2') : (t >= 10.53 && t < 21.53 ? 'd2' : 'd1');
       still.src = `${root}assets/img/menu-${k}.jpg${IMGV}`;
       layers.forEach((l, i) => { l.src = `${root}assets/img/menu-${k}-${FLOWERS[i]}.webp${IMGV}`; });
     };
