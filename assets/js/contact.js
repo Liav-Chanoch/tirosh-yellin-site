@@ -23,7 +23,7 @@
     try {
       const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
       if (!(await r.json()).success) throw 0;
-      form.classList.add('sent'); note.textContent = 'Thank you. Your message is on its way.';
+      form.classList.add('sent'); note.textContent = form.dataset.thanks;
       note.scrollIntoView({ block: 'center', behavior: 'smooth' });
     } catch (_) { note.innerHTML = 'Something went wrong. Please try again, or write to ' + MAIL; }
     send.disabled = false;

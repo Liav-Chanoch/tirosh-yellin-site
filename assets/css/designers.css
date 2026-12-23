@@ -17,6 +17,8 @@ html:has(body.dz),body.dz,.dz .bar{background:#424242}
   -webkit-mask-image:linear-gradient(90deg,var(--fade)),linear-gradient(var(--fade));-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,var(--fade)),linear-gradient(var(--fade));mask-composite:intersect}
 .wall .frame img{width:100%;height:100%;object-fit:cover;filter:brightness(.62);will-change:filter,transform}
+/* photos uploaded through the editor; the original keeps its coloured flowers */
+.wall .frame.grey{filter:grayscale(1)}
 .wall .over{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding:0 var(--gut)}
 /* the title opens mid-screen, rises with the scroll and stays pinned under the header */
 .wall h1{position:sticky;top:calc(var(--head) + 1vh);z-index:2;margin-top:calc(50vh - .2em)}

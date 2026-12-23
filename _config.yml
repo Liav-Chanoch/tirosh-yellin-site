@@ -1,0 +1,6 @@
+# GitHub Pages builds the site with Jekyll: the page files are templates, the words and photo choices live in _data/.
+title: Tirosh Yellin Agency
+markdown: kramdown
+kramdown:
+  hard_wrap: true   # a line break typed in the editor stays a line break
+exclude: [README.md, STATUS.md]

@@ -1,0 +1,80 @@
+# Editor for the site owner, served by Pages CMS (https://app.pagescms.org). Texts and photos only; layout stays in code.
+media:
+  - name: photos
+    label: תמונות
+    input: assets/photos
+    output: /assets/photos
+    extensions: [jpg, jpeg, png, webp]
+    rename: random        # two phone photos with the same name must not overwrite each other
+    maxsize: 20MB         # .github/workflows/photos.yml shrinks them after upload
+settings:
+  content:
+    merge: true
+content:
+  - name: agency
+    label: Agency
+    type: file
+    path: _data/agency.yml
+    operations: { create: false, delete: false }
+    fields:
+      - name: who
+        label: חלק ראשון (Who we are)
+        type: object
+        fields:
+          - { name: photo, label: תמונה, type: image, required: true, description: "התמונה נחתכת לגובה (3:4) והופכת לשחור לבן באתר" }
+          - { name: title, label: כותרת, type: string, required: true, options: { maxlength: 24 } }
+          - { name: tagline, label: משפט מתחת לכותרת, type: string, options: { maxlength: 90 } }
+          - { name: text, label: טקסט, type: text, description: "שורה ריקה מתחילה פסקה חדשה" }
+      - name: what
+        label: חלק שני (What we do)
+        type: object
+        fields:
+          - { name: photo, label: תמונה, type: image, required: true, description: "התמונה נחתכת לגובה (3:4) והופכת לשחור לבן באתר" }
+          - { name: title, label: כותרת, type: string, required: true, options: { maxlength: 24 } }
+          - { name: text, label: טקסט, type: text }
+          - name: services
+            label: שירותים
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{name}" } }
+            fields:
+              - { name: name, label: שם השירות, type: string, required: true, options: { maxlength: 40 } }
+              - { name: text, label: תיאור, type: text }
+      - name: press
+        label: חלק שלישי (Press & Collabs)
+        type: object
+        fields:
+          - { name: photo, label: תמונה, type: image, required: true, description: "התמונה נחתכת לגובה (3:4) והופכת לשחור לבן באתר" }
+          - { name: title, label: כותרת, type: string, required: true, options: { maxlength: 24 } }
+          - name: items
+            label: כתבות ושיתופי פעולה
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{name}, {date}" } }
+            fields:
+              - { name: name, label: שם המגזין או המשפיענית, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: תיאור קצר, type: string, options: { maxlength: 120 } }
+              - { name: date, label: תאריך, type: string, description: "למשל: Nov 2026", options: { maxlength: 12 } }
+              - { name: kind, label: סוג, type: select, required: true, default: Press, options: { values: [Press, Collab] } }
+              - { name: link, label: קישור, type: string, description: "כתובת מלאה שמתחילה ב https://" }
+  - name: designers
+    label: Designers
+    type: file
+    path: _data/designers.yml
+    operations: { create: false, delete: false }
+    fields:
+      - { name: title, label: כותרת, type: string, required: true, options: { maxlength: 24 } }
+      - { name: photo, label: תמונה, type: image, required: true, description: "התמונה נחתכת לגובה (3:4). תמונה חדשה תוצג בשחור לבן" }
+      - { name: names, label: שמות המעצבים, type: string, list: { min: 1 }, options: { maxlength: 40 } }
+  - name: contact
+    label: Contact
+    type: file
+    path: _data/contact.yml
+    operations: { create: false, delete: false }
+    fields:
+      - { name: title, label: כותרת, type: string, required: true, options: { maxlength: 24 } }
+      - { name: name_line, label: "משפט לפני השם", type: string, required: true, options: { maxlength: 60 } }
+      - { name: topic_line, label: "משפט לפני הנושא", type: string, required: true, options: { maxlength: 60 } }
+      - { name: topics, label: נושאים לבחירה, type: string, list: { min: 1 }, options: { maxlength: 40 } }
+      - { name: message_hint, label: רמז בשדה ההודעה, type: string, required: true, options: { maxlength: 60 } }
+      - { name: email_line, label: "משפט לפני המייל", type: string, required: true, options: { maxlength: 60 } }
+      - { name: button, label: כפתור השליחה, type: string, required: true, options: { maxlength: 20 } }
+      - { name: thanks, label: הודעת תודה אחרי שליחה, type: string, required: true, options: { maxlength: 120 } }

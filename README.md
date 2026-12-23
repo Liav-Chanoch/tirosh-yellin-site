@@ -1,6 +1,15 @@
 # Tirosh Yellin Agency
 
-Static website: plain HTML, CSS and JS. No build step. GitHub Pages serves the files as they are.
+Static website: plain HTML, CSS and JS. GitHub Pages builds it with Jekyll, only to put the editable texts and photos into the pages.
+
+## Editing texts and photos
+
+The site owner edits at https://app.pagescms.org (Pages CMS, free plan), signing in with an invited email address; no GitHub account needed. A save is a commit to `main`, live within a minute or two.
+
+- `_data/agency.yml`, `_data/designers.yml`, `_data/contact.yml`: every editable text and photo choice. Change words here, not in the page templates.
+- `assets/photos/`: photos the owner can replace. `.github/workflows/photos.yml` shrinks new uploads to 1600px and strips metadata.
+- `.pages.yml`: what the editor shows. A new field goes here, in `_data/` and in the page template.
+- Not editable there: homepage film, menu, contact links, layout.
 
 ## Files
 
@@ -16,17 +25,11 @@ Static website: plain HTML, CSS and JS. No build step. GitHub Pages serves the f
 
 ## Run it locally
 
-From the repo folder, start any static server, then open the address it prints.
+The inner pages are templates, so run Jekyll (Ruby needed) and open the address it prints:
 
 ```sh
-python3 -m http.server 8000
-# open http://localhost:8000
-```
-
-or, with Node installed:
-
-```sh
-npx serve .
+gem install github-pages webrick
+jekyll serve
 ```
 
 Open the page through the server, not by double-clicking `index.html`: some browsers will not autoplay video from `file://`.
