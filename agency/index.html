@@ -110,8 +110,9 @@
     const run=n=>'{animation:'+n+' 1s linear both;animation-timeline:scroll(root block)}';
     let out=Object.entries(kf).map(([n,a])=>'@keyframes '+n+'{'+a.join('')+'}').join('\n');
     items.forEach((it,n)=>{it.img.dataset.ag='p'+n;out+='\n[data-ag="p'+n+'"]'+run('ag-p'+n);it.tt.forEach((e,j)=>{e.dataset.ag='t'+n+'-'+j;const nm='ag-t'+n+'-'+j;
-      /* a title that also plays the page-load reveal keeps it, on the normal clock */
-      out+='\n[data-ag="t'+n+'-'+j+'"]'+(e.classList.contains('reveal')?'{animation:rv .9s cubic-bezier(.22,1,.36,1) both,'+nm+' 1s linear both;animation-timeline:auto,scroll(root block)}':run(nm))})});
+      /* a title that also plays the page-load reveal keeps it until it has finished; after that it runs on the scroll alone,
+         because a clock animation on the same element keeps mobile Safari from running the scroll one with the scrolling */
+      out+='\n[data-ag="t'+n+'-'+j+'"]'+(e.classList.contains('reveal')&&performance.now()<1200?'{animation:rv .9s cubic-bezier(.22,1,.36,1) both,'+nm+' 1s linear both;animation-timeline:auto,scroll(root block)}':run(nm).replace('{','{transform:none;opacity:1;'))})});
     out+='\n.a .flo'+run('ag-f')+'\n.a .flo .fs'+run('ag-fs')+'\n.a .flo .fb'+run('ag-fb');
     if(!sheet){sheet=document.createElement('style');document.head.appendChild(sheet)}
     sheet.textContent=out;
