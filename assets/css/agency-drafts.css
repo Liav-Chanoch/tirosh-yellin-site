@@ -106,3 +106,6 @@ html:has(body.a:not(.a2)),body.a:not(.a2){background:#424242}
 
 /* a second copy of the flowers drawn over the header bar, faded at the bar's lower edge, so the bar never cuts them */
 .a .flo-top{position:fixed;inset:0;z-index:11;pointer-events:none;will-change:transform;-webkit-mask-image:linear-gradient(#000 calc(var(--head)*.6),transparent var(--head));mask-image:linear-gradient(#000 calc(var(--head)*.6),transparent var(--head))}
+
+/* touch phones: no extra header copy of the flowers (a masked fixed layer flickers in mobile Safari) and fewer promoted layers */
+@media (hover:none) and (pointer:coarse){.a .flo-top{display:none}.a:not(.a2) .chap h2{will-change:auto}.a .flo img{will-change:auto}}

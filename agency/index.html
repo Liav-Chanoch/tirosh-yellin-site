@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@200;300;400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612171700">
 <link rel="stylesheet" href="../assets/css/menu.css?v=202612171700">
-<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612231400">
+<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612231410">
 <meta name="robots" content="noindex">
 </head>
 <body data-root="../" data-page="agency" class="a">
@@ -63,6 +63,9 @@
   /* a steady screen height: phone browsers change innerHeight while their toolbars slide, which made the photos jump */
   let vh=innerHeight,vw=innerWidth;
   addEventListener('resize',()=>{if(innerWidth!==vw||Math.abs(innerHeight-vh)>160){vw=innerWidth;vh=innerHeight}});
+  /* on touch phones the page scrolls on its own thread and script-moved layers always trail it by a frame, which reads as jitter,
+     so there the photos and titles scroll with the page and only their fades follow the scroll */
+  const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
   function frame(){
     ticking=false;
     const sh=document.documentElement.scrollHeight,sy=scrollY;
@@ -89,11 +92,11 @@
         b=Math.min(b,Math.max(0,Math.min(1,(left-4)/(vh*.6))));
       }
       const ty=up*.6;
-      img.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0)';      /* photo at 40% of scroll speed */
+      if(!touch)img.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0)';      /* photo at 40% of scroll speed */
       img.style.opacity=b.toFixed(3);
       /* big titles at 35% of scroll speed so they linger, but never lower than a gap above the text that follows them;
          the subtitle and body text move at normal speed */
-      tts.forEach(({e,bottom,cur})=>{
+      if(!touch)tts.forEach(({e,bottom,cur})=>{
         const free=bTop-(bottom-cur)-vh*.05;
         const t=Math.max(0,Math.min(up*.65,free));
         e.dataset.ty=t;
