@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@200;300;400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612171700">
 <link rel="stylesheet" href="../assets/css/menu.css?v=202612171700">
-<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612221745">
+<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612231400">
 <meta name="robots" content="noindex">
 </head>
 <body data-root="../" data-page="agency" class="a">
@@ -30,8 +30,8 @@
 <button class="ico menu" aria-label="Menu"><svg class="bars" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width=".75"><path vector-effect="non-scaling-stroke" d="M0 8h48M0 24h48M0 40h48"/></svg><svg class="x" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width=".75"><path vector-effect="non-scaling-stroke" d="M4 4l40 40M44 4L4 44"/></svg></button>
 <a class="mark" href="../" aria-label="Tirosh Yellin Agency, home"><b>TIROSH YELLIN</b><i>AGENCY</i></a>
 <a class="ico insta" href="https://www.instagram.com/titi_the_agent/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="2" y="2" width="44" height="44" rx="12"/><circle cx="24" cy="24" r="10"/><circle cx="36.7" cy="11.3" r="2.8" fill="currentColor" stroke="none"/></svg></a>
-<img class="flo" src="../assets/img/agency-flowers-cut.webp?v=3" width="721" height="922" alt="" aria-hidden="true">
-<div class="flo-top" aria-hidden="true"><img class="flo" src="../assets/img/agency-flowers-cut.webp?v=3" width="721" height="922" alt=""></div>
+<div class="flo-wrap" aria-hidden="true"><span class="flo"><img class="fb" src="../assets/img/agency-flowers-blur.webp?v=1" width="817" height="1018" alt=""><img class="fs" src="../assets/img/agency-flowers-soft.webp?v=1" width="817" height="1018" alt=""></span></div>
+<div class="flo-top" aria-hidden="true"><span class="flo"><img class="fb" src="../assets/img/agency-flowers-blur.webp?v=1" width="817" height="1018" alt=""><img class="fs" src="../assets/img/agency-flowers-soft.webp?v=1" width="817" height="1018" alt=""></span></div>
 <main>
   <section class="chap"><img src="../assets/img/agency-1783.jpg" alt="Tirosh Yellin"><h2 class="reveal">Who we are</h2><p class="sub reveal d1">I represent bridal brands in the global market</p></section>
   <div class="copy body-l"><p>Placeholder for the agency introduction. Tirosh will supply the final words; this paragraph only shows the length and rhythm of a real one, about three or four lines on a large screen.</p><p>A second placeholder paragraph: the designers the agency represents, the markets it works in, and the kind of brides and boutiques they reach.</p></div>
@@ -58,36 +58,46 @@
    and has dissolved into the page by the time the next photo peeks in (the last one by the end of the page). */
 (()=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const MAX=.8;                                     /* photo brightness (dimmed) */
   const items=[...document.querySelectorAll('.chap')].map(s=>({s,img:s.querySelector('img'),tt:[...s.querySelectorAll('h2')],below:s.querySelector('.sub')||s.nextElementSibling}));
   let ticking=false;
+  /* a steady screen height: phone browsers change innerHeight while their toolbars slide, which made the photos jump */
+  let vh=innerHeight,vw=innerWidth;
+  addEventListener('resize',()=>{if(innerWidth!==vw||Math.abs(innerHeight-vh)>160){vw=innerWidth;vh=innerHeight}});
   function frame(){
     ticking=false;
-    const vh=innerHeight;
-    items.forEach(({s,img,tt,below},n)=>{
+    const sh=document.documentElement.scrollHeight,sy=scrollY;
+    /* read every position first, then write, so the browser lays the page out once per frame */
+    const reads=items.map(({s,img,tt,below},n)=>{
       const r=s.getBoundingClientRect();
+      const nx=items[n+1];
+      return {r,nTop:nx?nx.img.getBoundingClientRect().top:0,
+        bTop:below.getBoundingClientRect().top,
+        tts:tt.map(e=>({e,bottom:e.getBoundingClientRect().bottom,cur:parseFloat(e.dataset.ty||0)}))};
+    });
+    items.forEach(({img},n)=>{
+      const {r,nTop,bTop,tts}=reads[n];
       const d=vh/2-(r.top+r.height/2);            /* px the section centre has moved past the screen centre */
       const up=Math.max(0,d);                       /* only once the chapter starts leaving upwards */
       const k=Math.min(1,up/(vh*.3));
       let b=1-.55*k;                                /* b = opacity: photos dissolve into the grey page */
       if(n>0&&d<0)b*=Math.max(0,Math.min(1,1+d/(vh*.7)));   /* fade in on arrival (first photo is already in view) */
-      const nx=items[n+1];
-      if(nx){
-        const end=nx.img.getBoundingClientRect().top-vh+up;
+      if(items[n+1]){
+        const end=nTop-vh+up;
         b*=Math.max(0,1-up/Math.max(1,end));
       }else{
-        const left=document.documentElement.scrollHeight-vh-scrollY;
+        const left=sh-vh-sy;
         b=Math.min(b,Math.max(0,Math.min(1,(left-4)/(vh*.6))));
       }
-      img.style.transform='translate3d(0,'+(up*.6).toFixed(1)+'px,0)';      /* photo at 40% of scroll speed */
-      img.style.opacity=b.toFixed(3);img.style.filter='grayscale(1) brightness('+MAX+')';
+      const ty=up*.6;
+      img.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0)';      /* photo at 40% of scroll speed */
+      img.style.opacity=b.toFixed(3);
       /* big titles at 35% of scroll speed so they linger, but never lower than a gap above the text that follows them;
          the subtitle and body text move at normal speed */
-      tt.forEach(e=>{
-        const cur=parseFloat((e.style.translate||'0 0').split(' ')[1])||0;
-        const free=below.getBoundingClientRect().top-(e.getBoundingClientRect().bottom-cur)-vh*.05;
-        const ty=Math.max(0,Math.min(up*.65,free));
-        e.style.translate='0 '+ty.toFixed(1)+'px';
+      tts.forEach(({e,bottom,cur})=>{
+        const free=bTop-(bottom-cur)-vh*.05;
+        const t=Math.max(0,Math.min(up*.65,free));
+        e.dataset.ty=t;
+        e.style.translate='0 '+t.toFixed(1)+'px';
       });
     })
   }
@@ -96,19 +106,28 @@
 })();
 </script>
 <script>
-/* Draft A: the cut-out flowers on the left are invisible at the top, then come into soft focus with the scroll (least blurred halfway down the page, never fully sharp) and drift out of focus and away by the bottom. */
+/* The cut-out flowers on the left: invisible at the top, they come into soft focus with the scroll (least blurred halfway down the page, never fully sharp),
+   then drift out of focus and away by the bottom. They are biggest when most blurred (1.6x) and normal size at mid-page.
+   The blur is baked into two images (4px and 20px) that crossfade, so the phone only animates opacity and scale. */
 (()=>{
-  const fs=[...document.querySelectorAll('.flo')]; if(!fs.length)return;  /* the page copy, and a copy over the header so the bar never cuts them */
-  let t=false;
+  const fs=[...document.querySelectorAll('.flo')]; if(!fs.length)return;   /* the page copy, and a copy over the header so the bar never cuts them */
+  const parts=fs.map(f=>[f,f.querySelector('.fs'),f.querySelector('.fb')]);
+  const small=matchMedia('(max-width:700px)');
+  let t=false,max=0;
+  const measure=()=>{max=document.documentElement.scrollHeight-innerHeight};
   const set=()=>{t=false;
-    const max=document.documentElement.scrollHeight-innerHeight;
     const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
-    const c=1-Math.abs(2*p-1);                     /* 0 at top, 1 at the middle, 0 at the bottom */
-    const peak=matchMedia('(max-width:700px)').matches?.14:.2;
-    const o=(peak*Math.min(1,c*2.2)).toFixed(3), fl='blur('+(4+16*Math.pow(1-c,1.6)).toFixed(2)+'px)', tr='scale('+(1+.6*Math.pow(1-c,1.6)).toFixed(3)+')';
-    fs.forEach(f=>{f.style.opacity=o;f.style.filter=fl;f.style.transform=tr});   /* appears early, still out of focus; blur 20px to 4px (never fully sharp); scale up to 1.6x when most blurred, 1x at mid-page */
+    const c=1-Math.abs(2*p-1);                      /* 0 at top, 1 at the middle, 0 at the bottom */
+    const far=Math.pow(1-c,1.6);                    /* 1 = most blurred */
+    const o=((small.matches?.14:.2)*Math.min(1,c*2.2)).toFixed(3), tr='scale('+(1+.6*far).toFixed(3)+')';
+    const sharp=(1-far).toFixed(3), soft=(1-.7*(1-far)).toFixed(3);
+    parts.forEach(([f,s,b])=>{f.style.opacity=o;f.style.transform=tr;s.style.opacity=sharp;b.style.opacity=soft});
   };
-  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(set)}},{passive:true});addEventListener('resize',set);set();
+  let w=innerWidth;
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(set)}},{passive:true});
+  addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth}measure();set()});
+  addEventListener('load',()=>{measure();set()});
+  measure();set();
 })();
 </script>
 <script src="../assets/js/menu.js?v=202612171700"></script>
