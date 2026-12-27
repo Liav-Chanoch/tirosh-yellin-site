@@ -36,10 +36,11 @@ html:has(body.ct),body.ct,.ct .bar{background:#424242}
 .letter :is(input,textarea)[aria-invalid=true]:focus{--fill:rgba(214,62,98,.58)}
 .letter :is(input,textarea):-webkit-autofill{-webkit-text-fill-color:var(--champ);transition:background-color 99999s}
 
-.send{justify-self:start;background:none;border:0;padding:.2em 0;color:#fff;cursor:pointer;
-  font:400 clamp(1.7rem,2.6vw,2.7rem)/1.1 var(--serif);letter-spacing:.02em;text-transform:uppercase;transition:color .3s,letter-spacing .6s cubic-bezier(.22,1,.36,1)}
-.send:hover{color:var(--champ);letter-spacing:.09em}
-.send:focus-visible{outline:1px solid #fff;outline-offset:8px}
+/* coral from the alstroemerias in the bouquet; rose is kept for a blank that is missing */
+.send{justify-self:start;background:#C8472B;border:0;border-radius:0;padding:.5em 1.5em .54em;color:#fff;cursor:pointer;-webkit-appearance:none;appearance:none;
+  font:500 clamp(1.5rem,2.1vw,2.2rem)/1.1 var(--serif);letter-spacing:.06em;text-transform:uppercase;transition:background-color .3s,letter-spacing .6s cubic-bezier(.22,1,.36,1)}
+.send:hover{background:#D9553A;letter-spacing:.1em}
+.send:focus-visible{outline:1px solid #fff;outline-offset:5px}
 .send[disabled]{opacity:.5;cursor:default}
 .note{font:300 1.15rem/1.5 var(--light);color:var(--champ)}
 .note:empty{display:none}
@@ -59,4 +60,5 @@ html:has(body.ct),body.ct,.ct .bar{background:#424242}
   .letter{gap:.65em}
   .letter :is(input,input[type=email],select){display:block;width:100%;margin-top:.22em}
   .letter :is(input,textarea,select){padding-block:.24em .3em}
+  .send{justify-self:stretch}
 }
