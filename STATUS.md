@@ -53,6 +53,7 @@ Last updated: 2026-12-23
 - 2026-12-23: site editor for Tirosh (texts and photos only, agreed and priced with Tirosh): Pages CMS on the free plan, sign-in by email. Texts and photo choices of Agency, Designers and Contact moved to `_data/*.yml`, editable photos to `assets/photos/`; the pages are now Jekyll templates (`.nojekyll` removed) and render exactly as before. New photos on Designers show in black and white. Uploads are shrunk by a GitHub Action.
 - 2026-12-23: `edit/`: demo of our own editor (Liav: Pages CMS still looks like GitHub). The real pages in a frame, click a text or photo to change it, one Publish button. The demo saves nothing. The templates mark editable parts with `data-e`, `data-photo`, `data-list`. Pages CMS stays the working editor until Liav decides.
 - 2026-12-28: Designers on phones: the photo is about a third smaller (62% of the screen width, was 92%) and the first name is in view on opening. The softness peak now follows the first name's place on the photo (`PEAK`), so phones and desktop reach it at the same moment. Desktop looks the same.
+- 2026-12-27: Contact: the SEND button is a solid coral block (`#C8472B`, from the bouquet), full width on phones, so it reads as a button. Rose stays the colour of a missing blank.
 
 ## In progress
 
