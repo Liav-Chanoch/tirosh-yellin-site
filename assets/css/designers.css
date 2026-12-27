@@ -26,4 +26,9 @@ html:has(body.dz),body.dz,.dz .bar{background:#424242}
 /* the names speak in the menu's voice (light sans, sentence case), so they never read as a second headline */
 .wall ul{list-style:none;padding:44vh 0 42vh;display:grid;gap:clamp(80px,19vh,190px)}
 .wall .nm{font:300 clamp(1.65rem,3.3vw,3.7rem)/1.15 var(--light);letter-spacing:.09em;text-transform:none;will-change:opacity}
-@media (max-width:700px){.wall h1{font-size:14vw}}
+/* phones: a smaller photo, with the title overhanging it as on desktop and the first name already in view below it */
+@media (max-width:700px){
+  .wall .frame{height:min(50vh,83vw);height:min(50svh,83vw)}
+  .wall h1{font-size:14vw;margin-top:calc(50vh - .2em);margin-top:calc(50svh - .2em)}
+  .wall ul{padding-top:26vh;padding-top:26svh}
+}
