@@ -10,18 +10,26 @@
   const home = !!video;
   // the three flower colours, in menu order: hovering a link shows that flower's full colour in the frame
   const FLOWERS = ['rose', 'coral', 'leaf'];
-  const IMGV = '?v=9';
+  const IMGV = '?v=10';
   // the wordmark stays at its homepage size and place while the picture shrinks (like a-frame):
   // a cut-out of the film's wordmark (with its soft dark oval) placed exactly where the film shows it.
   // x/y/w/h: the cut-out's box inside the film frame (W x H), from bake4.py
   // vector wordmark (SVG) drawn over the whole video canvas, so it lines up with the burned-in one at any size
   const LOGO = { d: { x: 0, y: 0, w: 1920, h: 1280, W: 1920, H: 1280 }, m: { x: 0, y: 0, w: 1080, h: 1920, W: 1080, H: 1920 } };
   const logo = document.createElement('img'); logo.className = 'mlogo'; logo.alt = ''; logo.setAttribute('aria-hidden', 'true');
+  // the wordmark group in canvas units: centre line of TIROSH YELLIN + AGENCY, AGENCY's bottom, and the mark's width (ova.py)
+  const GROUP = { d: { c: 651.5, b: 761.3, w: 1074.3 }, m: { c: 1151.5, b: 1240, w: 864 } };
   const placeLogo = () => {
-    const k = innerHeight > innerWidth ? 'm' : 'd', L = LOGO[k];
-    const s = Math.max(innerWidth / L.W, innerHeight / L.H), ox = (innerWidth - L.W * s) / 2, oy = (innerHeight - L.H * s) / 2;
+    const vw = innerWidth, vh = innerHeight, k = vh > vw ? 'm' : 'd', L = LOGO[k], G = GROUP[k];
+    const s = Math.max(vw / L.W, vh / L.H), ox = (vw - L.W * s) / 2, oy = (vh - L.H * s) / 2;
+    // on narrow phones the cover crop pushed the wordmark past the screen edges: shrink it (around its own centre) to fit
+    const f = Math.min(1, (vw * 0.86) / (G.w * s)), cx = vw / 2, cy = oy + G.c * s;
     if (logo.dataset.k !== k) { logo.dataset.k = k; logo.src = `${root}assets/img/menu-logo-${k}.svg${IMGV}`; }
-    Object.assign(logo.style, { left: `${ox + L.x * s}px`, top: `${oy + L.y * s}px`, width: `${L.w * s}px`, height: `${L.h * s}px` });
+    Object.assign(logo.style, { left: `${ox + L.x * s}px`, top: `${oy + L.y * s}px`, width: `${L.w * s}px`, height: `${L.h * s}px`,
+      transformOrigin: `${cx - ox}px ${cy - oy}px`, transform: f < 1 ? `scale(${f})` : '' });
+    document.querySelectorAll('.wm').forEach((w) => Object.assign(w.style, { transformOrigin: `${cx}px ${cy}px`, transform: f < 1 ? `scale(${f})` : '' }));
+    // the links start below AGENCY, so the wordmark never sits on them (short screens, in-app browsers)
+    document.documentElement.style.setProperty('--ag-b', `${Math.round(cy + (G.b - G.c) * s * f)}px`);
   }; // bump when the menu stills or flower layers are re-baked
   const items = [
     ['agency', 'Agency'],

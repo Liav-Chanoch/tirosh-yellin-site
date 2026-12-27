@@ -75,7 +75,7 @@ body.menu-open[data-hl=rose] .mlayer.rose,body.menu-open[data-hl=coral] .mlayer.
 .mnav li:nth-child(2) a::after,.mnav li:nth-child(2) a::before{background:rgb(var(--coral));opacity:.95}
 .mnav li:nth-child(3) a::after,.mnav li:nth-child(3) a::before{background:rgb(var(--leaf));opacity:.95}
 @media (max-aspect-ratio:1/1){
-  .mnav{top:calc(var(--bx-t) + var(--bx-h) + 6vh);right:auto;left:0;width:100%;transform:none}
+  .mnav{top:max(calc(var(--bx-t) + var(--bx-h) + 6vh),calc(var(--ag-b,0px) + 34px));right:auto;left:0;width:100%;transform:none}
   .mnav ul{justify-items:center;gap:26px}
   .mnav li{transform:translateY(10px)}
   .mnav a{font-size:15px;gap:14px}
