@@ -1,7 +1,7 @@
 /* Designers page: the title stays pinned while the names pass over one still picture.
    Dark grey page, black and white photo with colour only in the flowers. */
 :root{--light:Jost,'Avenir Next',Avenir,system-ui,sans-serif}
-html:has(body.dz),body.dz,.dz .bar{background:#424242}
+html:has(body.dz),body.dz,.dz .bar{background:var(--ground,#424242)}
 .dz .bar{z-index:10}
 .dz main{padding:0;max-width:none}
 .dz h1,.dz .nm{font:400 clamp(2.5rem,6.3vw,7.2rem)/1.02 var(--serif);letter-spacing:.01em;text-transform:uppercase;text-align:center;text-wrap:balance;margin:0}
