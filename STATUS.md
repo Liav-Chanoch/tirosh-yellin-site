@@ -58,6 +58,8 @@ Last updated: 2026-12-23
 
 ## In progress
 
+- 2026-12-28: colour try-out (Liav): each inner page on its own menu colour instead of grey (Agency rose, Designers coral, Contact leaf). A switcher on the three pages, grey / deep / bright, remembered between pages; grey stays the default. `assets/js/tone.js`, `assets/css/tones.css`; the ground colour is now `--ground`. Waiting for Liav to choose, then remove the switcher.
+
 - Own editor: waiting for Liav's yes. Then it needs a small free Cloudflare Worker (login, saving to the repo) under an account of Liav's, and a GitHub token limited to this repo.
 
 - Pages CMS is connected and saving works (two test saves by Liav, 2026-12-23).

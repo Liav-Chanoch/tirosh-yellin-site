@@ -11,12 +11,6 @@
 .contact-grid .lbl{display:block;margin-bottom:1.1em}
 @media (max-width:700px){.contact-grid{grid-template-columns:1fr}}
 
-/* switcher between drafts */
-.drafts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:6px;
-  background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
-.drafts a{font:300 11px/1 var(--light);letter-spacing:.24em;text-transform:lowercase;text-decoration:none;padding:9px 12px;color:rgba(255,255,255,.6)}
-.drafts a[aria-current]{color:#000;background:var(--champ)}
-
 /* ---------- A: chapters (closest to a-frame) ---------- */
 .a main{padding-top:0;max-width:none}
 .chap{position:relative;min-height:100vh;display:grid;place-items:center;padding:calc(var(--head) + 4vh) 0 6vh}
@@ -89,9 +83,8 @@
 .a:not(.a2) .body-m{font-weight:200}
 .a:not(.a2) .chap img{filter:grayscale(1) brightness(.8)}
 /* A: dark grey page instead of black (Liav's reference, #424242) */
-html:has(body.a:not(.a2)),body.a:not(.a2){background:#424242}
-.a:not(.a2) .bar{background:linear-gradient(#424242 60%,rgba(66,66,66,0))}
-.a:not(.a2) .drafts{background:rgba(66,66,66,.85)}
+html:has(body.a:not(.a2)),body.a:not(.a2){background:var(--ground,#424242)}
+.a:not(.a2) .bar{background:linear-gradient(var(--ground,#424242) 60%,transparent)}
 /* A: real press and collab entries, each a link */
 .a .press li>a{display:block;text-decoration:none}
 .a .press li>a b{display:block;transition:color .3s}
