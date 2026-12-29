@@ -56,6 +56,7 @@ Last updated: 2026-12-23
 - 2026-12-28: Designers on phones: the photo is about a third smaller (62% of the screen width, was 92%) and the first name is in view on opening. The softness peak now follows the first name's place on the photo (`PEAK`), so phones and desktop reach it at the same moment. Desktop looks the same.
 - 2026-12-27: Contact: the SEND button is a solid coral block (`#C8472B`, from the bouquet), full width on phones, so it reads as a button. Rose stays the colour of a missing blank.
 - 2026-12-29: Instagram is now https://www.instagram.com/tirosh_the_agent/ on every page (was titi_the_agent). Contact topics capitalised: Representation, Press, Collaboration, Something Else.
+- 2026-12-29: Agency: the real copy from Liav's spec doc replaces every placeholder (Who I am, What we do, four services: Brand Direction, Sales & Business Development, Marketing & Visibility, Orders & Bride Care). The first title is now "Who I am" (was "Who we are"). Not in the doc, still our wording: the tagline, the short press lines, the Contact letter, the search descriptions.
 
 ## In progress
 
@@ -92,7 +93,7 @@ Last updated: 2026-12-23
 
 - Contact form: destination is agency@tiroshyellin.com (2026-12-16). Waiting on the Web3Forms access key. The inbox owner creates the access key at web3forms.com, then it replaces `YOUR_WEB3FORMS_ACCESS_KEY` in `contact/index.html`.
 - Whether Press/Collabs returns, as a section of Agency or its own page.
-- Copy for all pages (Tirosh).
+- Tirosh to confirm the wording that is not in the doc: Agency tagline, Contact letter, search descriptions.
 - When the domain is connected, update the absolute URLs in the Open Graph and canonical tags.
 
 ## Known issues

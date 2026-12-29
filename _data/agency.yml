@@ -1,24 +1,24 @@
 who:
   photo: /assets/photos/who-we-are.jpg
-  title: Who we are
+  title: Who I am
   tagline: I represent bridal brands in the global market
   text: |-
-    Placeholder for the agency introduction. Tirosh will supply the final words; this paragraph only shows the length and rhythm of a real one, about three or four lines on a large screen.
+    Hi, I’m Tirosh Yellin. I run a bridal sales agency that helps designers grow internationally, with a focus on the U.S. market. We offer the complete package, bringing together both the creative and the data-driven sides of growth. From PR and influencer partnerships to paid ads, lead generation, and securing the right places to sell your gowns, whether through boutiques or pop-ups we build together, we handle it all.
 
-    A second placeholder paragraph: the designers the agency represents, the markets it works in, and the kind of brides and boutiques they reach.
+    Some designers are looking for their first stockist. Others already have a foothold and want to build on it. I shape the work around where each house is and where it wants to go.
 what:
   photo: /assets/photos/what-we-do.jpg
   title: What we do
-  text: Placeholder for how the agency works with designers and with the boutiques and press around them.
+  text: We are a data-based bridal sales agency dedicated to global expansion. We build strategy around your brand’s identity, generate real demand and turn it into growth through the right selling points.
   services:
-    - name: Representation
-      text: Placeholder. One or two lines on this service.
-    - name: Sales & Showrooms
-      text: Placeholder. One or two lines on this service.
-    - name: Press & PR
-      text: Placeholder. One or two lines on this service.
-    - name: Collaborations
-      text: Placeholder. One or two lines on this service.
+    - name: Brand Direction
+      text: Shaping strategy around a brand’s identity, from positioning and pricing to collection curation.
+    - name: Sales & Business Development
+      text: Identifying the right selling points, from stockists to pop-ups, and building the sales strategy to grow there.
+    - name: Marketing & Visibility
+      text: PR, influencer partnerships, and search visibility designed to put gowns in front of brides and generate real demand and leads.
+    - name: Orders & Bride Care
+      text: Managing orders and client service so every bride is looked after from inquiry to aisle.
 press:
   photo: /assets/photos/press-collabs.jpg
   title: Press & Collabs
