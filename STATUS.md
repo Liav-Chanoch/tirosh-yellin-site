@@ -67,6 +67,7 @@ Last updated: 2026-12-29
 
 ## In progress
 
+- 2026-12-29: transition try-out (Liav): how an inner page takes its colour and gives it back to the menu. Switcher on the three pages, fade / bloom / focus / veil, remembered between pages; fade stays the default. `assets/js/fx.js`, `assets/css/fx.css`. Waiting for Liav to choose, then keep that part and remove the rest with the switcher.
 
 - Own editor: waiting for Liav's yes. Then it needs a small free Cloudflare Worker (login, saving to the repo) under an account of Liav's, and a GitHub token limited to this repo.
 
