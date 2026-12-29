@@ -1,0 +1,9 @@
+# Designer logos on the Designers page. The key is the designer's name in lower case with dashes, the file is assets/img/logos/<key>.svg (white).
+# w and h: the drawing's proportions. size: its width on the page compared with the widest logo (100), balanced by eye.
+# A designer with no entry here appears as text.
+lee-petra-grebenau: { w: 2536, h: 130, size: 100 }
+amarel-couture: { w: 1293, h: 217, size: 58 }
+shira-amsallem: { w: 1000, h: 79, size: 90 }
+ronalina: { w: 2888, h: 703, size: 66 }
+daniel-elbaz: { w: 7149, h: 2662, size: 66 }
+noy-eliyahu: { w: 1000, h: 122, size: 66 }

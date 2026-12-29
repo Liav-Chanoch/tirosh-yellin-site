@@ -26,7 +26,7 @@ layout: null
 <link rel="stylesheet" href="../assets/css/fonts.css?v=202612291300">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612291300">
 <link rel="stylesheet" href="../assets/css/menu.css?v=202612291500">
-<link rel="stylesheet" href="../assets/css/designers.css?v=202612291545">
+<link rel="stylesheet" href="../assets/css/designers.css?v=202612291730">
 <link rel="stylesheet" href="../assets/css/tones.css?v=202612280100">
 <script src="../assets/js/tone.js?v=202612280100"></script>
 <link rel="stylesheet" href="../assets/css/access.css?v=202612291500">
@@ -45,7 +45,8 @@ layout: null
       <h1><span class="reveal" data-e="title">{{ d.title | escape }}</span></h1>
       <ul role="list" data-list="names">
         {%- for n in d.names %}
-        <li><h2 class="nm" data-e=".">{{ n | escape }}</h2></li>
+        {%- assign key = n | slugify %}{% assign logo = site.data.logos[key] %}
+        <li><h2 class="nm" data-e=".">{% if logo %}<img class="logo" src="../assets/img/logos/{{ key }}.svg?v=1" width="{{ logo.w }}" height="{{ logo.h }}" style="--size:{{ logo.size }}" alt=""><span class="name">{{ n | escape }}</span>{% else %}{{ n | escape }}{% endif %}</h2></li>
         {%- endfor %}
       </ul>
     </div>

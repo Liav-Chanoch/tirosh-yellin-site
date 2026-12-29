@@ -29,6 +29,13 @@ html:has(body.dz),body.dz,.dz .bar{background:var(--ground,#424242)}
 /* the names speak in the menu's voice (light sans, sentence case), so they never read as a second headline */
 .wall ul{list-style:none;padding:44vh 0 42vh;display:grid;gap:clamp(80px,19vh,190px)}
 .wall .nm{font:300 clamp(1.65rem,3.3vw,3.7rem)/1.15 var(--light);letter-spacing:.09em;text-transform:none;will-change:opacity}
+/* each designer's own logo in white (_data/logos.yml); the name stays as real text for screen readers and search,
+   and takes the logo's place when the visitor asks for simpler letters */
+.wall .nm:has(.logo){line-height:0}
+.wall .logo{display:block;margin:0 auto;width:calc(var(--size)*clamp(2.6px,2.05px + .285vw,8.4px));max-width:100%;height:auto}
+html:not([data-acc~=font]) .logo + .name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-acc~=font] .nm .logo{display:none}
+[data-acc~=font] .wall .nm{line-height:1.15}
 /* phones: a smaller photo, with the title overhanging it as on desktop and the first name already in view below it */
 @media (max-width:700px){
   .wall .frame{--h:min(50vh,83vw)}

@@ -63,7 +63,7 @@ content:
     fields:
       - { name: title, label: כותרת, type: string, required: true, options: { maxlength: 24 } }
       - { name: photo, label: תמונה, type: image, required: true, description: "התמונה נחתכת לגובה (3:4). תמונה חדשה תוצג בשחור לבן" }
-      - { name: names, label: שמות המעצבים, type: string, list: { min: 1 }, options: { maxlength: 40 } }
+      - { name: names, label: שמות המעצבים, type: string, description: "לכל שם שיש לו לוגו באתר מוצג הלוגו. שם חדש או שם ששונה מוצג ככתב", list: { min: 1 }, options: { maxlength: 40 } }
   - name: contact
     label: Contact
     type: file
