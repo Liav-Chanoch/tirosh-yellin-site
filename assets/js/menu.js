@@ -90,9 +90,9 @@
   const isOpen = () => ov.classList.contains('open');
 
   // while the menu is open the page behind it is out of reach of the keyboard and screen readers;
-  // the two corner icons stay, since they show above the menu
+  // the corner icons and the accessibility button stay, since they show above the menu
   const behind = (off) => [...document.body.children].forEach((el) => {
-    if (el !== ov && !el.matches('.ico,script')) el.inert = off;
+    if (el !== ov && !el.matches('.ico,.acc,script')) el.inert = off;
   });
 
   const set = (open) => {
