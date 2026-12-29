@@ -47,7 +47,8 @@ body.menu-open[data-hl=rose] .mlayer.rose,body.menu-open[data-hl=coral] .mlayer.
 .ov{position:fixed;inset:0;z-index:50;visibility:hidden;transition:visibility 0s linear var(--dur)}
 .ov.open{visibility:visible;transition:none}
 .ov.solid{background:#fff;opacity:0;transition:opacity .6s var(--ease-out),visibility 0s linear .6s}
-.ov.solid.open{opacity:1;transition:opacity .6s var(--ease-out)}
+/* the page's colour drains to grey first (tones.css), and the white follows on its heels */
+.ov.solid.open{opacity:1;transition:opacity .45s cubic-bezier(.45,0,.3,1) .12s}
 /* inner pages: the frame settles in from slightly larger, as if the page shrank into it */
 .mframe{position:absolute;top:var(--bx-t);left:var(--bx-l);width:var(--bx-w);height:var(--bx-h);display:block;background:#111;
   transform:scale(1.06);opacity:0;transition:transform var(--dur) var(--ease),opacity .6s var(--ease-out)}

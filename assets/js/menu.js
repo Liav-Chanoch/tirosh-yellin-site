@@ -97,6 +97,7 @@
     const inside = ov.contains(document.activeElement);
     behind(open);
     ov.classList.toggle('open', open);
+    document.documentElement.classList.add('menu-used');
     document.body.classList.toggle('menu-open', open);
     if (!open) delete document.body.dataset.hl;
     btn.setAttribute('aria-expanded', String(open));
