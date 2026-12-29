@@ -3,7 +3,7 @@
 .body-l{font:300 clamp(1.15rem,1.75vw,1.75rem)/1.5 var(--light);color:rgba(255,255,255,.84);letter-spacing:.005em}
 .body-l p+p{margin-top:1em}
 .body-m{font:300 clamp(1rem,1.15vw,1.2rem)/1.65 var(--light);color:rgba(255,255,255,.72)}
-.lbl{font:300 12px/1 var(--light);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.lbl{font:300 12px/1 var(--light);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .lbl.ch{color:var(--champ)}
 .hair{border:0;height:1px;background:rgba(255,255,255,.16)}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
@@ -100,3 +100,6 @@ html:has(body.a:not(.a2)),body.a:not(.a2){background:var(--ground,#424242)}
 /* a second copy of the flowers drawn over the header bar, faded at the bar's lower edge, so the bar never cuts them */
 .a .flo-top{position:fixed;inset:0;z-index:11;pointer-events:none;will-change:transform;-webkit-mask-image:linear-gradient(#000 calc(var(--head)*.6),transparent var(--head));mask-image:linear-gradient(#000 calc(var(--head)*.6),transparent var(--head))}
 
+
+/* footer as light as on Designers and Contact, so it can be read (4.5:1) */
+.a .foot{color:rgba(255,255,255,.6)}

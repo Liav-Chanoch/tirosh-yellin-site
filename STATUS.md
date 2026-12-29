@@ -1,6 +1,6 @@
 # STATUS
 
-Last updated: 2026-12-23
+Last updated: 2026-12-29
 
 ## Done
 
@@ -57,6 +57,7 @@ Last updated: 2026-12-23
 - 2026-12-27: Contact: the SEND button is a solid coral block (`#C8472B`, from the bouquet), full width on phones, so it reads as a button. Rose stays the colour of a missing blank.
 - 2026-12-29: Instagram is now https://www.instagram.com/tirosh_the_agent/ on every page (was titi_the_agent). Contact topics capitalised: Representation, Press, Collaboration, Something Else.
 - 2026-12-29: Agency: the real copy from Liav's spec doc replaces every placeholder (Who I am, What we do, four services: Brand Direction, Sales & Business Development, Marketing & Visibility, Orders & Bride Care). The first title is now "Who I am" (was "Who we are"). Not in the doc, still our wording: the tagline, the short press lines, the Contact letter, the search descriptions.
+- 2026-12-29: Fonts are served from the site (`assets/fonts/`, `assets/css/fonts.css`), no requests to Google any more. Accessibility fixes: a small pause / play button on the homepage film, which also starts paused when the device asks for reduced motion; Agency labels and footer, and the receding Designers names (`FAR` in `designers.js`), lightened just enough to read; an open menu keeps the keyboard out of the page behind it; the blank being typed in on Contact gets a champagne underline. Checked with axe-core and keyboard, not with a screen reader. No privacy or accessibility statement is live yet (drafts wait for Tirosh's details).
 
 ## In progress
 
