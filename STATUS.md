@@ -63,9 +63,10 @@ Last updated: 2026-12-29
 - 2026-12-29: Designers: the photo's blur and soft edges now build slowly and evenly over the whole scroll, reaching the same maximum as before only at the end, as the photo starts to dissolve. Replaces the early ceiling of 2026-12-22. The blur is a still, softened copy under the crisp photo (`.soft`), and the scroll only cross-fades them, so phones do not redraw a blur on every frame.
 - 2026-12-29: Designers: each name is now the designer's own logo, a white SVG in `assets/img/logos/` (sizes in `_data/logos.yml`, key = the name in lower case with dashes; no entry means the name shows as text). Amarel and Lee Petra Grebenau are their original vectors; Shira Amsallem, Noy Eliyahu and the Daniel Elbaz lettering are traced from the files Liav sent; Ronalina (source only 286px, last letter cut at the edge) and the Daniel Elbaz monogram were redrawn over the source. Names stay as real text for screen readers, for the editor and for the "simpler letters" choice.
 
+- 2026-12-29: inner pages in colour (Liav chose "deep"): Agency `#742449`, Designers `#683415`, Contact `#414608`. Each page opens on the grey and turns smoothly into its colour (`assets/css/tones.css`, `--ground`; the browser bar follows in `assets/js/tone.js`). The switcher and the grey and bright versions are removed. Reduced motion: in colour from the start; high contrast: black.
+
 ## In progress
 
-- 2026-12-28: colour try-out (Liav): each inner page on its own menu colour instead of grey (Agency rose, Designers coral, Contact leaf). A switcher on the three pages, grey / deep / bright, remembered between pages; grey stays the default. `assets/js/tone.js`, `assets/css/tones.css`; the ground colour is now `--ground`. Waiting for Liav to choose, then remove the switcher.
 
 - Own editor: waiting for Liav's yes. Then it needs a small free Cloudflare Worker (login, saving to the repo) under an account of Liav's, and a GitHub token limited to this repo.
 
