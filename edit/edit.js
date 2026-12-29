@@ -20,7 +20,7 @@
   /* ---------- drawing the page from the state ---------- */
   const STYLE = `
     *,*::before,*::after{animation:none!important;transition:none!important}
-    .chap img,.wall .frame,.nm:is(:hover,:focus){opacity:1!important}
+    .chap img,.nm:is(:hover,:focus){opacity:1!important}
     .nm{width:max-content;max-width:100%;margin-inline:auto!important}
     .chap img,.chap h2,.chap .sub{translate:none!important}
     .chap img{transform:none!important}.reveal{opacity:1!important}
@@ -40,8 +40,7 @@
     .wall .tools{inset-inline:0;justify-content:center}
     .tools .ed{padding:6px 10px;font-size:14px}
     [data-list]>*{position:relative}
-    .add{display:block;width:max-content;margin:36px auto 0;position:relative;z-index:5}
-    .wall .pic{z-index:2;pointer-events:none}.wall .frame img{pointer-events:auto}.wall .over{pointer-events:none;z-index:3}.wall .over :is([data-e],.ed){pointer-events:auto}`;
+    .add{display:block;width:max-content;margin:36px auto 0;position:relative;z-index:5}`;
 
   const src = (p) => photos[p] || '..' + p;
   function fillText(el, v = '') {
@@ -113,14 +112,11 @@
     });
     $$('[data-photo]', doc).forEach((img) => {
       const path = img.dataset.photo, pick = () => { asked = { img, path }; file.value = ''; file.click(); };
-      img.src = src(get(data, path)); grey(img, get(data, path));
+      img.src = src(get(data, path));
       img.addEventListener('click', pick);
-      const b = button('swap', 'החלפת תמונה', pick), wall = img.closest('.frame');
-      if (wall) { b.style.cssText = 'left:50%;bottom:14px;transform:translateX(-50%);pointer-events:auto'; wall.append(b); wall.style.position = 'relative'; }
-      else {
-        const place = () => { b.style.left = img.offsetLeft + 12 + 'px'; b.style.top = img.offsetTop + img.offsetHeight - b.offsetHeight - 12 + 'px'; };
-        img.parentElement.append(b); place(); img.addEventListener('load', place); frame.contentWindow.addEventListener('resize', place);
-      }
+      const b = button('swap', 'החלפת תמונה', pick);
+      const place = () => { b.style.left = img.offsetLeft + 12 + 'px'; b.style.top = img.offsetTop + img.offsetHeight - b.offsetHeight - 12 + 'px'; };
+      img.parentElement.append(b); place(); img.addEventListener('load', place); frame.contentWindow.addEventListener('resize', place);
     });
     if (page === 'contact') {
       const words = () => ask('הטקסטים בתוך הטופס', [
@@ -136,7 +132,6 @@
       const b = button('', 'הטקסטים בתוך הטופס', words); b.style.justifySelf = 'start'; $('.cform', doc).append(b);
     }
   }
-  const grey = (img, path) => img.closest('.frame')?.classList.toggle('grey', !path.includes('designers-rack'));
 
   /* ---------- small questions ---------- */
   function ask(title, fields, done) {
@@ -162,7 +157,7 @@
       c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
       const path = `/assets/photos/${Date.now().toString(36)}.jpg`;
       photos[path] = c.toDataURL('image/jpeg', .86);
-      set(state[page], asked.path, path); asked.img.src = photos[path]; grey(asked.img, path); mark();
+      set(state[page], asked.path, path); asked.img.src = photos[path]; mark();
     } catch (_) { status.textContent = 'לא הצלחתי לפתוח את התמונה. כדאי לנסות קובץ JPG'; }
   });
 

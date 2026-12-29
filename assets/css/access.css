@@ -32,7 +32,7 @@ body.menu-open .acc .acc-btn{color:#000;background:none;border-color:rgba(0,0,0,
 [data-acc~=contrast]{--ground:#000!important}
 [data-acc~=contrast] :is(.body-l,.body-m,.lbl,.foot,.direct a){color:#fff!important}
 [data-acc~=contrast] :is(.flo-wrap,.flo-top,.blooms){display:none}
-[data-acc~=contrast] .a .chap img,[data-acc~=contrast] .wall .frame img{filter:grayscale(1) brightness(.4)!important}
+[data-acc~=contrast] .a .chap img{filter:grayscale(1) brightness(.4)!important}
 [data-acc~=contrast] .letter :is(input,textarea,select){--fill:#000!important;box-shadow:inset 0 0 0 1px #fff}
 [data-acc~=contrast] .letter :is(input,textarea,select):focus{box-shadow:inset 0 0 0 3px #fff}
 [data-acc~=contrast] .letter [aria-invalid=true]{--fill:#7a1230!important}
@@ -52,6 +52,3 @@ body.menu-open .acc .acc-btn{color:#000;background:none;border-color:rgba(0,0,0,
 [data-acc~=still] .a .chap :is(img,h2){transform:none!important;translate:none!important;opacity:1!important}
 [data-acc~=still] .a .chap h2{transform:translateY(-50%)!important}
 [data-acc~=still] .a .flo{opacity:0!important}
-[data-acc~=still] .wall .frame{--edge:0px!important}
-[data-acc~=still] .wall .frame img{transform:none!important;filter:brightness(.62)!important}
-[data-acc~=still][data-acc~=contrast] .wall .frame img{filter:grayscale(1) brightness(.4)!important}
