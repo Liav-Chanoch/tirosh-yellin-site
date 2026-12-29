@@ -1,21 +1,11 @@
-/* Colour try-out (assets/js/tone.js): each inner page on the colour of its own dash in the menu instead of grey.
-   deep   = the menu colour's hue, as dark as the grey it replaces (white text 10:1)
-   bright = the menu colour itself where white text can be read on it (rose), or the same hue darkened until it can (4.7:1) */
-html{--ground:#424242}
-[data-tone=deep]:has([data-page=agency]){--ground:#742449}
-[data-tone=deep]:has([data-page=designers]){--ground:#683415}
-[data-tone=deep]:has([data-page=contact]){--ground:#414608}
-[data-tone=bright]:has([data-page=agency]){--ground:#C2457D}
-[data-tone=bright]:has([data-page=designers]){--ground:#AE5D2C}
-[data-tone=bright]:has([data-page=contact]){--ground:#70791B}
-
-/* on the bright grounds the thin and half-transparent text goes solid white, and champagne turns to a paler cream */
-[data-tone=bright] body{--champ:#FFF6E6}
-[data-tone=bright] :is(.body-l,.body-m,.lbl,.foot,.direct a){color:#fff}
-[data-tone=bright] .a:not(.a2) :is(.body-l,.body-m){font-weight:300}
-
-/* switcher between the versions */
-.drafts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:6px;background:rgba(0,0,0,.72)}
-.drafts a{font:300 12px/1 Jost,system-ui,sans-serif;letter-spacing:.2em;text-decoration:none;padding:10px 13px;color:rgba(255,255,255,.75)}
-.drafts a[aria-current=true]{color:#000;background:#E6D5B8}
-@media (min-width:701px){.drafts{left:auto;right:24px;bottom:24px;transform:none}}   /* clear of the centred tagline */
+/* Each inner page sits on the colour of its own dash in the menu: the same hue, as dark as the grey (white text 10:1).
+   The page opens on the grey and turns smoothly into its colour. Everything that shows the ground (page, header bar,
+   accessibility button) reads --ground, so it all turns as one. With reduced motion the page is in colour from the start. */
+@property --ground{syntax:'<color>';inherits:true;initial-value:#424242}
+html:has([data-page=agency]){--ground:#742449}
+html:has([data-page=designers]){--ground:#683415}
+html:has([data-page=contact]){--ground:#414608}
+html:has([data-page]){animation:ground .9s cubic-bezier(.76,0,.24,1) .5s backwards}
+@keyframes ground{from{--ground:#424242}}
+/* menu.css fades page backgrounds for the homepage menu; here that would trail behind the turn */
+html:has([data-page]),body[data-page]{transition:none}
