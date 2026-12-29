@@ -40,7 +40,6 @@
   ov.className = 'ov' + (home ? '' : ' solid');
   ov.id = 'site-menu';
   ov.setAttribute('role', 'dialog');
-  ov.setAttribute('aria-modal', 'true');
   ov.setAttribute('aria-label', 'Menu');
   const portrait = innerHeight > innerWidth;
   ov.innerHTML =
@@ -90,7 +89,14 @@
   btn.setAttribute('aria-expanded', 'false');
   const isOpen = () => ov.classList.contains('open');
 
+  // while the menu is open the page behind it is out of reach of the keyboard and screen readers;
+  // the two corner icons stay, since they show above the menu
+  const behind = (off) => [...document.body.children].forEach((el) => {
+    if (el !== ov && !el.matches('.ico,script')) el.inert = off;
+  });
+
   const set = (open) => {
+    behind(open);
     ov.classList.toggle('open', open);
     document.body.classList.toggle('menu-open', open);
     if (!open) delete document.body.dataset.hl;
@@ -99,7 +105,7 @@
     if (home) {
       if (open) { fit(); pickStill(); }
       document.body.dataset.menu = open ? 'open' : '';
-      if (open) video.pause(); else { const r = video.play?.(); r?.catch?.(() => {}); }
+      if (open) video.pause(); else if (!document.body.classList.contains('film-off')) { const r = video.play?.(); r?.catch?.(() => {}); }
     }
   };
   // hovering or focusing a link lights its flower
