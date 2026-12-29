@@ -1,5 +1,5 @@
-/* Designers page: the title stays pinned while the names pass over one still picture.
-   Dark grey page, black and white photo with colour only in the flowers. */
+/* Designers page: the title stays pinned while the designers' logos pass under it.
+   No photo (Liav, 2026-12-29): only the title, the logos and the page colour. */
 :root{--light:Jost,'Avenir Next',Avenir,system-ui,sans-serif}
 html:has(body.dz),body.dz,.dz .bar{background:var(--ground,#424242)}
 .dz .bar{z-index:10}
@@ -9,25 +9,11 @@ html:has(body.dz),body.dz,.dz .bar{background:var(--ground,#424242)}
 .dz .foot{position:relative;z-index:2;color:rgba(255,255,255,.6)}
 
 .wall{position:relative}
-.wall .pic{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding-top:calc(var(--head)*.6)}
-/* Two copies of the photo: a crisp one over a softened one (added by designers.js). The scroll only fades the crisp copy out,
-   so the blur itself is drawn once and scrolling stays smooth on phones. Softness is a share of the photo's height (--h). */
-.wall .frame{--h:min(74vh,122vw);--edge:calc(var(--h)*.0074);position:relative;height:var(--h);aspect-ratio:3/4;overflow:hidden;will-change:opacity}
-.wall .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62);will-change:opacity}
-.wall .frame .soft{filter:brightness(.62) blur(calc(var(--h)*.003));
-  --fade:transparent,rgba(0,0,0,.16) calc(var(--edge)*.25),rgba(0,0,0,.5) calc(var(--edge)*.5),rgba(0,0,0,.84) calc(var(--edge)*.75),#000 var(--edge),
-    #000 calc(100% - var(--edge)),rgba(0,0,0,.84) calc(100% - var(--edge)*.75),rgba(0,0,0,.5) calc(100% - var(--edge)*.5),rgba(0,0,0,.16) calc(100% - var(--edge)*.25),transparent;
-  -webkit-mask-image:linear-gradient(90deg,var(--fade)),linear-gradient(var(--fade));-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,var(--fade)),linear-gradient(var(--fade));mask-composite:intersect}
-/* photos uploaded through the editor; the original keeps its coloured flowers */
-.wall .frame.grey img{filter:grayscale(1) brightness(.62)}
-.wall .frame.grey .soft{filter:grayscale(1) brightness(.62) blur(calc(var(--h)*.003))}
-.wall .over{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding:0 var(--gut)}
-/* the title opens mid-screen, rises with the scroll and stays pinned under the header */
-.wall h1{position:sticky;top:calc(var(--head) + 1vh);z-index:2;margin-top:calc(50vh - .2em)}
-.wall .over{padding-top:1px}
+.wall .over{padding:1px var(--gut) 0}
+/* the title opens above the middle with the first logo in view under it, rises with the scroll and stays pinned under the header */
+.wall h1{position:sticky;top:calc(var(--head) + 1vh);z-index:2;margin-top:36vh;margin-top:36svh}
 /* the names speak in the menu's voice (light sans, sentence case), so they never read as a second headline */
-.wall ul{list-style:none;padding:44vh 0 42vh;display:grid;gap:clamp(80px,19vh,190px)}
+.wall ul{list-style:none;padding:19vh 0 40vh;display:grid;gap:clamp(80px,19vh,190px)}
 .wall .nm{font:300 clamp(1.65rem,3.3vw,3.7rem)/1.15 var(--light);letter-spacing:.09em;text-transform:none;will-change:opacity}
 /* each designer's own logo in white (_data/logos.yml); the name stays as real text for screen readers and search,
    and takes the logo's place when the visitor asks for simpler letters */
@@ -36,10 +22,7 @@ html:has(body.dz),body.dz,.dz .bar{background:var(--ground,#424242)}
 html:not([data-acc~=font]) .logo + .name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [data-acc~=font] .nm .logo{display:none}
 [data-acc~=font] .wall .nm{line-height:1.15}
-/* phones: a smaller photo, with the title overhanging it as on desktop and the first name already in view below it */
+/* phones */
 @media (max-width:700px){
-  .wall .frame{--h:min(50vh,83vw)}
-  @supports (height:1svh){.wall .frame{--h:min(50svh,83vw)}}
-  .wall h1{font-size:14vw;margin-top:calc(50vh - .2em);margin-top:calc(50svh - .2em)}
-  .wall ul{padding-top:26vh;padding-top:26svh}
+  .wall h1{font-size:14vw}
 }
