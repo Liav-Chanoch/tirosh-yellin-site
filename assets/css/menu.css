@@ -85,6 +85,17 @@ body.menu-open[data-hl=rose] .mlayer.rose,body.menu-open[data-hl=coral] .mlayer.
   .mnav a:hover::after,.mnav a:focus-visible::after{width:18px}
 }
 
+/* choosing a page (as on a-frame): the links rise and fade one after another, the picture and wordmark lift a little and fade
+   with them, and the white turns to the grey the next page opens on. menu.js then opens the page (LEAVE). */
+body.menu-leave .ov.open .mnav li:nth-child(n){opacity:0;transform:translateY(-16vh);
+  transition:transform .5s cubic-bezier(.35,0,.5,1),opacity .3s cubic-bezier(.4,0,.6,1) .14s}
+body.menu-leave .ov.open .mnav li:nth-child(2){transition-delay:.05s,.19s}
+body.menu-leave .ov.open .mnav li:nth-child(3){transition-delay:.1s,.24s}
+body.menu-open.menu-leave :is(.hero,.mlogo),body.menu-leave .ov.open :is(.mframe,.mlogo){opacity:0;translate:0 -4vh;transition:translate .55s cubic-bezier(.5,0,.6,1),opacity .45s cubic-bezier(.4,0,.6,1)}
+html:has(body.menu-open.menu-leave),body.menu-open.menu-leave,body.menu-leave .ov.solid.open{background-color:var(--ground,#424242);transition:background-color .5s cubic-bezier(.5,0,.4,1) .12s}
+body.menu-open.menu-leave .ico,body.menu-open.menu-leave .acc .acc-btn{color:#fff;border-color:rgba(255,255,255,.55);transition:color .5s .12s,border-color .5s .12s,opacity .3s}
+body.menu-open.menu-leave .ico.menu{opacity:0}
+
 /* the hamburger turns into a close mark while the menu is open */
 .ico .x{display:none}
 body.menu-open .ico.menu .bars{display:none}

@@ -17,3 +17,7 @@ html.menu-used:has(body.menu-open){--ground:#424242;transition-duration:.35s}
 
 /* "Less motion" in the accessibility panel: no turn, no draining */
 html[data-acc~=still]{animation:none!important;transition:none!important}
+
+/* arriving: the page fades in on the grey the menu left, so there is no cut; its colour follows */
+body[data-page]>:is(main,.mark,.blooms,.ico.menu){animation:arrive .8s cubic-bezier(.3,0,.3,1) backwards}
+@keyframes arrive{from{opacity:0}}

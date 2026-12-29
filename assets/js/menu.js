@@ -96,6 +96,7 @@
   const set = (open) => {
     const inside = ov.contains(document.activeElement);
     behind(open);
+    if (open) warm();
     ov.classList.toggle('open', open);
     document.documentElement.classList.add('menu-used');
     document.body.classList.toggle('menu-open', open);
@@ -117,6 +118,23 @@
     a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
   });
   btn.addEventListener('click', (e) => { e.stopPropagation(); set(!isOpen()); });
+  // choosing a page: the menu leaves softly (menu.css, .menu-leave), then the page opens on the grey it left behind
+  const LEAVE = 630;   // ms, as long as the leaving takes
+  let warmed = false;
+  ov.querySelectorAll('.mnav a').forEach((a) => a.addEventListener('click', (e) => {
+    const plain = !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button);   // new tab, new window: leave the browser to it
+    if (!plain || /still/.test(document.documentElement.dataset.acc || '')) return;
+    e.preventDefault();
+    if (document.body.classList.contains('menu-leave')) return;
+    document.body.classList.add('menu-leave');
+    setTimeout(() => { location.href = a.href; }, LEAVE);
+    setTimeout(back, LEAVE + 8000);   // the page never came (no connection): the menu returns
+  }));
+  const back = () => document.body.classList.remove('menu-leave');
+  addEventListener('pageshow', (e) => { if (e.persisted) back(); });   // the browser's back button: the menu is whole again
+  // the pages are fetched while the menu is open, so they are at hand when chosen
+  const warm = () => { if (!warmed) { warmed = true; ov.querySelectorAll('.mnav a').forEach((a) => fetch(a.href).catch(() => {})); } };
+
   // a tap on the open layer, outside the links, closes it
   ov.addEventListener('click', (e) => { if (!e.target.closest('a')) set(false); });
   // homepage: a tap anywhere on the hero opens the menu
