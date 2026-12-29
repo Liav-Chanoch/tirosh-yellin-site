@@ -68,6 +68,8 @@ body.intro .film,body.menu-open .film{opacity:0;visibility:hidden}
 .ico:focus-visible{outline:1px solid #fff;outline-offset:6px}
 :fullscreen video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 </style>
+<link rel="stylesheet" href="assets/css/access.css?v=202612291400">
+<script src="assets/js/access.js?v=202612291400"></script>
 </head>
 <body data-root="" class="intro">
 <main class="hero">
@@ -115,7 +117,9 @@ v.addEventListener('canplay',go);
 ['touchstart','click'].forEach(e=>addEventListener(e,go,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
 film.addEventListener('click',()=>hold(!off()));
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)hold(true);
+/* "Less motion" in the accessibility panel holds the film too; it starts on when the device asks for less motion */
+if(document.documentElement.matches('[data-acc~=still]'))hold(true);
+let still=off();addEventListener('access',e=>{if(e.detail.still!==still){still=e.detail.still;hold(still)}});
 pick();addEventListener('resize',pick);
 /* the intro ends once the wordmark has settled (about 1.9 s) and the film can play; at most 4 s, at once with reduced motion */
 const t0=performance.now(),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -123,6 +127,6 @@ const end=()=>{if(!document.body.classList.contains('intro'))return;document.bod
 const tick=()=>{const t=performance.now()-t0;if(calm||t>4000||(t>1900&&v.readyState>=3))end();else setTimeout(tick,100)};tick();
 addEventListener('click',end,true);}</script>
 <script src="assets/js/wordmark.js?v=202612231400"></script>
-<script src="assets/js/menu.js?v=202612291300"></script>
+<script src="assets/js/menu.js?v=202612291400"></script>
 </body>
 </html>
