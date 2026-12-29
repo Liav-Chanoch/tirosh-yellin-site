@@ -39,13 +39,11 @@
   const ov = document.createElement('div');
   ov.className = 'ov' + (home ? '' : ' solid');
   ov.id = 'site-menu';
-  ov.setAttribute('role', 'dialog');
-  ov.setAttribute('aria-label', 'Menu');
   const portrait = innerHeight > innerWidth;
   ov.innerHTML =
     (home ? '' : `<a class="mframe" href="${root}" aria-label="Home"><img src="${root}assets/img/menu-${portrait ? 'm2' : 'd1'}.jpg${IMGV}" alt="">` +
       FLOWERS.map((f) => `<img class="mlayer ${f}" src="${root}assets/img/menu-${portrait ? 'm2' : 'd1'}-${f}.webp${IMGV}" alt="">`).join('') + '</a>') +
-    '<nav class="mnav"><ul>' +
+    '<nav class="mnav" aria-label="Main menu" tabindex="-1"><ul role="list">' +
     items.map(([slug, label]) =>
       `<li><a href="${root}${slug}/"${slug === here ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') +
     '</ul></nav>';
@@ -96,12 +94,15 @@
   });
 
   const set = (open) => {
+    const inside = ov.contains(document.activeElement);
     behind(open);
     ov.classList.toggle('open', open);
     document.body.classList.toggle('menu-open', open);
     if (!open) delete document.body.dataset.hl;
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    // the keyboard and screen readers move into the menu when it opens, and back to the button when it closes
+    if (open) ov.querySelector('.mnav').focus({ preventScroll: true }); else if (inside) btn.focus({ preventScroll: true });
     if (home) {
       if (open) { fit(); pickStill(); }
       document.body.dataset.menu = open ? 'open' : '';

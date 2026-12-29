@@ -41,9 +41,10 @@ html:has(body.ct),body.ct,.ct .bar{background:var(--ground,#424242)}
   font:500 clamp(1.5rem,2.1vw,2.2rem)/1.1 var(--serif);letter-spacing:.06em;text-transform:uppercase;transition:background-color .3s,letter-spacing .6s cubic-bezier(.22,1,.36,1)}
 .send:hover{background:#D9553A;letter-spacing:.1em}
 .send:focus-visible{outline:1px solid #fff;outline-offset:5px}
-.send[disabled]{opacity:.5;cursor:default}
+.send[aria-disabled=true]{opacity:.5;cursor:default}
 .note{font:300 1.15rem/1.5 var(--light);color:var(--champ)}
-.note:empty{display:none}
+.note:empty{position:absolute}   /* takes no room, but stays there for screen readers, so they announce what appears in it */
+.note:focus{outline:0}
 .note a{color:inherit}
 /* once sent, the thank-you line takes the form's place */
 .cform.sent{position:relative}

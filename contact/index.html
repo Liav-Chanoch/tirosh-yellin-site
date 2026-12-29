@@ -25,11 +25,11 @@ layout: null
 <link rel="preload" href="../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css?v=202612291300">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612291300">
-<link rel="stylesheet" href="../assets/css/menu.css?v=202612291300">
-<link rel="stylesheet" href="../assets/css/contact.css?v=202612291300">
+<link rel="stylesheet" href="../assets/css/menu.css?v=202612291500">
+<link rel="stylesheet" href="../assets/css/contact.css?v=202612291500">
 <link rel="stylesheet" href="../assets/css/tones.css?v=202612280100">
 <script src="../assets/js/tone.js?v=202612280100"></script>
-<link rel="stylesheet" href="../assets/css/access.css?v=202612291400">
+<link rel="stylesheet" href="../assets/css/access.css?v=202612291500">
 <script src="../assets/js/access.js?v=202612291400"></script>
 </head>
 <body data-root="../" data-page="contact" class="ct">
@@ -55,7 +55,7 @@ layout: null
         <p><span data-e="email_line">{{ d.email_line | escape }}</span> <input name="email" type="email" aria-label="Your email" autocomplete="email" placeholder="your email" data-ask="Please add your email address." required></p>
       </div>
       <button class="send" type="submit" data-e="button">{{ d.button | escape }}</button>
-      <p class="note" role="status" aria-live="polite"></p>
+      <p class="note" id="note" tabindex="-1" role="status" aria-live="polite"></p>
     </form>
     <p class="direct"><a href="mailto:agency@tiroshyellin.com">agency@tiroshyellin.com</a><a href="https://www.instagram.com/tirosh_the_agent/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/tiroshyellin/" target="_blank" rel="noopener">LinkedIn</a></p>
   </section>
@@ -64,8 +64,8 @@ layout: null
   <span>&copy; <span class="yr">2026</span> Tirosh Yellin Agency</span>
   <span><a href="https://www.instagram.com/tirosh_the_agent/" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
-<script src="../assets/js/contact.js?v=202612231700"></script>
-<script src="../assets/js/menu.js?v=202612291400"></script>
+<script src="../assets/js/contact.js?v=202612291500"></script>
+<script src="../assets/js/menu.js?v=202612291500"></script>
 <script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
 </body>
 </html>

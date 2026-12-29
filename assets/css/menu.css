@@ -57,6 +57,7 @@ body.menu-open[data-hl=rose] .mlayer.rose,body.menu-open[data-hl=coral] .mlayer.
 
 /* links: fade and glide in, one after another, as the frame settles */
 .mnav{position:absolute;top:50%;right:calc(100vw - 17.4vw);transform:translateY(-50%)}
+.mnav:focus{outline:0}   /* takes the focus when the menu opens, so the links come next; the links show their own outline */
 .mnav ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(20px,2.6vw,44px);justify-items:end}
 .mnav li{opacity:0;transform:translateX(-14px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
 .ov.open .mnav li{opacity:1;transform:none;transition-duration:.8s}

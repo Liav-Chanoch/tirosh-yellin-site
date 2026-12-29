@@ -25,11 +25,11 @@ layout: null
 <link rel="preload" href="../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css?v=202612291300">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612291300">
-<link rel="stylesheet" href="../assets/css/menu.css?v=202612291300">
+<link rel="stylesheet" href="../assets/css/menu.css?v=202612291500">
 <link rel="stylesheet" href="../assets/css/designers.css?v=202612280100">
 <link rel="stylesheet" href="../assets/css/tones.css?v=202612280100">
 <script src="../assets/js/tone.js?v=202612280100"></script>
-<link rel="stylesheet" href="../assets/css/access.css?v=202612291400">
+<link rel="stylesheet" href="../assets/css/access.css?v=202612291500">
 <script src="../assets/js/access.js?v=202612291400"></script>
 </head>
 <body data-root="../" data-page="designers" class="dz da">
@@ -43,7 +43,7 @@ layout: null
     <div class="pic"><div class="frame{% unless d.photo contains "designers-rack" %} grey{% endunless %}"><img data-photo="photo" src="..{{ d.photo | escape }}" width="1100" height="1467" alt=""></div></div>
     <div class="over">
       <h1><span class="reveal" data-e="title">{{ d.title | escape }}</span></h1>
-      <ul data-list="names">
+      <ul role="list" data-list="names">
         {%- for n in d.names %}
         <li><h2 class="nm" data-e=".">{{ n | escape }}</h2></li>
         {%- endfor %}
@@ -56,7 +56,7 @@ layout: null
   <span><a href="https://www.instagram.com/tirosh_the_agent/" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
 <script src="../assets/js/designers.js?v=202612291300"></script>
-<script src="../assets/js/menu.js?v=202612291400"></script>
+<script src="../assets/js/menu.js?v=202612291500"></script>
 <script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
 </body>
 </html>
