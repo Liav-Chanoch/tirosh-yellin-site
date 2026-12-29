@@ -1,0 +1,29 @@
+/* Try-out of the page transitions (assets/js/fx.js). */
+
+/* bloom, veil: the page is grey and its colour is a layer that moves over it */
+html:is([data-fx=bloom],[data-fx=veil]){animation:none!important;transition:none!important}
+html[data-tint]:has([data-page]){--ground:#424242}
+[data-tint] body[data-page]{background:none}   /* the layer sits between the page's ground and everything on it */
+.tint{display:none;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+[data-tint] .tint{display:block}
+.tint i{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity;--c:116,36,73}
+[data-page=designers] .tint i{--c:104,52,21}
+[data-page=contact] .tint i{--c:65,70,8}
+[data-fx=bloom] .tint i{width:400px;height:400px;background:radial-gradient(closest-side,rgb(var(--c)) 42%,rgba(var(--c),.86) 53%,rgba(var(--c),.5) 69%,rgba(var(--c),.16) 86%,rgba(var(--c),0))}
+[data-fx=veil] .tint i{opacity:1;top:-80vh;width:100%;height:180vh;transform:translate3d(0,100%,0);background:linear-gradient(rgba(var(--c),0),rgba(var(--c),.16) 11vh,rgba(var(--c),.5) 35vh,rgba(var(--c),.86) 62vh,rgb(var(--c)) 80vh)}
+/* the header bar's own copy: a transform makes the bar the frame its layer is measured from, at the same corner of the screen */
+[data-tint] .bar{overflow:hidden;transform:translateZ(0);background:#424242!important}
+[data-tint] .bar .tint{height:100vh;bottom:auto;z-index:0}
+[data-tint] .a .bar{-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+[data-tint] .acc .acc-btn{background:none}
+/* the white of the menu waits for the colour to draw back */
+[data-tint] .ov.solid.open{transition:opacity .4s cubic-bezier(.45,0,.3,1) .3s}
+
+/* focus */
+[data-fx=focus]:not([data-focused]) body>main{opacity:0}
+.haze{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;filter:blur(9px);opacity:0;will-change:opacity,transform}
+
+/* switcher between the versions */
+.drafts{position:fixed;right:14px;bottom:18px;z-index:30;display:flex;gap:2px;padding:5px;background:rgba(0,0,0,.72)}
+.drafts a{font:300 13px/1 Jost,system-ui,sans-serif;letter-spacing:.12em;text-decoration:none;padding:11px 12px;color:rgba(255,255,255,.8)}
+.drafts a[aria-current=true]{color:#000;background:#E6D5B8}
