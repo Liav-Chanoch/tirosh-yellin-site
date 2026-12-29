@@ -18,7 +18,7 @@ content:
     operations: { create: false, delete: false }
     fields:
       - name: who
-        label: חלק ראשון (Who we are)
+        label: חלק ראשון (Who I am)
         type: object
         fields:
           - { name: photo, label: תמונה, type: image, required: true, description: "התמונה נחתכת לגובה (3:4) והופכת לשחור לבן באתר" }
