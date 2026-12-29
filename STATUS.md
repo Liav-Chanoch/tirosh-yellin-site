@@ -65,9 +65,10 @@ Last updated: 2026-12-29
 
 - 2026-12-29: inner pages in colour (Liav chose "deep"): Agency `#742449`, Designers `#683415`, Contact `#414608`. Each page opens on the grey and turns smoothly into its colour (`assets/css/tones.css`, `--ground`; the browser bar follows in `assets/js/tone.js`). The switcher and the grey and bright versions are removed. Reduced motion: in colour from the start; high contrast: black. Opening the menu drains the colour to grey (.35 s) as the white comes in; closing it brings the colour back (.6 s).
 
+- 2026-12-29: choosing a page in the menu no longer cuts (Liav's reference: a-frame, where the items rise and disappear). The links rise and fade one after another, picture and wordmark lift and fade with them, white turns to grey (0.63 s, `.menu-leave` in `menu.css`, `LEAVE` in `menu.js`), and the page fades in on that grey (`arrive` in `tones.css`). The back button brings the menu back whole. The bloom / focus / veil try-out was dropped (git history, PR #87).
+
 ## In progress
 
-- 2026-12-29: transition try-out (Liav): how an inner page takes its colour and gives it back to the menu. Switcher on the three pages, fade / bloom / focus / veil, remembered between pages; fade stays the default. `assets/js/fx.js`, `assets/css/fx.css`. Waiting for Liav to choose, then keep that part and remove the rest with the switcher.
 
 - Own editor: waiting for Liav's yes. Then it needs a small free Cloudflare Worker (login, saving to the repo) under an account of Liav's, and a GitHub token limited to this repo.
 
