@@ -103,3 +103,7 @@ html:has(body.a:not(.a2)),body.a:not(.a2){background:var(--ground,#424242)}
 
 /* footer as light as on Designers and Contact, so it can be read (4.5:1) */
 .a .foot{color:rgba(255,255,255,.6)}
+
+/* the first chapter title plays the page-load reveal, whose end state is transform:none; keep that same place afterwards,
+   so the title does not jump when the reveal hands over to the scroll animation */
+.a .chap h2.reveal{transform:none}
