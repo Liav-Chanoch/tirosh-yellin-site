@@ -20,6 +20,8 @@
 body.intro .acc{opacity:0}
 body.menu-open .acc{z-index:60}
 body.menu-open .acc .acc-btn{color:#000;background:none;border-color:rgba(0,0,0,.55)}
+/* words for screen readers only: the main heading of pages whose design shows none */
+.vh{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
 .foot{padding-bottom:84px!important}   /* the button never sits on the last line */
 
 /* ---------- text size: running text, the form, names, menu links (titles are already screen-wide) ---------- */

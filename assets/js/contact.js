@@ -10,23 +10,26 @@
   /* ---------- sending (Web3Forms) ---------- */
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (send.getAttribute('aria-disabled') === 'true') return;   // already sending
     const missing = needed.filter((f) => !ok(f));
-    needed.forEach((f) => f.toggleAttribute('aria-invalid', false));
+    needed.forEach((f) => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
     if (missing.length) {   // our own message in place of the browser's bubble
-      missing.forEach((f) => f.setAttribute('aria-invalid', 'true'));
+      missing.forEach((f) => { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', 'note'); });
       note.textContent = missing.length > 1 ? 'Please fill in the marked blanks.' : missing[0].dataset.ask;
       missing[0].focus();
       return;
     }
     if (form.elements.access_key.value.startsWith('YOUR_')) { note.innerHTML = 'The form is not connected yet. Please write to ' + MAIL; return; }
-    send.disabled = true; note.textContent = 'Sending…';
+    send.setAttribute('aria-disabled', 'true');   // not disabled: that would drop the keyboard's place
+    note.textContent = 'Sending…';
     try {
       const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
       if (!(await r.json()).success) throw 0;
       form.classList.add('sent'); note.textContent = form.dataset.thanks;
+      note.focus({ preventScroll: true });   // the button is gone, so the thank-you line takes the focus
       note.scrollIntoView({ block: 'center', behavior: 'smooth' });
     } catch (_) { note.innerHTML = 'Something went wrong. Please try again, or write to ' + MAIL; }
-    send.disabled = false;
+    send.removeAttribute('aria-disabled');
   });
 
   /* ---------- blanks grow with their words ---------- */
@@ -54,7 +57,7 @@
   };
   form.addEventListener('input', (e) => {
     if (e.target.hasAttribute('aria-invalid') && ok(e.target)) {
-      e.target.removeAttribute('aria-invalid');
+      e.target.removeAttribute('aria-invalid'); e.target.removeAttribute('aria-describedby');
       if (!form.querySelector('[aria-invalid]')) note.textContent = '';
     }
     fit(); fill();
