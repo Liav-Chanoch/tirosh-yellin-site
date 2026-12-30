@@ -113,5 +113,4 @@ html:has(body.a:not(.a2)),body.a:not(.a2){background:var(--ground,#424242)}
 .flo-switch{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:500 11px/1 Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .flo-switch a{color:rgba(255,255,255,.7);text-decoration:none;padding:7px 11px;border-radius:999px}
 .flo-switch a[aria-current]{background:rgba(255,255,255,.9);color:#222}
-.flo-far .a .flo{--fh:calc(min(80vh,950px)*1.156*.8)}
-@media (max-width:700px){.flo-far .a .flo{--fh:calc(48vh*1.156*.82)}}
+.a .flo .fsh{inset:auto;left:-14.8%;top:-12%;width:129.6%;height:124%;opacity:.75}
