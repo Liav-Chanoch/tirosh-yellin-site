@@ -26,7 +26,7 @@ layout: null
 <link rel="stylesheet" href="../assets/css/fonts.css?v=202612291300">
 <link rel="stylesheet" href="../assets/css/site.css?v=202612291300">
 <link rel="stylesheet" href="../assets/css/menu.css?v=202612292000">
-<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612291700">
+<link rel="stylesheet" href="../assets/css/agency-drafts.css?v=202612301100">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../assets/css/tones.css?v=202612292000">
 <script src="../assets/js/tone.js?v=202612292000"></script>
@@ -39,6 +39,7 @@ layout: null
 <a class="mark" href="../" aria-label="Tirosh Yellin Agency, home"><b>TIROSH YELLIN</b> <i>AGENCY</i></a>
 <a class="ico insta" href="https://www.instagram.com/tirosh_the_agent/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="2" y="2" width="44" height="44" rx="12"/><circle cx="24" cy="24" r="10"/><circle cx="36.7" cy="11.3" r="2.8" fill="currentColor" stroke="none"/></svg></a>
 <div class="flo-wrap" aria-hidden="true"><span class="flo"><img class="fb" src="../assets/img/agency-flowers-blur.webp?v=3" width="865" height="1066" alt=""><img class="fs" src="../assets/img/agency-flowers-soft.webp?v=3" width="865" height="1066" alt=""></span></div>
+<nav class="flo-switch" aria-label="Flowers try-out"><a href="./" data-v="now">Flowers: now</a><a href="./?flo=far" data-v="far">Flowers: far</a></nav>
 <div class="flo-top" aria-hidden="true"><span class="flo"><img class="fb" src="../assets/img/agency-flowers-blur.webp?v=3" width="865" height="1066" alt=""><img class="fs" src="../assets/img/agency-flowers-soft.webp?v=3" width="865" height="1066" alt=""></span></div>
 <main>
   <h1 class="vh">Agency</h1>
@@ -75,6 +76,11 @@ layout: null
   const items=[...document.querySelectorAll('.chap')].map(s=>({s,img:s.querySelector('img'),tt:[...s.querySelectorAll('h2')],below:s.querySelector('.sub')||s.nextElementSibling}));
   const flos=[...document.querySelectorAll('.flo')].map(f=>({f,s:f.querySelector('.fs'),b:f.querySelector('.fb')}));
   const small=matchMedia('(max-width:700px)');
+  /* try-out (Liav, 30.12): ?flo=far shows the flowers as if further away: colour drawn toward the page colour, lower contrast,
+     smaller, a little less blur, hardly any growth, and a slow drift so they move far less than the text */
+  const FAR=new URLSearchParams(location.search).get('flo')==='far';
+  if(FAR){document.documentElement.classList.add('flo-far');flos.forEach(({s,b})=>{s.src='../assets/img/agency-flowers-far-soft.webp?v=1';b.src='../assets/img/agency-flowers-far-blur.webp?v=1'})}
+  document.querySelectorAll('.flo-switch a').forEach(a=>{if((a.dataset.v==='far')===FAR)a.setAttribute('aria-current','true')});
   const css=window.CSS&&CSS.supports('animation-timeline','scroll()');
   let L=null;   /* page layout, measured with all motion removed */
   function measure(){
@@ -100,13 +106,14 @@ layout: null
       return {ty:u*.6,op:b,tt:m.free.map(f=>Math.max(0,Math.min(u*.65,f)))};
     });
     const p=Math.min(1,Math.max(0,sy/max)),c=1-Math.abs(2*p-1),far=Math.pow(1-c,1.6);
-    const flower={op:(small.matches?.32:.4)*Math.min(1,c*2.2),sc:1+.6*far,sharp:1-far,soft:1-.7*(1-far)};
+    const flower=FAR?{op:(small.matches?.42:.5)*Math.min(1,c*2.2),sc:1+.12*far,dy:(.5-p)*vh*.1,sharp:1-far,soft:1-.7*(1-far)}
+      :{op:(small.matches?.32:.4)*Math.min(1,c*2.2),sc:1+.6*far,dy:0,sharp:1-far,soft:1-.7*(1-far)};
     return {photos,flower};
   }
   const f3=v=>v.toFixed(3),f1=v=>v.toFixed(1);
   function apply(v){
     items.forEach(({img,tt},n)=>{const q=v.photos[n];img.style.transform='translate3d(0,'+f1(q.ty)+'px,0)';img.style.opacity=f3(q.op);tt.forEach((e,j)=>e.style.translate='0 '+f1(q.tt[j])+'px')});
-    flos.forEach(({f,s,b})=>{f.style.opacity=f3(v.flower.op);f.style.transform='scale('+f3(v.flower.sc)+')';s.style.opacity=f3(v.flower.sharp);b.style.opacity=f3(v.flower.soft)});
+    flos.forEach(({f,s,b})=>{f.style.opacity=f3(v.flower.op);f.style.transform='translate3d(0,'+f1(v.flower.dy)+'px,0) scale('+f3(v.flower.sc)+')';s.style.opacity=f3(v.flower.sharp);b.style.opacity=f3(v.flower.soft)});
   }
   let sheet=null;
   function build(){
@@ -115,7 +122,7 @@ layout: null
     for(let i=0;i<=N;i++){
       const pct=+(i/N*100).toFixed(3),v=at(i/N*L.max);
       v.photos.forEach((q,n)=>{add('ag-p'+n,pct,'transform:translate3d(0,'+f1(q.ty)+'px,0);opacity:'+f3(q.op));q.tt.forEach((t,j)=>add('ag-t'+n+'-'+j,pct,'translate:0 '+f1(t)+'px'))});
-      add('ag-f',pct,'opacity:'+f3(v.flower.op)+';transform:scale('+f3(v.flower.sc)+')');add('ag-fs',pct,'opacity:'+f3(v.flower.sharp));add('ag-fb',pct,'opacity:'+f3(v.flower.soft));
+      add('ag-f',pct,'opacity:'+f3(v.flower.op)+';transform:translate3d(0,'+f1(v.flower.dy)+'px,0) scale('+f3(v.flower.sc)+')');add('ag-fs',pct,'opacity:'+f3(v.flower.sharp));add('ag-fb',pct,'opacity:'+f3(v.flower.soft));
     }
     const run=n=>'{animation:'+n+' 1s linear both;animation-timeline:scroll(root block)}';
     let out=Object.entries(kf).map(([n,a])=>'@keyframes '+n+'{'+a.join('')+'}').join('\n');
