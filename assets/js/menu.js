@@ -63,7 +63,10 @@
     hero.appendChild(still);
     const layers = FLOWERS.map((f) => { const i = document.createElement('img'); i.className = `mlayer ${f}`; i.alt = ''; i.setAttribute('aria-hidden', 'true'); hero.appendChild(i); return i; });
     const keys = ['d1', 'd2', 'm1', 'm2'];
-    keys.forEach((k) => [k, ...FLOWERS.map((f) => `${k}-${f}`)].forEach((n) => { new Image().src = `${root}assets/img/menu-${n}.${n.includes('-') ? 'webp' : 'jpg'}${IMGV}`; }));
+    // fetched once the film is running (or after 3 s), so they don't compete with it for the first seconds
+    let stillsAsked = false;
+    const warmStills = () => { if (stillsAsked) return; stillsAsked = true; keys.forEach((k) => [k, ...FLOWERS.map((f) => `${k}-${f}`)].forEach((n) => { new Image().src = `${root}assets/img/menu-${n}.${n.includes('-') ? 'webp' : 'jpg'}${IMGV}`; })); };
+    video.addEventListener('playing', warmStills, { once: true }); setTimeout(warmStills, 3000);
     pickStill = () => {
       const t = video.currentTime || 0, mobile = (video.currentSrc || video.src).includes('mobile');
       const k = mobile ? (t < 2.23 || t >= 10.63 ? 'm1' : 'm2') : (t >= 10.53 && t < 21.53 ? 'd2' : 'd1');
