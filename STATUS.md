@@ -67,6 +67,7 @@ Last updated: 2026-12-29
 
 - 2026-12-29: choosing a page in the menu no longer cuts (Liav's reference: a-frame, where the items rise and disappear). The links rise and fade one after another, picture and wordmark lift and fade with them, white turns to grey (0.63 s, `.menu-leave` in `menu.css`, `LEAVE` in `menu.js`), and the page fades in on that grey (`arrive` in `tones.css`). The back button brings the menu back whole. The bloom / focus / veil try-out was dropped (git history, PR #87).
 - 2026-12-29: Designers: the dress-rack photo and its blur are gone (Liav), with its field in the editor and the file itself (in git history before this change). The page is the title, the logos and the page colour. The title opens higher, with the first logo in view under it, and logos away from the middle recede more (`FAR` in `designers.js`).
+- 2026-12-30: shorter black opening on the homepage (Liav: it felt like a slow site). It ran 1.9 s by design and up to 4 s when the film was late; now 0.7 s, and the picture fades up on the poster (the film's first frame, preloaded) without waiting for the film. Menu stills load only once the film is running.
 
 ## In progress
 
